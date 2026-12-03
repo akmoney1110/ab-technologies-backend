@@ -1,0 +1,88 @@
+from django.urls import path
+
+from .views import (
+    ClientDashboardView,
+    LoginView,
+    MeView,StudentRegistrationAPIView
+)
+
+
+urlpatterns = [
+    path("login/", LoginView.as_view(), name="login"),
+    path("me/", MeView.as_view(), name="me"),
+    path(
+        "students/register/",
+        StudentRegistrationAPIView.as_view(),
+        name="student-registration",
+    ),
+    path(
+        "client/dashboard/",
+        ClientDashboardView.as_view(),
+        name="client-dashboard",
+    ),
+]
+
+# Email verification endpoints
+from .email_verification_api import (
+    SendEmailOTPAPIView,
+    VerifyEmailOTPAPIView,
+    EmailVerificationStatusAPIView,
+)
+
+urlpatterns += [
+    path(
+        "email/send-otp/",
+        SendEmailOTPAPIView.as_view(),
+        name="email-send-otp",
+    ),
+    path(
+        "email/resend-otp/",
+        SendEmailOTPAPIView.as_view(),
+        name="email-resend-otp",
+    ),
+    path(
+        "email/verify-otp/",
+        VerifyEmailOTPAPIView.as_view(),
+        name="email-verify-otp",
+    ),
+    path(
+        "email/status/",
+        EmailVerificationStatusAPIView.as_view(),
+        name="email-verification-status",
+    ),
+]
+
+
+from .password_reset_api import (
+    AcademyLoginAPIView,
+    PasswordRequestAPIView,
+    PasswordVerifyAPIView,
+    PasswordResetAPIView,
+)
+
+urlpatterns += [
+    path(
+        "academy/login/",
+        AcademyLoginAPIView.as_view(),
+        name="academy-login",
+    ),
+    path(
+        "academy/password/request/",
+        PasswordRequestAPIView.as_view(),
+        name="academy-password-request",
+    ),
+    path(
+        "academy/password/verify/",
+        PasswordVerifyAPIView.as_view(),
+        name="academy-password-verify",
+    ),
+    path(
+        "academy/password/reset/",
+        PasswordResetAPIView.as_view(),
+        name="academy-password-reset",
+    ),
+]
+
+
+from .academy_security_api import AcademyStart, AcademyStep
+urlpatterns = [path("academy/login/", AcademyStart.as_view(), name="academy-secure-login"), path("academy/login/verify/", AcademyStep.as_view(), name="academy-secure-verify")] + [p for p in urlpatterns if str(p.pattern) != "academy/login/"]

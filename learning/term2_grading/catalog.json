@@ -1,0 +1,2078 @@
+[
+    {
+        "id": "operating_systems",
+        "title": "What Is an Operating System?",
+        "component": "OperatingSystemsLab",
+        "lesson": 1,
+        "lesson_id": 13,
+        "exercise_id": 14,
+        "initial": {
+            "os": "Windows",
+            "panel": "desktop",
+            "windows": false,
+            "macos": false,
+            "linux": false
+        },
+        "actions": [
+            {
+                "id": "windows",
+                "label": "Explore Windows",
+                "requires": {},
+                "changes": {
+                    "os": "Windows",
+                    "panel": "desktop",
+                    "windows": true
+                },
+                "task": "Explore Windows"
+            },
+            {
+                "id": "macos",
+                "label": "Explore macOS",
+                "requires": {},
+                "changes": {
+                    "os": "macOS",
+                    "panel": "desktop",
+                    "macos": true
+                },
+                "task": "Explore macOS"
+            },
+            {
+                "id": "linux",
+                "label": "Explore Linux",
+                "requires": {},
+                "changes": {
+                    "os": "Linux",
+                    "panel": "desktop",
+                    "linux": true
+                },
+                "task": "Explore Linux"
+            },
+            {
+                "id": "files",
+                "label": "Open file manager",
+                "requires": {
+                    "windows": true,
+                    "macos": true,
+                    "linux": true
+                },
+                "changes": {
+                    "panel": "files"
+                },
+                "task": "Inspect file management"
+            },
+            {
+                "id": "resources",
+                "label": "Open resource monitor",
+                "requires": {
+                    "panel": "files"
+                },
+                "changes": {
+                    "panel": "resources"
+                },
+                "task": "Inspect OS resource management"
+            },
+            {
+                "id": "apps",
+                "label": "Launch calculator",
+                "requires": {
+                    "panel": "resources"
+                },
+                "changes": {
+                    "panel": "calculator"
+                },
+                "task": "Launch an application"
+            }
+        ],
+        "questions": [
+            {
+                "id": "q1",
+                "question": "What is an operating system?",
+                "options": {
+                    "a": "A monitor",
+                    "b": "System software that manages hardware and apps",
+                    "c": "A document"
+                },
+                "correct": "b",
+                "explanation": "An OS manages hardware resources and provides services for applications."
+            },
+            {
+                "id": "q2",
+                "question": "Which is an operating system?",
+                "options": {
+                    "a": "Linux",
+                    "b": "Keyboard",
+                    "c": "Calculator"
+                },
+                "correct": "a",
+                "explanation": "Linux is an operating system family."
+            },
+            {
+                "id": "q3",
+                "question": "What manages memory?",
+                "options": {
+                    "a": "Photo",
+                    "b": "Mouse",
+                    "c": "Operating system"
+                },
+                "correct": "c",
+                "explanation": "The OS allocates memory to running processes."
+            },
+            {
+                "id": "q4",
+                "question": "Which OS is associated with Apple Mac computers?",
+                "options": {
+                    "a": "macOS",
+                    "b": "Windows only",
+                    "c": "Android only"
+                },
+                "correct": "a",
+                "explanation": "macOS is Apple’s desktop operating system."
+            },
+            {
+                "id": "q5",
+                "question": "Why do applications need an OS?",
+                "options": {
+                    "a": "To remove storage",
+                    "b": "To access system services",
+                    "c": "To replace the CPU"
+                },
+                "correct": "b",
+                "explanation": "Applications use OS services for files, memory and devices."
+            }
+        ],
+        "description": "Explore three desktop styles and the services an operating system provides."
+    },
+    {
+        "id": "computer_startup",
+        "title": "Starting, Signing In and Shutting Down",
+        "component": "ComputerStartupLab",
+        "lesson": 2,
+        "lesson_id": 14,
+        "exercise_id": 15,
+        "initial": {
+            "power": "off",
+            "screen": "off"
+        },
+        "actions": [
+            {
+                "id": "power",
+                "label": "Press power button",
+                "requires": {
+                    "power": "off",
+                    "screen": "off"
+                },
+                "changes": {
+                    "power": "on",
+                    "screen": "boot"
+                },
+                "task": "Start computer"
+            },
+            {
+                "id": "boot",
+                "label": "Complete startup",
+                "requires": {
+                    "screen": "boot"
+                },
+                "changes": {
+                    "screen": "signin"
+                },
+                "task": "Reach sign-in screen"
+            },
+            {
+                "id": "signin",
+                "label": "Sign in as Student",
+                "requires": {
+                    "screen": "signin"
+                },
+                "changes": {
+                    "screen": "desktop"
+                },
+                "task": "Sign in",
+                "input": {
+                    "label": "Demo PIN (1234)",
+                    "expected": "1234",
+                    "type": "password"
+                }
+            },
+            {
+                "id": "lock",
+                "label": "Lock screen",
+                "requires": {
+                    "screen": "desktop"
+                },
+                "changes": {
+                    "screen": "locked"
+                },
+                "task": "Lock the computer"
+            },
+            {
+                "id": "unlock",
+                "label": "Unlock screen",
+                "requires": {
+                    "screen": "locked"
+                },
+                "changes": {
+                    "screen": "desktop"
+                },
+                "task": "Unlock computer",
+                "input": {
+                    "label": "Demo PIN (1234)",
+                    "expected": "1234",
+                    "type": "password"
+                }
+            },
+            {
+                "id": "shutdown",
+                "label": "Shut down",
+                "requires": {
+                    "screen": "desktop"
+                },
+                "changes": {
+                    "screen": "off",
+                    "power": "off"
+                },
+                "task": "Shut down safely",
+                "after": [
+                    "power",
+                    "boot",
+                    "signin",
+                    "lock",
+                    "unlock"
+                ]
+            }
+        ],
+        "questions": [
+            {
+                "id": "q1",
+                "question": "What starts when you power on?",
+                "options": {
+                    "a": "A spreadsheet",
+                    "b": "Printer ink",
+                    "c": "Boot process"
+                },
+                "correct": "c",
+                "explanation": "Startup loads the operating system."
+            },
+            {
+                "id": "q2",
+                "question": "Why sign in?",
+                "options": {
+                    "a": "To unplug power",
+                    "b": "To access your account",
+                    "c": "To delete all files"
+                },
+                "correct": "b",
+                "explanation": "Sign-in authenticates a user."
+            },
+            {
+                "id": "q3",
+                "question": "What does locking do?",
+                "options": {
+                    "a": "Protects an active session",
+                    "b": "Powers off",
+                    "c": "Deletes files"
+                },
+                "correct": "a",
+                "explanation": "Locking keeps the session running but requires authentication."
+            },
+            {
+                "id": "q4",
+                "question": "How should you turn off a computer?",
+                "options": {
+                    "a": "Remove RAM",
+                    "b": "Pull the plug",
+                    "c": "Use Shut down"
+                },
+                "correct": "c",
+                "explanation": "Shutdown lets the OS close processes safely."
+            },
+            {
+                "id": "q5",
+                "question": "What should you do before shutdown?",
+                "options": {
+                    "a": "Save work",
+                    "b": "Remove the CPU",
+                    "c": "Disable the keyboard"
+                },
+                "correct": "a",
+                "explanation": "Save work to avoid losing unsaved changes."
+            }
+        ],
+        "description": "Practise a complete startup, sign-in, lock, unlock and shutdown cycle."
+    },
+    {
+        "id": "desktop_explorer",
+        "title": "Understanding the Desktop",
+        "component": "DesktopExplorerLab",
+        "lesson": 3,
+        "lesson_id": 15,
+        "exercise_id": 16,
+        "initial": {
+            "panel": "desktop",
+            "start": false,
+            "window": false,
+            "tray": false
+        },
+        "actions": [
+            {
+                "id": "desktop",
+                "label": "Inspect wallpaper",
+                "requires": {},
+                "changes": {
+                    "panel": "desktop"
+                },
+                "task": "Identify desktop"
+            },
+            {
+                "id": "icons",
+                "label": "Inspect app icons",
+                "requires": {},
+                "changes": {
+                    "panel": "icons"
+                },
+                "task": "Identify icons"
+            },
+            {
+                "id": "taskbar",
+                "label": "Inspect taskbar",
+                "requires": {},
+                "changes": {
+                    "panel": "taskbar"
+                },
+                "task": "Identify taskbar"
+            },
+            {
+                "id": "start",
+                "label": "Open Start menu",
+                "requires": {},
+                "changes": {
+                    "start": true,
+                    "panel": "start"
+                },
+                "task": "Identify Start menu"
+            },
+            {
+                "id": "window",
+                "label": "Open Notes window",
+                "requires": {
+                    "start": true
+                },
+                "changes": {
+                    "window": true,
+                    "start": false,
+                    "panel": "window"
+                },
+                "task": "Identify open window"
+            },
+            {
+                "id": "tray",
+                "label": "Open system tray",
+                "requires": {},
+                "changes": {
+                    "tray": true,
+                    "panel": "tray"
+                },
+                "task": "Identify system tray"
+            }
+        ],
+        "questions": [
+            {
+                "id": "q1",
+                "question": "What is the desktop?",
+                "options": {
+                    "a": "Main workspace",
+                    "b": "USB cable",
+                    "c": "CPU socket"
+                },
+                "correct": "a",
+                "explanation": "The desktop is the main graphical workspace."
+            },
+            {
+                "id": "q2",
+                "question": "What does an icon represent?",
+                "options": {
+                    "a": "A motherboard",
+                    "b": "Electric current",
+                    "c": "An app, file or shortcut"
+                },
+                "correct": "c",
+                "explanation": "Icons represent objects or actions."
+            },
+            {
+                "id": "q3",
+                "question": "Where are running apps commonly shown?",
+                "options": {
+                    "a": "CPU",
+                    "b": "Taskbar",
+                    "c": "Wallpaper only"
+                },
+                "correct": "b",
+                "explanation": "The taskbar shows running or pinned applications."
+            },
+            {
+                "id": "q4",
+                "question": "What opens the application list?",
+                "options": {
+                    "a": "Power cable",
+                    "b": "RAM",
+                    "c": "Start menu"
+                },
+                "correct": "c",
+                "explanation": "The Start menu provides access to applications."
+            },
+            {
+                "id": "q5",
+                "question": "What is often in the system tray?",
+                "options": {
+                    "a": "CPU instructions",
+                    "b": "Clock and status indicators",
+                    "c": "Documents only"
+                },
+                "correct": "b",
+                "explanation": "The tray displays system status and notifications."
+            }
+        ],
+        "description": "Explore six desktop regions using interactive hotspots."
+    },
+    {
+        "id": "application_windows",
+        "title": "Opening and Switching Between Applications",
+        "component": "ApplicationWindowsLab",
+        "lesson": 4,
+        "lesson_id": 16,
+        "exercise_id": 17,
+        "initial": {
+            "notes": "closed",
+            "calculator": "closed",
+            "active": "none",
+            "note": "",
+            "result": 0
+        },
+        "actions": [
+            {
+                "id": "open_notes",
+                "label": "Open Notes",
+                "requires": {
+                    "notes": "closed"
+                },
+                "changes": {
+                    "notes": "open",
+                    "active": "notes"
+                },
+                "task": "Open Notes"
+            },
+            {
+                "id": "write",
+                "label": "Save note",
+                "requires": {
+                    "notes": "open",
+                    "active": "notes"
+                },
+                "changes": {
+                    "note": "Form 1 practice"
+                },
+                "task": "Write in Notes",
+                "input": {
+                    "label": "Type Form 1 practice",
+                    "expected": "Form 1 practice"
+                }
+            },
+            {
+                "id": "open_calc",
+                "label": "Open Calculator",
+                "requires": {
+                    "calculator": "closed"
+                },
+                "changes": {
+                    "calculator": "open",
+                    "active": "calculator"
+                },
+                "task": "Open Calculator"
+            },
+            {
+                "id": "calculate",
+                "label": "Calculate 25 + 15",
+                "requires": {
+                    "calculator": "open",
+                    "active": "calculator"
+                },
+                "changes": {
+                    "result": 40
+                },
+                "task": "Use Calculator",
+                "input": {
+                    "label": "Enter 25+15",
+                    "expected": "25+15"
+                }
+            },
+            {
+                "id": "switch",
+                "label": "Switch to Notes",
+                "requires": {
+                    "notes": "open",
+                    "calculator": "open",
+                    "active": "calculator"
+                },
+                "changes": {
+                    "active": "notes"
+                },
+                "task": "Switch applications"
+            },
+            {
+                "id": "minimize",
+                "label": "Minimise Notes",
+                "requires": {
+                    "notes": "open",
+                    "active": "notes",
+                    "calculator": "open"
+                },
+                "changes": {
+                    "notes": "minimized",
+                    "active": "calculator"
+                },
+                "task": "Minimise a window"
+            },
+            {
+                "id": "restore",
+                "label": "Restore Notes",
+                "requires": {
+                    "notes": "minimized"
+                },
+                "changes": {
+                    "notes": "open",
+                    "active": "notes"
+                },
+                "task": "Restore a window"
+            },
+            {
+                "id": "close",
+                "label": "Close Calculator",
+                "requires": {
+                    "calculator": "open",
+                    "notes": "open"
+                },
+                "changes": {
+                    "calculator": "closed",
+                    "active": "notes"
+                },
+                "task": "Close an application",
+                "after": [
+                    "write",
+                    "calculate",
+                    "restore"
+                ]
+            }
+        ],
+        "questions": [
+            {
+                "id": "q1",
+                "question": "What does minimise do?",
+                "options": {
+                    "a": "Deletes app",
+                    "b": "Hides a window without closing it",
+                    "c": "Shuts down"
+                },
+                "correct": "b",
+                "explanation": "Minimising keeps the application running."
+            },
+            {
+                "id": "q2",
+                "question": "How can you switch apps?",
+                "options": {
+                    "a": "Unplug monitor",
+                    "b": "Delete file",
+                    "c": "Select its taskbar button"
+                },
+                "correct": "c",
+                "explanation": "Taskbar buttons activate running applications."
+            },
+            {
+                "id": "q3",
+                "question": "What does Close usually do?",
+                "options": {
+                    "a": "Changes brightness",
+                    "b": "Closes the window",
+                    "c": "Locks computer"
+                },
+                "correct": "b",
+                "explanation": "Close ends the window; save work first."
+            },
+            {
+                "id": "q4",
+                "question": "Can two apps run together?",
+                "options": {
+                    "a": "Yes",
+                    "b": "Never",
+                    "c": "Only without OS"
+                },
+                "correct": "a",
+                "explanation": "Modern operating systems support multitasking."
+            },
+            {
+                "id": "q5",
+                "question": "What restores a minimised window?",
+                "options": {
+                    "a": "Removing RAM",
+                    "b": "Ejecting USB",
+                    "c": "Selecting its taskbar button"
+                },
+                "correct": "c",
+                "explanation": "Select the running app to restore its window."
+            }
+        ],
+        "description": "Use Notes and Calculator, then practise switching and window controls."
+    },
+    {
+        "id": "files_folders",
+        "title": "Understanding Files and Folders",
+        "component": "FilesFoldersLab",
+        "lesson": 5,
+        "lesson_id": 17,
+        "exercise_id": 18,
+        "initial": {
+            "location": "Documents",
+            "work": false,
+            "english": false,
+            "math": false,
+            "note": false
+        },
+        "actions": [
+            {
+                "id": "create",
+                "label": "New folder",
+                "requires": {
+                    "location": "Documents",
+                    "work": false
+                },
+                "changes": {
+                    "work": true
+                },
+                "task": "Create Form 1 Work",
+                "input": {
+                    "label": "Folder name: Form 1 Work",
+                    "expected": "Form 1 Work"
+                }
+            },
+            {
+                "id": "open",
+                "label": "Open Form 1 Work",
+                "requires": {
+                    "work": true,
+                    "location": "Documents"
+                },
+                "changes": {
+                    "location": "Form 1 Work"
+                },
+                "task": "Navigate into folder"
+            },
+            {
+                "id": "english",
+                "label": "New English folder",
+                "requires": {
+                    "location": "Form 1 Work",
+                    "english": false
+                },
+                "changes": {
+                    "english": true
+                },
+                "task": "Create English folder",
+                "input": {
+                    "label": "Folder name: English",
+                    "expected": "English"
+                }
+            },
+            {
+                "id": "math",
+                "label": "New Mathematics folder",
+                "requires": {
+                    "location": "Form 1 Work",
+                    "math": false
+                },
+                "changes": {
+                    "math": true
+                },
+                "task": "Create Mathematics folder",
+                "input": {
+                    "label": "Folder name: Mathematics",
+                    "expected": "Mathematics"
+                }
+            },
+            {
+                "id": "open_english",
+                "label": "Open English",
+                "requires": {
+                    "english": true,
+                    "location": "Form 1 Work"
+                },
+                "changes": {
+                    "location": "English"
+                },
+                "task": "Navigate to subject folder"
+            },
+            {
+                "id": "note",
+                "label": "Create text file",
+                "requires": {
+                    "location": "English",
+                    "note": false
+                },
+                "changes": {
+                    "note": true
+                },
+                "task": "Create a file inside English",
+                "input": {
+                    "label": "File name: Notes.txt",
+                    "expected": "Notes.txt"
+                }
+            },
+            {
+                "id": "back",
+                "label": "Go up",
+                "requires": {
+                    "location": "English"
+                },
+                "changes": {
+                    "location": "Form 1 Work"
+                },
+                "task": null
+            },
+            {
+                "id": "home",
+                "label": "Go up to Documents",
+                "requires": {
+                    "location": "Form 1 Work"
+                },
+                "changes": {
+                    "location": "Documents"
+                },
+                "task": null
+            }
+        ],
+        "questions": [
+            {
+                "id": "q1",
+                "question": "What is a folder?",
+                "options": {
+                    "a": "A keyboard",
+                    "b": "A CPU",
+                    "c": "Container for files and folders"
+                },
+                "correct": "c",
+                "explanation": "Folders organize files and other folders."
+            },
+            {
+                "id": "q2",
+                "question": "What is a file?",
+                "options": {
+                    "a": "Stored information with a name",
+                    "b": "A power switch",
+                    "c": "A monitor"
+                },
+                "correct": "a",
+                "explanation": "Files contain stored information."
+            },
+            {
+                "id": "q3",
+                "question": "Why create subject folders?",
+                "options": {
+                    "a": "To erase notes",
+                    "b": "To organize school work",
+                    "c": "To slow the computer"
+                },
+                "correct": "b",
+                "explanation": "Subject folders make work easier to find."
+            },
+            {
+                "id": "q4",
+                "question": "Can folders contain other folders?",
+                "options": {
+                    "a": "Only on USB",
+                    "b": "Yes",
+                    "c": "No"
+                },
+                "correct": "b",
+                "explanation": "Nested folders create a hierarchy."
+            },
+            {
+                "id": "q5",
+                "question": "Which is a text file name?",
+                "options": {
+                    "a": "Notes.txt",
+                    "b": "Documents folder",
+                    "c": "USB port"
+                },
+                "correct": "a",
+                "explanation": "The .txt extension commonly identifies plain text."
+            }
+        ],
+        "description": "Create a school folder hierarchy and a sample text file."
+    },
+    {
+        "id": "file_operations",
+        "title": "Creating, Renaming, Copying and Moving Files",
+        "component": "FileOperationsLab",
+        "lesson": 6,
+        "lesson_id": 18,
+        "exercise_id": 19,
+        "initial": {
+            "folders": 0,
+            "renamed": false,
+            "clipboard": "empty",
+            "copied": false,
+            "moved": false,
+            "location": "Documents"
+        },
+        "actions": [
+            {
+                "id": "folder1",
+                "label": "Create folder A",
+                "requires": {
+                    "folders": 0
+                },
+                "changes": {
+                    "folders": 1
+                },
+                "task": "Create Drafts",
+                "input": {
+                    "label": "Folder name: Drafts",
+                    "expected": "Drafts"
+                }
+            },
+            {
+                "id": "folder2",
+                "label": "Create folder B",
+                "requires": {
+                    "folders": 1
+                },
+                "changes": {
+                    "folders": 2
+                },
+                "task": "Create Backup",
+                "input": {
+                    "label": "Folder name: Backup",
+                    "expected": "Backup"
+                }
+            },
+            {
+                "id": "folder3",
+                "label": "Create folder C",
+                "requires": {
+                    "folders": 2
+                },
+                "changes": {
+                    "folders": 3
+                },
+                "task": "Create Finished",
+                "input": {
+                    "label": "Folder name: Finished",
+                    "expected": "Finished"
+                }
+            },
+            {
+                "id": "rename",
+                "label": "Rename Drafts",
+                "requires": {
+                    "folders": 3,
+                    "renamed": false
+                },
+                "changes": {
+                    "renamed": true
+                },
+                "task": "Rename Drafts to School Work",
+                "input": {
+                    "label": "New name: School Work",
+                    "expected": "School Work"
+                }
+            },
+            {
+                "id": "copy",
+                "label": "Copy Notes.txt",
+                "requires": {
+                    "location": "Documents",
+                    "clipboard": "empty"
+                },
+                "changes": {
+                    "clipboard": "copy"
+                },
+                "task": "Copy source file"
+            },
+            {
+                "id": "backup",
+                "label": "Open Backup",
+                "requires": {
+                    "folders": 3,
+                    "location": "Documents"
+                },
+                "changes": {
+                    "location": "Backup"
+                },
+                "task": null
+            },
+            {
+                "id": "paste_copy",
+                "label": "Paste into Backup",
+                "requires": {
+                    "location": "Backup",
+                    "clipboard": "copy"
+                },
+                "changes": {
+                    "copied": true,
+                    "clipboard": "empty"
+                },
+                "task": "Paste a copy"
+            },
+            {
+                "id": "up",
+                "label": "Go to Documents",
+                "requires": {},
+                "changes": {
+                    "location": "Documents"
+                },
+                "task": null
+            },
+            {
+                "id": "cut",
+                "label": "Cut Photo.jpg",
+                "requires": {
+                    "location": "Documents",
+                    "clipboard": "empty",
+                    "moved": false
+                },
+                "changes": {
+                    "clipboard": "cut"
+                },
+                "task": "Cut source file"
+            },
+            {
+                "id": "finished",
+                "label": "Open Finished",
+                "requires": {
+                    "folders": 3,
+                    "location": "Documents"
+                },
+                "changes": {
+                    "location": "Finished"
+                },
+                "task": null
+            },
+            {
+                "id": "paste_move",
+                "label": "Paste into Finished",
+                "requires": {
+                    "location": "Finished",
+                    "clipboard": "cut"
+                },
+                "changes": {
+                    "moved": true,
+                    "clipboard": "empty"
+                },
+                "task": "Move file to Finished"
+            }
+        ],
+        "questions": [
+            {
+                "id": "q1",
+                "question": "What does Copy do?",
+                "options": {
+                    "a": "Creates another copy",
+                    "b": "Renames folder",
+                    "c": "Deletes original"
+                },
+                "correct": "a",
+                "explanation": "Copy leaves the original in place."
+            },
+            {
+                "id": "q2",
+                "question": "What does Cut and Paste do?",
+                "options": {
+                    "a": "Changes extension only",
+                    "b": "Moves file",
+                    "c": "Prints file"
+                },
+                "correct": "b",
+                "explanation": "Cut and paste transfers the file to a destination."
+            },
+            {
+                "id": "q3",
+                "question": "What does Rename change?",
+                "options": {
+                    "a": "File contents",
+                    "b": "CPU speed",
+                    "c": "Name"
+                },
+                "correct": "c",
+                "explanation": "Rename changes the name, not the contents."
+            },
+            {
+                "id": "q4",
+                "question": "What should you check before moving a file?",
+                "options": {
+                    "a": "Monitor size",
+                    "b": "Keyboard colour",
+                    "c": "Destination folder"
+                },
+                "correct": "c",
+                "explanation": "Choose the correct destination to keep files organized."
+            },
+            {
+                "id": "q5",
+                "question": "Why make a backup?",
+                "options": {
+                    "a": "To turn off the OS",
+                    "b": "To retain another copy",
+                    "c": "To delete the original"
+                },
+                "correct": "b",
+                "explanation": "A backup helps recover lost information."
+            }
+        ],
+        "description": "Create, rename, copy and move files using a virtual clipboard and folders."
+    },
+    {
+        "id": "file_extensions",
+        "title": "File Names, Extensions and File Locations",
+        "component": "FileExtensionsLab",
+        "lesson": 7,
+        "lesson_id": 19,
+        "exercise_id": 20,
+        "initial": {
+            "location": "Home",
+            "selected": "none",
+            "doc": false,
+            "image": false,
+            "sheet": false,
+            "found": false
+        },
+        "actions": [
+            {
+                "id": "documents",
+                "label": "Open Documents",
+                "requires": {
+                    "location": "Home"
+                },
+                "changes": {
+                    "location": "Documents",
+                    "selected": "none"
+                },
+                "task": null
+            },
+            {
+                "id": "inspect_doc",
+                "label": "Inspect Report.docx",
+                "requires": {
+                    "location": "Documents"
+                },
+                "changes": {
+                    "selected": "Report.docx"
+                },
+                "task": null
+            },
+            {
+                "id": "doc",
+                "label": "Identify extension",
+                "requires": {
+                    "selected": "Report.docx"
+                },
+                "changes": {
+                    "doc": true
+                },
+                "task": "Identify .docx",
+                "input": {
+                    "label": "Extension including dot: .docx",
+                    "expected": ".docx"
+                }
+            },
+            {
+                "id": "pictures",
+                "label": "Open Pictures",
+                "requires": {},
+                "changes": {
+                    "location": "Pictures",
+                    "selected": "none"
+                },
+                "task": null
+            },
+            {
+                "id": "inspect_image",
+                "label": "Inspect Photo.jpg",
+                "requires": {
+                    "location": "Pictures"
+                },
+                "changes": {
+                    "selected": "Photo.jpg"
+                },
+                "task": null
+            },
+            {
+                "id": "image",
+                "label": "Identify image extension",
+                "requires": {
+                    "selected": "Photo.jpg"
+                },
+                "changes": {
+                    "image": true
+                },
+                "task": "Identify .jpg",
+                "input": {
+                    "label": "Extension: .jpg",
+                    "expected": ".jpg"
+                }
+            },
+            {
+                "id": "home",
+                "label": "Go Home",
+                "requires": {},
+                "changes": {
+                    "location": "Home",
+                    "selected": "none"
+                },
+                "task": null
+            },
+            {
+                "id": "school",
+                "label": "Open School",
+                "requires": {
+                    "location": "Documents"
+                },
+                "changes": {
+                    "location": "School",
+                    "selected": "none"
+                },
+                "task": "Trace folder path"
+            },
+            {
+                "id": "inspect_sheet",
+                "label": "Inspect Marks.xlsx",
+                "requires": {
+                    "location": "School"
+                },
+                "changes": {
+                    "selected": "Marks.xlsx",
+                    "found": true
+                },
+                "task": "Locate spreadsheet"
+            },
+            {
+                "id": "sheet",
+                "label": "Identify spreadsheet extension",
+                "requires": {
+                    "selected": "Marks.xlsx"
+                },
+                "changes": {
+                    "sheet": true
+                },
+                "task": "Identify .xlsx",
+                "input": {
+                    "label": "Extension: .xlsx",
+                    "expected": ".xlsx"
+                }
+            }
+        ],
+        "questions": [
+            {
+                "id": "q1",
+                "question": "What is a file extension?",
+                "options": {
+                    "a": "Folder colour",
+                    "b": "Suffix indicating file type",
+                    "c": "CPU model"
+                },
+                "correct": "b",
+                "explanation": "An extension often identifies a file format."
+            },
+            {
+                "id": "q2",
+                "question": "Which extension commonly identifies a photo?",
+                "options": {
+                    "a": ".xlsx",
+                    "b": ".exe",
+                    "c": ".jpg"
+                },
+                "correct": "c",
+                "explanation": "JPEG images commonly use .jpg."
+            },
+            {
+                "id": "q3",
+                "question": "Which is a spreadsheet extension?",
+                "options": {
+                    "a": ".xlsx",
+                    "b": ".mp3",
+                    "c": ".png"
+                },
+                "correct": "a",
+                "explanation": "Excel workbooks commonly use .xlsx."
+            },
+            {
+                "id": "q4",
+                "question": "What does a file path describe?",
+                "options": {
+                    "a": "Screen brightness",
+                    "b": "Location in a folder hierarchy",
+                    "c": "RAM size"
+                },
+                "correct": "b",
+                "explanation": "A path identifies where a file is stored."
+            },
+            {
+                "id": "q5",
+                "question": "Does changing .jpg to .docx convert the file?",
+                "options": {
+                    "a": "No",
+                    "b": "Always on USB",
+                    "c": "Yes"
+                },
+                "correct": "a",
+                "explanation": "Renaming an extension does not convert file contents."
+            }
+        ],
+        "description": "Inspect sample file properties and trace Home/Documents/School/Marks.xlsx."
+    },
+    {
+        "id": "downloads_usb",
+        "title": "Downloads, USB Drives and Safe File Handling",
+        "component": "DownloadsUsbLab",
+        "lesson": 8,
+        "lesson_id": 20,
+        "exercise_id": 21,
+        "initial": {
+            "location": "Browser",
+            "downloaded": false,
+            "usb": false,
+            "clipboard": false,
+            "copied": false,
+            "ejected": false
+        },
+        "actions": [
+            {
+                "id": "download",
+                "label": "Download School Guide.pdf",
+                "requires": {
+                    "location": "Browser",
+                    "downloaded": false
+                },
+                "changes": {
+                    "downloaded": true
+                },
+                "task": "Download sample file"
+            },
+            {
+                "id": "downloads",
+                "label": "Open Downloads",
+                "requires": {
+                    "downloaded": true
+                },
+                "changes": {
+                    "location": "Downloads"
+                },
+                "task": "Locate downloaded file"
+            },
+            {
+                "id": "connect",
+                "label": "Insert USB drive",
+                "requires": {
+                    "usb": false
+                },
+                "changes": {
+                    "usb": true,
+                    "ejected": false
+                },
+                "task": "Connect USB drive"
+            },
+            {
+                "id": "copy",
+                "label": "Copy School Guide.pdf",
+                "requires": {
+                    "location": "Downloads",
+                    "downloaded": true,
+                    "usb": true
+                },
+                "changes": {
+                    "clipboard": true
+                },
+                "task": "Copy downloaded file"
+            },
+            {
+                "id": "open_usb",
+                "label": "Open USB drive",
+                "requires": {
+                    "usb": true
+                },
+                "changes": {
+                    "location": "USB"
+                },
+                "task": null
+            },
+            {
+                "id": "paste",
+                "label": "Paste into USB",
+                "requires": {
+                    "location": "USB",
+                    "usb": true,
+                    "clipboard": true
+                },
+                "changes": {
+                    "copied": true,
+                    "clipboard": false
+                },
+                "task": "Save file to USB"
+            },
+            {
+                "id": "eject",
+                "label": "Safely eject USB",
+                "requires": {
+                    "usb": true,
+                    "copied": true,
+                    "clipboard": false
+                },
+                "changes": {
+                    "usb": false,
+                    "ejected": true,
+                    "location": "Downloads"
+                },
+                "task": "Safely eject drive"
+            }
+        ],
+        "questions": [
+            {
+                "id": "q1",
+                "question": "Where do browser downloads often go?",
+                "options": {
+                    "a": "Recycle Bin always",
+                    "b": "CPU socket",
+                    "c": "Downloads folder"
+                },
+                "correct": "c",
+                "explanation": "Browsers commonly save downloads in Downloads."
+            },
+            {
+                "id": "q2",
+                "question": "What is a USB flash drive?",
+                "options": {
+                    "a": "Removable storage",
+                    "b": "A display",
+                    "c": "An operating system"
+                },
+                "correct": "a",
+                "explanation": "USB flash drives store files."
+            },
+            {
+                "id": "q3",
+                "question": "Why eject a USB drive safely?",
+                "options": {
+                    "a": "To install RAM",
+                    "b": "To finish pending writes",
+                    "c": "To change its colour"
+                },
+                "correct": "b",
+                "explanation": "Safe ejection helps avoid interrupted writes."
+            },
+            {
+                "id": "q4",
+                "question": "What should you check before downloading?",
+                "options": {
+                    "a": "Source trustworthiness",
+                    "b": "Wallpaper",
+                    "c": "Keyboard size"
+                },
+                "correct": "a",
+                "explanation": "Use trusted sources and avoid suspicious files."
+            },
+            {
+                "id": "q5",
+                "question": "After copying a file, where is the original?",
+                "options": {
+                    "a": "Always deleted",
+                    "b": "Still in its original location",
+                    "c": "Inside CPU"
+                },
+                "correct": "b",
+                "explanation": "Copy preserves the original."
+            }
+        ],
+        "description": "Download a simulated PDF, copy it to removable storage and safely eject."
+    },
+    {
+        "id": "application_installer",
+        "title": "Installing and Uninstalling Applications",
+        "component": "ApplicationInstallerLab",
+        "lesson": 9,
+        "lesson_id": 21,
+        "exercise_id": 22,
+        "initial": {
+            "stage": "store",
+            "trusted": false,
+            "installed": false,
+            "launched": false,
+            "removed": false
+        },
+        "actions": [
+            {
+                "id": "source",
+                "label": "Choose verified School Notes installer",
+                "requires": {
+                    "stage": "store"
+                },
+                "changes": {
+                    "stage": "review",
+                    "trusted": true
+                },
+                "task": "Choose trusted source"
+            },
+            {
+                "id": "review",
+                "label": "Review permissions and license",
+                "requires": {
+                    "stage": "review",
+                    "trusted": true
+                },
+                "changes": {
+                    "stage": "confirm"
+                },
+                "task": "Review installer"
+            },
+            {
+                "id": "install",
+                "label": "Install School Notes",
+                "requires": {
+                    "stage": "confirm"
+                },
+                "changes": {
+                    "stage": "installed",
+                    "installed": true
+                },
+                "task": "Install application"
+            },
+            {
+                "id": "launch",
+                "label": "Launch School Notes",
+                "requires": {
+                    "installed": true,
+                    "stage": "installed"
+                },
+                "changes": {
+                    "stage": "app",
+                    "launched": true
+                },
+                "task": "Launch installed app"
+            },
+            {
+                "id": "manager",
+                "label": "Open Installed Apps",
+                "requires": {
+                    "stage": "app"
+                },
+                "changes": {
+                    "stage": "manager"
+                },
+                "task": "Locate installed application"
+            },
+            {
+                "id": "remove",
+                "label": "Uninstall School Notes",
+                "requires": {
+                    "stage": "manager",
+                    "installed": true
+                },
+                "changes": {
+                    "stage": "remove_confirm"
+                },
+                "task": "Request uninstall"
+            },
+            {
+                "id": "confirm",
+                "label": "Confirm uninstall",
+                "requires": {
+                    "stage": "remove_confirm"
+                },
+                "changes": {
+                    "stage": "store",
+                    "installed": false,
+                    "removed": true
+                },
+                "task": "Complete uninstall"
+            }
+        ],
+        "questions": [
+            {
+                "id": "q1",
+                "question": "Where should you obtain software?",
+                "options": {
+                    "a": "Trusted official source",
+                    "b": "Random attachment",
+                    "c": "Unknown pop-up"
+                },
+                "correct": "a",
+                "explanation": "Trusted sources reduce malware risk."
+            },
+            {
+                "id": "q2",
+                "question": "What does installation do?",
+                "options": {
+                    "a": "Deletes OS always",
+                    "b": "Removes monitor",
+                    "c": "Prepares software to run"
+                },
+                "correct": "c",
+                "explanation": "Installation places and configures application files."
+            },
+            {
+                "id": "q3",
+                "question": "What should you review before installing?",
+                "options": {
+                    "a": "Wallpaper",
+                    "b": "Permissions and requirements",
+                    "c": "Mouse colour"
+                },
+                "correct": "b",
+                "explanation": "Review permissions, requirements and source."
+            },
+            {
+                "id": "q4",
+                "question": "How should you remove an installed app?",
+                "options": {
+                    "a": "Use uninstall tools",
+                    "b": "Unplug power",
+                    "c": "Delete random system files"
+                },
+                "correct": "a",
+                "explanation": "Uninstall tools remove application components safely."
+            },
+            {
+                "id": "q5",
+                "question": "Can uninstalling remove app data?",
+                "options": {
+                    "a": "Only on paper",
+                    "b": "Never",
+                    "c": "Sometimes"
+                },
+                "correct": "c",
+                "explanation": "Some uninstallers remove settings or data; back up important files."
+            }
+        ],
+        "description": "Follow a safe installation wizard, launch the app and uninstall it."
+    },
+    {
+        "id": "computer_settings",
+        "title": "Changing Basic Computer Settings",
+        "component": "ComputerSettingsLab",
+        "lesson": 10,
+        "lesson_id": 22,
+        "exercise_id": 23,
+        "initial": {
+            "brightness": 50,
+            "resolution": "1280×720",
+            "volume": 30,
+            "date": "2026-01-01",
+            "time": "09:00",
+            "zone": "UTC"
+        },
+        "actions": [
+            {
+                "id": "brightness",
+                "label": "Apply brightness",
+                "requires": {},
+                "changes": {
+                    "brightness": 75
+                },
+                "task": "Adjust brightness to 75%",
+                "input": {
+                    "label": "Brightness (%)",
+                    "expected": "75",
+                    "type": "range"
+                }
+            },
+            {
+                "id": "resolution",
+                "label": "Apply display resolution",
+                "requires": {},
+                "changes": {
+                    "resolution": "1920×1080"
+                },
+                "task": "Change display resolution",
+                "input": {
+                    "label": "Resolution",
+                    "expected": "1920×1080",
+                    "choices": [
+                        "1280×720",
+                        "1920×1080",
+                        "800×600"
+                    ]
+                }
+            },
+            {
+                "id": "volume",
+                "label": "Apply sound volume",
+                "requires": {},
+                "changes": {
+                    "volume": 60
+                },
+                "task": "Adjust volume to 60%",
+                "input": {
+                    "label": "Volume (%)",
+                    "expected": "60",
+                    "type": "range"
+                }
+            },
+            {
+                "id": "date",
+                "label": "Apply date",
+                "requires": {},
+                "changes": {
+                    "date": "2026-09-15"
+                },
+                "task": "Set sample date",
+                "input": {
+                    "label": "Set 2026-09-15",
+                    "expected": "2026-09-15",
+                    "type": "date"
+                }
+            },
+            {
+                "id": "time",
+                "label": "Apply time",
+                "requires": {},
+                "changes": {
+                    "time": "10:30"
+                },
+                "task": "Set sample time",
+                "input": {
+                    "label": "Set 10:30",
+                    "expected": "10:30",
+                    "type": "time"
+                }
+            },
+            {
+                "id": "zone",
+                "label": "Apply time zone",
+                "requires": {},
+                "changes": {
+                    "zone": "Africa/Lagos"
+                },
+                "task": "Set time zone",
+                "input": {
+                    "label": "Select Africa/Lagos",
+                    "expected": "Africa/Lagos",
+                    "choices": [
+                        "UTC",
+                        "Africa/Lagos",
+                        "Asia/Tokyo"
+                    ]
+                }
+            }
+        ],
+        "questions": [
+            {
+                "id": "q1",
+                "question": "What does brightness control?",
+                "options": {
+                    "a": "File size",
+                    "b": "Screen light intensity",
+                    "c": "CPU model"
+                },
+                "correct": "b",
+                "explanation": "Brightness changes display light intensity."
+            },
+            {
+                "id": "q2",
+                "question": "What does resolution describe?",
+                "options": {
+                    "a": "Number of display pixels",
+                    "b": "Password length",
+                    "c": "Sound level"
+                },
+                "correct": "a",
+                "explanation": "Resolution describes pixel dimensions."
+            },
+            {
+                "id": "q3",
+                "question": "What controls audio loudness?",
+                "options": {
+                    "a": "Wallpaper",
+                    "b": "Date",
+                    "c": "Volume"
+                },
+                "correct": "c",
+                "explanation": "Volume adjusts audio output level."
+            },
+            {
+                "id": "q4",
+                "question": "Why set the correct time zone?",
+                "options": {
+                    "a": "To change RAM",
+                    "b": "To delete files",
+                    "c": "To show appropriate local time"
+                },
+                "correct": "c",
+                "explanation": "Time zones determine local clock offsets."
+            },
+            {
+                "id": "q5",
+                "question": "What should you do with unfamiliar settings?",
+                "options": {
+                    "a": "Understand them before changing",
+                    "b": "Delete the OS",
+                    "c": "Change everything"
+                },
+                "correct": "a",
+                "explanation": "Understand settings to avoid unwanted changes."
+            }
+        ],
+        "description": "Adjust a simulated display, sound and clock. The host device is not changed."
+    },
+    {
+        "id": "account_security",
+        "title": "User Accounts, Passwords and Computer Safety",
+        "component": "AccountSecurityLab",
+        "lesson": 11,
+        "lesson_id": 23,
+        "exercise_id": 24,
+        "initial": {
+            "account": "Guest",
+            "passwordSet": false,
+            "locked": false,
+            "email": "pending",
+            "usb": "pending",
+            "update": "pending"
+        },
+        "actions": [
+            {
+                "id": "account",
+                "label": "Create sample Student account",
+                "requires": {
+                    "account": "Guest"
+                },
+                "changes": {
+                    "account": "Student"
+                },
+                "task": "Create sample account"
+            },
+            {
+                "id": "password",
+                "label": "Choose strong demo password",
+                "requires": {
+                    "account": "Student"
+                },
+                "changes": {
+                    "passwordSet": true
+                },
+                "task": "Choose strong sample password",
+                "input": {
+                    "label": "Choose a fictional password (never use your own)",
+                    "expected": "River!Cloud7-Moon",
+                    "choices": [
+                        "123456",
+                        "student",
+                        "River!Cloud7-Moon"
+                    ]
+                }
+            },
+            {
+                "id": "lock",
+                "label": "Lock Student account",
+                "requires": {
+                    "passwordSet": true
+                },
+                "changes": {
+                    "locked": true
+                },
+                "task": "Lock account"
+            },
+            {
+                "id": "email",
+                "label": "Handle suspicious email",
+                "requires": {},
+                "changes": {
+                    "email": "reported"
+                },
+                "task": "Report suspicious attachment",
+                "input": {
+                    "label": "Unknown sender asks you to open an attachment",
+                    "expected": "Report and do not open",
+                    "choices": [
+                        "Open immediately",
+                        "Report and do not open",
+                        "Forward to everyone"
+                    ]
+                }
+            },
+            {
+                "id": "usb",
+                "label": "Handle unknown USB",
+                "requires": {},
+                "changes": {
+                    "usb": "declined"
+                },
+                "task": "Reject unknown USB",
+                "input": {
+                    "label": "You find an unknown USB drive",
+                    "expected": "Do not connect it",
+                    "choices": [
+                        "Connect it",
+                        "Do not connect it",
+                        "Run every file"
+                    ]
+                }
+            },
+            {
+                "id": "update",
+                "label": "Handle security update",
+                "requires": {},
+                "changes": {
+                    "update": "approved"
+                },
+                "task": "Choose trusted update",
+                "input": {
+                    "label": "Official system update is available",
+                    "expected": "Use official update settings",
+                    "choices": [
+                        "Ignore forever",
+                        "Use official update settings",
+                        "Download from random site"
+                    ]
+                }
+            }
+        ],
+        "questions": [
+            {
+                "id": "q1",
+                "question": "What is a strong password?",
+                "options": {
+                    "a": "Your name only",
+                    "b": "123456",
+                    "c": "Long and hard to guess"
+                },
+                "correct": "c",
+                "explanation": "Long, unique passwords are harder to guess."
+            },
+            {
+                "id": "q2",
+                "question": "Should you share your password?",
+                "options": {
+                    "a": "With everyone",
+                    "b": "No",
+                    "c": "On public chat"
+                },
+                "correct": "b",
+                "explanation": "Keep passwords private."
+            },
+            {
+                "id": "q3",
+                "question": "What should you do with unknown attachments?",
+                "options": {
+                    "a": "Avoid opening and report",
+                    "b": "Disable protection",
+                    "c": "Open all"
+                },
+                "correct": "a",
+                "explanation": "Suspicious attachments may contain malware."
+            },
+            {
+                "id": "q4",
+                "question": "Why lock your screen?",
+                "options": {
+                    "a": "Increase RAM",
+                    "b": "Prevent unauthorized access",
+                    "c": "Erase files"
+                },
+                "correct": "b",
+                "explanation": "Locking protects your active session."
+            },
+            {
+                "id": "q5",
+                "question": "Why install trusted security updates?",
+                "options": {
+                    "a": "To change wallpaper",
+                    "b": "To remove keyboard",
+                    "c": "To fix vulnerabilities"
+                },
+                "correct": "c",
+                "explanation": "Updates often fix security weaknesses."
+            }
+        ],
+        "description": "Use fictional account credentials and practise safe decisions."
+    },
+    {
+        "id": "computer_troubleshooting",
+        "title": "Basic Computer Problems and Troubleshooting",
+        "component": "ComputerTroubleshootingLab",
+        "lesson": 12,
+        "lesson_id": 24,
+        "exercise_id": 25,
+        "initial": {
+            "sound": "muted",
+            "app": "frozen",
+            "mouse": "disconnected",
+            "soundChecked": false,
+            "appChecked": false,
+            "mouseChecked": false,
+            "soundTest": false,
+            "appTest": false,
+            "mouseTest": false
+        },
+        "actions": [
+            {
+                "id": "check_sound",
+                "label": "Inspect sound settings",
+                "requires": {},
+                "changes": {
+                    "soundChecked": true
+                },
+                "task": "Diagnose muted audio"
+            },
+            {
+                "id": "unmute",
+                "label": "Unmute audio",
+                "requires": {
+                    "soundChecked": true
+                },
+                "changes": {
+                    "sound": "working"
+                },
+                "task": "Restore sound"
+            },
+            {
+                "id": "test_sound",
+                "label": "Test sound output",
+                "requires": {
+                    "sound": "working"
+                },
+                "changes": {
+                    "soundTest": true
+                },
+                "task": "Verify sound"
+            },
+            {
+                "id": "check_app",
+                "label": "Inspect Task Manager",
+                "requires": {},
+                "changes": {
+                    "appChecked": true
+                },
+                "task": "Diagnose frozen app"
+            },
+            {
+                "id": "end_app",
+                "label": "End unresponsive Notes",
+                "requires": {
+                    "appChecked": true,
+                    "app": "frozen"
+                },
+                "changes": {
+                    "app": "closed"
+                },
+                "task": "Close frozen application"
+            },
+            {
+                "id": "reopen",
+                "label": "Reopen Notes",
+                "requires": {
+                    "app": "closed"
+                },
+                "changes": {
+                    "app": "working"
+                },
+                "task": "Restart application"
+            },
+            {
+                "id": "test_app",
+                "label": "Test Notes response",
+                "requires": {
+                    "app": "working"
+                },
+                "changes": {
+                    "appTest": true
+                },
+                "task": "Verify app response"
+            },
+            {
+                "id": "check_mouse",
+                "label": "Inspect USB connection",
+                "requires": {},
+                "changes": {
+                    "mouseChecked": true
+                },
+                "task": "Diagnose disconnected mouse"
+            },
+            {
+                "id": "connect",
+                "label": "Reconnect mouse",
+                "requires": {
+                    "mouseChecked": true
+                },
+                "changes": {
+                    "mouse": "working"
+                },
+                "task": "Restore mouse connection"
+            },
+            {
+                "id": "test_mouse",
+                "label": "Test mouse pointer",
+                "requires": {
+                    "mouse": "working"
+                },
+                "changes": {
+                    "mouseTest": true
+                },
+                "task": "Verify mouse response"
+            }
+        ],
+        "questions": [
+            {
+                "id": "q1",
+                "question": "First check when sound is absent?",
+                "options": {
+                    "a": "Volume and mute",
+                    "b": "Delete files",
+                    "c": "Remove CPU"
+                },
+                "correct": "a",
+                "explanation": "Start with simple sound settings."
+            },
+            {
+                "id": "q2",
+                "question": "What can help close a frozen app?",
+                "options": {
+                    "a": "USB drive",
+                    "b": "Task Manager",
+                    "c": "Wallpaper"
+                },
+                "correct": "b",
+                "explanation": "Task Manager can end an unresponsive process."
+            },
+            {
+                "id": "q3",
+                "question": "What should you check for a disconnected mouse?",
+                "options": {
+                    "a": "Date",
+                    "b": "File extension",
+                    "c": "Cable or wireless connection"
+                },
+                "correct": "c",
+                "explanation": "Check the connection and power first."
+            },
+            {
+                "id": "q4",
+                "question": "Why test after a repair?",
+                "options": {
+                    "a": "Delete evidence",
+                    "b": "Verify the problem is resolved",
+                    "c": "Change password"
+                },
+                "correct": "b",
+                "explanation": "Testing confirms the repair worked."
+            },
+            {
+                "id": "q5",
+                "question": "If a problem persists, what should you do?",
+                "options": {
+                    "a": "Ask a teacher or technician",
+                    "b": "Open power supply",
+                    "c": "Delete system files"
+                },
+                "correct": "a",
+                "explanation": "Escalate safely when basic checks do not solve the issue."
+            }
+        ],
+        "description": "Diagnose three faults, apply safe fixes and verify each repair."
+    }
+]

@@ -50,6 +50,8 @@ class User(AbstractBaseUser, PermissionsMixin):
         SUPER_ADMIN = "SUPER_ADMIN", "Super Admin"
         ADMIN = "ADMIN", "Admin"
         MANAGER = "MANAGER", "Manager"
+        STUDENT = "STUDENT", "Student"
+        TEACHER = "TEACHER", "Teacher"
         STAFF = "STAFF", "Staff"
         CLIENT = "CLIENT", "Client"
 
@@ -91,6 +93,17 @@ class User(AbstractBaseUser, PermissionsMixin):
         default=False,
     )
 
+    # Email ownership verification
+    is_email_verified = models.BooleanField(
+        default=False,
+        db_index=True,
+    )
+
+    email_verified_at = models.DateTimeField(
+        null=True,
+        blank=True,
+    )
+
     date_joined = models.DateTimeField(
         default=timezone.now,
     )
@@ -125,3 +138,118 @@ class User(AbstractBaseUser, PermissionsMixin):
 
     def is_client(self):
         return self.role == self.Role.CLIENT
+
+class EmailVerificationOTP(models.Model):
+
+    class Purpose(models.TextChoices):
+        EMAIL_VERIFICATION = (
+            "EMAIL_VERIFICATION",
+            "Email Verification",
+        )
+        PASSWORD_RESET = (
+            "PASSWORD_RESET",
+            "Password Reset",
+        )
+        EMAIL_CHANGE = (
+            "EMAIL_CHANGE",
+            "Email Change",
+        )
+
+    user = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name="email_verification_otps",
+    )
+
+    email = models.EmailField()
+
+    purpose = models.CharField(
+        max_length=30,
+        choices=Purpose.choices,
+        default=Purpose.EMAIL_VERIFICATION,
+    )
+
+    code_hash = models.CharField(
+        max_length=128,
+    )
+
+    attempts = models.PositiveSmallIntegerField(
+        default=0,
+    )
+
+    max_attempts = models.PositiveSmallIntegerField(
+        default=5,
+    )
+
+    created_at = models.DateTimeField(
+        auto_now_add=True,
+    )
+
+    expires_at = models.DateTimeField()
+
+    sent_at = models.DateTimeField(
+        null=True,
+        blank=True,
+    )
+
+    consumed_at = models.DateTimeField(
+        null=True,
+        blank=True,
+    )
+
+    invalidated_at = models.DateTimeField(
+        null=True,
+        blank=True,
+    )
+
+    class Meta:
+        ordering = ["-created_at"]
+
+        indexes = [
+            models.Index(
+                fields=["user", "purpose", "created_at"],
+                name="auth_otp_user_purpose_idx",
+            ),
+            models.Index(
+                fields=["expires_at"],
+                name="auth_otp_expiry_idx",
+            ),
+        ]
+
+        constraints = [
+            models.UniqueConstraint(
+                fields=["user", "purpose"],
+                condition=models.Q(
+                    consumed_at__isnull=True,
+                    invalidated_at__isnull=True,
+                ),
+                name="auth_unique_active_otp",
+            ),
+        ]
+
+    @property
+    def is_expired(self):
+        return timezone.now() >= self.expires_at
+
+    @property
+    def is_usable(self):
+        return (
+            self.sent_at is not None
+            and self.consumed_at is None
+            and self.invalidated_at is None
+            and not self.is_expired
+            and self.attempts < self.max_attempts
+        )
+
+    def __str__(self):
+        return (
+            f"OTP {self.pk} | "
+            f"User {self.user_id} | "
+            f"{self.purpose}"
+        )
+
+from .academy_security_models import AcademySecurity, AcademyTrustedDevice, AcademyLoginChallenge
+
+
+# FTA_ACADEMY_SESSION_MODEL_V1
+from .academy_session_models import AcademySession

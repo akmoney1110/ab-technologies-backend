@@ -1,0 +1,22 @@
+from django.core.exceptions import ValidationError as DjangoValidationError
+from django.shortcuts import get_object_or_404
+from rest_framework.exceptions import ValidationError
+from rest_framework.response import Response
+from learning.admission_api import Base
+from learning.admission_billing_models import AcademyInvoice
+from learning.services.payment_routing import providers_for
+from learning.services.admission_gateway import config
+
+class PaymentOptions(Base):
+    def get(self, request, reference):
+        invoice = get_object_or_404(AcademyInvoice.objects.select_related('application','quote'), reference=reference, application__applicant=request.user)
+        try:
+            routes = providers_for(invoice)
+        except DjangoValidationError as e:
+            raise ValidationError(e.messages)
+        available = []
+        for provider in routes:
+            try: config(provider)
+            except DjangoValidationError: continue
+            available.append(provider)
+        return Response({'currency': invoice.currency, 'providers': available, 'sandbox': True, 'status': invoice.status})

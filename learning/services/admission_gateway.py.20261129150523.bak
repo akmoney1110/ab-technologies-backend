@@ -1,0 +1,160 @@
+
+import os
+from decimal import Decimal
+from urllib.parse import urlparse
+import requests
+from django.conf import settings
+from django.core.exceptions import ValidationError
+from django.db import transaction
+from django.utils import timezone
+from learning.admission_billing_models import AcademyInvoice, AcademyPaymentTransaction as Payment
+from learning.admission_models import AdmissionApplication, AdmissionPolicy
+
+
+def config(provider, environment=None):
+    if provider not in ('PAYSTACK','FLUTTERWAVE'):
+        raise ValidationError('Unknown provider.')
+    sandbox = getattr(settings, 'ACADEMY_PAYMENT_SANDBOX_ENABLED', True)
+    environment = environment or ('TEST' if sandbox else 'LIVE')
+    if environment not in ('TEST','LIVE'):
+        raise ValidationError('Legacy payment requires manual reconciliation.')
+    sandbox = environment == 'TEST'
+    key = os.environ.get(provider + '_' + environment + '_SECRET_KEY', '') or os.environ.get(provider + '_SECRET_KEY', '')
+    prefix = ('sk_test_' if sandbox else 'sk_live_') if provider == 'PAYSTACK' else ('FLWSECK_TEST-' if sandbox else 'FLWSECK-')
+    if not key.startswith(prefix) or (not sandbox and ('TEST' in key[:20] or not getattr(settings,'ACADEMY_LIVE_SETTLEMENT_ENABLED',False) or getattr(settings,'ACADEMY_PAYMENT_SANDBOX_ENABLED',True))):
+        raise ValidationError('Payment credentials or settlement mode unavailable.')
+    return key
+
+
+def call(provider, method, path, payload=None, environment=None):
+    base = {'PAYSTACK':'https://api.paystack.co','FLUTTERWAVE':'https://api.flutterwave.com/v3'}[provider]
+    try:
+        response = requests.request(method, base + path, json=payload, headers={'Authorization':'Bearer '+config(provider, environment)}, timeout=(5,20), allow_redirects=False)
+        response.raise_for_status()
+        data = response.json()
+        if not isinstance(data, dict): raise ValueError()
+        return data
+    except (requests.RequestException, ValueError):
+        raise ValidationError('Provider response unavailable. Reconcile before retrying.')
+
+
+def start(user, reference, provider):
+    config(provider)
+    callback = getattr(settings,'ACADEMY_PAYMENT_RETURN_URL','')
+    parsed = urlparse(callback)
+    sandbox = getattr(settings, 'ACADEMY_PAYMENT_SANDBOX_ENABLED', True)
+
+    local_test = (
+        sandbox
+        and parsed.scheme == 'http'
+        and parsed.hostname in ('localhost', '127.0.0.1')
+    )
+
+    secure_url = (
+        parsed.scheme == 'https'
+        and bool(parsed.hostname)
+        and parsed.hostname not in (
+            'your-actual-host',
+            'your-domain.com',
+        )
+    )
+
+    if not (local_test or secure_url):
+        raise ValidationError(
+            'Configure a valid Academy payment return URL.'
+        )
+    with transaction.atomic():
+        app = AdmissionApplication.objects.select_for_update().filter(academy_invoices__reference=reference,applicant=user).first()
+        if not app or app.status not in ('PAYMENT_REQUIRED','ENROLLED') or app.free_enrollment or not getattr(settings,'ACADEMY_ADMISSIONS_ENABLED',False) or not AdmissionPolicy.objects.filter(level_id=app.level_id,is_open=True).exists():
+            raise ValidationError('Application is not eligible.')
+        invoice=AcademyInvoice.objects.select_for_update().get(reference=reference,application=app)
+        from .payment_routing import providers_for
+        if provider not in providers_for(invoice):
+            raise ValidationError('Provider not available for your residence.')
+        environment = 'TEST' if sandbox else 'LIVE'
+        existing = invoice.transactions.filter(environment=environment,status='PENDING',provider=provider).first()
+        if existing and existing.checkout_url and invoice.status == 'OPEN' and (invoice.installment == 2 and app.status == 'ENROLLED' or invoice.installment == 1 and app.status == 'PAYMENT_REQUIRED' and invoice.expires_at > timezone.now()):
+            return existing, existing.checkout_url
+        if invoice.status!='OPEN'  or (invoice.installment==1 and (app.status!='PAYMENT_REQUIRED' or invoice.expires_at<=timezone.now())) or (invoice.installment==2 and app.status!='ENROLLED') or invoice.transactions.exclude(status='FAILED').exclude(environment='TEST',status='REVIEW').exists():
+            raise ValidationError('Invoice unavailable or existing transaction requires reconciliation.')
+        if not user.email: raise ValidationError('Email required.')
+        p=Payment.objects.create(invoice=invoice,provider=provider,amount=invoice.amount,currency=invoice.currency,environment=environment)
+        p.checkout_reference = environment.lower() + '-' + p.reference.hex
+        p.save(update_fields=['checkout_reference'])
+    from urllib.parse import urlencode, urlsplit, urlunsplit, parse_qsl
+
+    parts = urlsplit(callback)
+    query = dict(parse_qsl(parts.query))
+    query['academy_reference'] = str(p.reference)
+    callback = urlunsplit((
+        parts.scheme,
+        parts.netloc,
+        parts.path,
+        urlencode(query),
+        ''
+    ))
+
+    ref=p.checkout_reference
+    if provider=='PAYSTACK':
+        result=call(provider,'POST','/transaction/initialize',{'email':user.email,'amount':int(p.amount*100),'currency':p.currency,'reference':ref,'callback_url':callback}, environment=environment)
+        d=result.get('data') or {}; url=d.get('authorization_url') if result.get('status') is True and d.get('reference')==ref else None
+    else:
+        result=call(provider,'POST','/payments',{'tx_ref':ref,'amount':str(p.amount),'currency':p.currency,'redirect_url':callback,'customer':{'email':user.email}}, environment=environment)
+        url=(result.get('data') or {}).get('link') if result.get('status')=='success' else None
+    if not isinstance(url,str) or urlparse(url).scheme!='https' or urlparse(url).hostname not in ('checkout.paystack.com','checkout.flutterwave.com'):
+        raise ValidationError('Checkout unavailable. Transaction retained for reconciliation.')
+    p.checkout_url = url
+    p.save(update_fields=["checkout_url"])
+    return p,url
+
+
+def verify(user, reference):
+    p=Payment.objects.filter(reference=reference,invoice__application__applicant=user).first()
+    if not p: raise ValidationError('Transaction not found.')
+    config(p.provider, p.environment)
+    if p.status=='VERIFIED':
+        if p.invoice.installment==1:
+            from .admission_paid_activation import activate_paid
+            activate_paid(user=user,reference=p.invoice.application.reference)
+        return p
+    sandbox = p.environment == 'TEST'
+    ref = p.checkout_reference
+    if not ref: raise ValidationError('Missing provider reference.')
+    if p.provider=='PAYSTACK':
+        r=call(p.provider,'GET','/transaction/verify/'+ref, environment=p.environment); d=r.get('data') or {}
+        success=r.get('status') is True and d.get('status')=='success' and d.get('domain')==('test' if sandbox else 'live')
+        match=d.get('reference')==ref and type(d.get('amount')) is int and d['amount']==int(p.amount*100)
+    else:
+        r=call(p.provider,'GET','/transactions/verify_by_reference?tx_ref='+ref, environment=p.environment); d=r.get('data') or {}
+        success=r.get('status')=='success' and d.get('status')=='successful'
+        try: match=d.get('tx_ref')==ref and Decimal(str(d.get('amount')))==p.amount
+        except Exception: match=False
+    if not success: return p
+    external=d.get('id')
+    with transaction.atomic():
+        from django.contrib.auth import get_user_model
+        get_user_model().objects.select_for_update().get(pk=user.pk)
+        app=AdmissionApplication.objects.select_for_update().get(pk=p.invoice.application_id)
+        invoice=AcademyInvoice.objects.select_for_update().get(pk=p.invoice_id)
+        p=Payment.objects.select_for_update().get(pk=p.pk)
+        if p.status=='VERIFIED': return p
+        if not match or d.get('currency')!=p.currency or not external or invoice.amount!=p.amount or invoice.currency!=p.currency:
+            raise ValidationError('Provider details mismatch; manual review required.')
+        if sandbox:
+            p.status='REVIEW'
+            p.provider_reference=str(external)
+            p.verified_at=timezone.now()
+            p.save(update_fields=['status','provider_reference','verified_at'])
+            return p
+        if invoice.status!='OPEN' :
+            raise ValidationError('Invoice already settled or void; reconcile payment manually.')
+        p.provider_reference=str(external)
+        p.verified_at=timezone.now()
+        p.status='VERIFIED'
+        p.save(update_fields=['provider_reference','verified_at','status'])
+        invoice.status='PAID'
+        invoice.save(update_fields=['status'])
+        if invoice.installment==1:
+            from .admission_paid_activation import activate_paid
+            activate_paid(user=user,reference=app.reference)
+    return p

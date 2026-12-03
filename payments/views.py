@@ -1259,18 +1259,18 @@ class VerifyProposalPaymentView(
             )
 
         payment = (
-            ProposalPayment.objects
-            .select_for_update()
-            .select_related(
-                "proposal",
-                "milestone",
-            )
-            .filter(
-                proposal=proposal,
-                transaction_reference=reference,
-            )
-            .first()
-        )
+    ProposalPayment.objects
+    .select_for_update(of=("self",))
+    .select_related(
+        "proposal",
+        "milestone",
+    )
+    .filter(
+        proposal=proposal,
+        transaction_reference=reference,
+    )
+    .first()
+)
 
         if not payment:
             return Response(

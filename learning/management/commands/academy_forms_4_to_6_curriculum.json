@@ -1,0 +1,1597 @@
+{
+  "title": "AB Tech Bridge Academy Forms 4–6 Master Curriculum",
+  "source": "User-supplied master curriculum, 2026-11-19",
+  "status": "outline_only_not_full_teaching_content",
+  "forms": [
+    {
+      "code": "FORM_4B",
+      "form": 4,
+      "pathway": "B",
+      "division": "HARDWARE & COMPUTER ENGINEERING",
+      "title": "HARDWARE & COMPUTER ENGINEERING FOUNDATIONS",
+      "level": "Foundation",
+      "objective": "Introduce students to computer hardware, system components, operating systems, basic electronics and computer maintenance. Students should be able to identify computer components, explain their functions and carry out basic supervised practical activities.",
+      "terms": [
+        {
+          "number": 1,
+          "title": "COMPUTER HARDWARE FUNDAMENTALS",
+          "lessons": [
+            {
+              "number": 1,
+              "title": "Introduction to Computer Hardware Engineering"
+            },
+            {
+              "number": 2,
+              "title": "Understanding Computer Systems and Their Functions"
+            },
+            {
+              "number": 3,
+              "title": "Desktop and Laptop Computer Architecture"
+            },
+            {
+              "number": 4,
+              "title": "Input and Output Devices"
+            },
+            {
+              "number": 5,
+              "title": "The CPU and Computer Processing"
+            },
+            {
+              "number": 6,
+              "title": "Motherboards and Their Functions"
+            },
+            {
+              "number": 7,
+              "title": "Computer Memory: RAM and ROM"
+            },
+            {
+              "number": 8,
+              "title": "Computer Storage: HDD, SSD and Flash Storage"
+            },
+            {
+              "number": 9,
+              "title": "Computer Power Supplies and Batteries"
+            },
+            {
+              "number": 10,
+              "title": "Computer Ports, Connectors and Interfaces"
+            },
+            {
+              "number": 11,
+              "title": "Graphics Cards and Computer Cooling"
+            },
+            {
+              "number": 12,
+              "title": "Identifying and Understanding Computer Components"
+            }
+          ],
+          "practical_project": "Identify the major components of a desktop computer, explain their functions and produce a labelled hardware diagram."
+        },
+        {
+          "number": 2,
+          "title": "OPERATING SYSTEMS AND COMPUTER MAINTENANCE",
+          "lessons": [
+            {
+              "number": 1,
+              "title": "Introduction to Computer Operating Systems"
+            },
+            {
+              "number": 2,
+              "title": "How Operating Systems Manage Computer Hardware"
+            },
+            {
+              "number": 3,
+              "title": "Introduction to Windows and Linux"
+            },
+            {
+              "number": 4,
+              "title": "Computer Booting and Startup Processes"
+            },
+            {
+              "number": 5,
+              "title": "BIOS and UEFI Fundamentals"
+            },
+            {
+              "number": 6,
+              "title": "Device Drivers and Hardware Communication"
+            },
+            {
+              "number": 7,
+              "title": "Installing Operating Systems and Applications"
+            },
+            {
+              "number": 8,
+              "title": "Files, Folders, Partitions and File Systems"
+            },
+            {
+              "number": 9,
+              "title": "Computer Updates and Software Maintenance"
+            },
+            {
+              "number": 10,
+              "title": "Basic Computer Security and Malware Awareness"
+            },
+            {
+              "number": 11,
+              "title": "Computer Cleaning and Preventive Maintenance"
+            },
+            {
+              "number": 12,
+              "title": "Identifying and Troubleshooting Basic Computer Problems"
+            }
+          ],
+          "practical_project": "Install an operating system in a supervised environment, configure essential drivers and applications, and document basic maintenance procedures."
+        },
+        {
+          "number": 3,
+          "title": "ELECTRONICS AND BASIC COMPUTER REPAIR",
+          "lessons": [
+            {
+              "number": 1,
+              "title": "Introduction to Electronics for Computer Systems"
+            },
+            {
+              "number": 2,
+              "title": "Electricity and Electrical Safety"
+            },
+            {
+              "number": 3,
+              "title": "Voltage, Current and Resistance"
+            },
+            {
+              "number": 4,
+              "title": "Basic Electrical Circuits and Circuit Symbols"
+            },
+            {
+              "number": 5,
+              "title": "Resistors and Capacitors"
+            },
+            {
+              "number": 6,
+              "title": "Diodes and Transistors"
+            },
+            {
+              "number": 7,
+              "title": "Introduction to Digital Electronics and Binary Numbers"
+            },
+            {
+              "number": 8,
+              "title": "Understanding Basic Logic Gates"
+            },
+            {
+              "number": 9,
+              "title": "Batteries, Power Adapters and Backup Power"
+            },
+            {
+              "number": 10,
+              "title": "Introduction to Multimeters and Component Testing"
+            },
+            {
+              "number": 11,
+              "title": "Electrostatic Discharge and Safe Component Handling"
+            },
+            {
+              "number": 12,
+              "title": "Common Computer Hardware Faults and Basic Repair"
+            }
+          ],
+          "practical_project": "Construct a simple supervised electronic circuit or perform basic component testing and explain the results."
+        }
+      ]
+    },
+    {
+      "code": "FORM_5B",
+      "form": 5,
+      "pathway": "B",
+      "division": "HARDWARE & COMPUTER ENGINEERING",
+      "title": "INTERMEDIATE HARDWARE & COMPUTER ENGINEERING",
+      "level": "Intermediate",
+      "objective": "Develop deeper understanding of computer architecture, hardware diagnostics, electronics, embedded systems and server hardware. Students should be able to investigate faults, perform component testing and implement supervised technical solutions.",
+      "terms": [
+        {
+          "number": 1,
+          "title": "ADVANCED COMPUTER ARCHITECTURE AND DIAGNOSTICS",
+          "lessons": [
+            {
+              "number": 1,
+              "title": "CPU Architecture, Instruction Execution and Processing"
+            },
+            {
+              "number": 2,
+              "title": "Multi-Core Processors, Threads and Parallel Processing"
+            },
+            {
+              "number": 3,
+              "title": "Cache Memory, Virtual Memory and Advanced RAM Concepts"
+            },
+            {
+              "number": 4,
+              "title": "Storage Technologies: SATA, NVMe and SSD Architecture"
+            },
+            {
+              "number": 5,
+              "title": "Motherboard Chipsets, System Buses and PCIe"
+            },
+            {
+              "number": 6,
+              "title": "GPU Architecture and Graphics Processing"
+            },
+            {
+              "number": 7,
+              "title": "Computer Power Delivery and PSU Selection"
+            },
+            {
+              "number": 8,
+              "title": "Thermal Management, Cooling Systems and Airflow"
+            },
+            {
+              "number": 9,
+              "title": "BIOS/UEFI Configuration and Firmware Recovery"
+            },
+            {
+              "number": 10,
+              "title": "Hardware Compatibility and Component Selection"
+            },
+            {
+              "number": 11,
+              "title": "Hardware Benchmarking, Stress Testing and Performance Analysis"
+            },
+            {
+              "number": 12,
+              "title": "Advanced Hardware Diagnostics and Fault Investigation"
+            }
+          ],
+          "practical_project": "Diagnose, upgrade and benchmark a workstation, then submit a technical report documenting its performance and identified faults."
+        },
+        {
+          "number": 2,
+          "title": "ELECTRONICS AND EMBEDDED SYSTEMS",
+          "lessons": [
+            {
+              "number": 1,
+              "title": "Electrical Principles for Computer Engineering"
+            },
+            {
+              "number": 2,
+              "title": "AC/DC Power, Rectification and Voltage Regulation"
+            },
+            {
+              "number": 3,
+              "title": "Electronic Components and Integrated Circuits"
+            },
+            {
+              "number": 4,
+              "title": "Semiconductor Fundamentals and Digital Logic"
+            },
+            {
+              "number": 5,
+              "title": "Boolean Logic and Sequential Circuits"
+            },
+            {
+              "number": 6,
+              "title": "Reading Circuit Diagrams and Electronic Datasheets"
+            },
+            {
+              "number": 7,
+              "title": "Using Multimeters, Bench Power Supplies and Oscilloscopes"
+            },
+            {
+              "number": 8,
+              "title": "Soldering, Desoldering and PCB Fundamentals"
+            },
+            {
+              "number": 9,
+              "title": "Microcontrollers and Embedded Computer Architecture"
+            },
+            {
+              "number": 10,
+              "title": "GPIO, Sensors and Actuators"
+            },
+            {
+              "number": 11,
+              "title": "Serial Communication: UART, I2C and SPI"
+            },
+            {
+              "number": 12,
+              "title": "Embedded Programming, Firmware and Debugging"
+            }
+          ],
+          "practical_project": "Develop a sensor-based embedded monitoring prototype using a microcontroller and suitable electronic components."
+        },
+        {
+          "number": 3,
+          "title": "SERVER HARDWARE AND SYSTEM RELIABILITY",
+          "lessons": [
+            {
+              "number": 1,
+              "title": "Server Architecture and Hardware Components"
+            },
+            {
+              "number": 2,
+              "title": "Rack, Tower and Blade Server Systems"
+            },
+            {
+              "number": 3,
+              "title": "ECC Memory, Redundant Power and Hot-Swap Components"
+            },
+            {
+              "number": 4,
+              "title": "RAID Levels, Storage Controllers and Fault Tolerance"
+            },
+            {
+              "number": 5,
+              "title": "Server Firmware and Remote Management Systems"
+            },
+            {
+              "number": 6,
+              "title": "Server Installation, Rack Safety and Cabling"
+            },
+            {
+              "number": 7,
+              "title": "Server Cooling, Power Budgeting and Environmental Controls"
+            },
+            {
+              "number": 8,
+              "title": "Server Operating Systems and Hardware Virtualisation"
+            },
+            {
+              "number": 9,
+              "title": "NAS, SAN and Direct-Attached Storage"
+            },
+            {
+              "number": 10,
+              "title": "UPS, Backup Hardware and Data Protection"
+            },
+            {
+              "number": 11,
+              "title": "Server Monitoring, Hardware Logs and Fault Isolation"
+            },
+            {
+              "number": 12,
+              "title": "Hardware Capacity Planning and Maintenance Documentation"
+            }
+          ],
+          "practical_project": "Design and configure a small server environment using physical or simulated equipment. Document its components, storage, power and maintenance requirements."
+        }
+      ]
+    },
+    {
+      "code": "FORM_6B",
+      "form": 6,
+      "pathway": "B",
+      "division": "HARDWARE & COMPUTER ENGINEERING",
+      "title": "ADVANCED HARDWARE & COMPUTER ENGINEERING",
+      "level": "Advanced academic",
+      "objective": "Develop the ability to analyse computer systems, design hardware solutions, integrate subsystems, evaluate engineering trade-offs and conduct independent technical projects.",
+      "terms": [
+        {
+          "number": 1,
+          "title": "COMPUTER SYSTEMS ENGINEERING AND DESIGN",
+          "lessons": [
+            {
+              "number": 1,
+              "title": "Systems Engineering Lifecycle and Requirements Analysis"
+            },
+            {
+              "number": 2,
+              "title": "Translating Requirements into Hardware Specifications"
+            },
+            {
+              "number": 3,
+              "title": "Computer Architecture Design and Engineering Trade-Offs"
+            },
+            {
+              "number": 4,
+              "title": "Advanced Workstation and Server Platform Design"
+            },
+            {
+              "number": 5,
+              "title": "High-Availability Hardware Architecture"
+            },
+            {
+              "number": 6,
+              "title": "Advanced Storage Architecture and Data Integrity"
+            },
+            {
+              "number": 7,
+              "title": "High-Speed Interfaces and Expansion Architecture"
+            },
+            {
+              "number": 8,
+              "title": "Advanced Memory Architecture and NUMA Concepts"
+            },
+            {
+              "number": 9,
+              "title": "GPU Computing and Hardware Acceleration Principles"
+            },
+            {
+              "number": 10,
+              "title": "Thermal Analysis, Cooling and Power Distribution Design"
+            },
+            {
+              "number": 11,
+              "title": "Hardware Security Architecture and Trusted Boot"
+            },
+            {
+              "number": 12,
+              "title": "System Integration, Reliability and Engineering Validation"
+            }
+          ],
+          "practical_project": "Design a computer system for a defined use case. Justify the components, architecture, power requirements, cooling and expected performance."
+        },
+        {
+          "number": 2,
+          "title": "EMBEDDED PRODUCT DESIGN AND ROBOTICS",
+          "lessons": [
+            {
+              "number": 1,
+              "title": "Embedded Systems Design Lifecycle"
+            },
+            {
+              "number": 2,
+              "title": "Microcontrollers, Microprocessors and Single-Board Computers"
+            },
+            {
+              "number": 3,
+              "title": "Real-Time Systems and Timing Constraints"
+            },
+            {
+              "number": 4,
+              "title": "Interrupts, Timers and Pulse Width Modulation"
+            },
+            {
+              "number": 5,
+              "title": "Embedded Software Architecture and Real-Time Operating System Concepts"
+            },
+            {
+              "number": 6,
+              "title": "Advanced Sensor Integration and Calibration"
+            },
+            {
+              "number": 7,
+              "title": "Motor Control and Actuator Interfaces"
+            },
+            {
+              "number": 8,
+              "title": "Communication Protocol Integration in Embedded Systems"
+            },
+            {
+              "number": 9,
+              "title": "IoT Gateways, Edge Computing and Device Communication"
+            },
+            {
+              "number": 10,
+              "title": "Embedded Security and Firmware Integrity"
+            },
+            {
+              "number": 11,
+              "title": "Robotics Control Systems and Feedback Loops"
+            },
+            {
+              "number": 12,
+              "title": "PCB Design, Prototyping and Embedded Product Testing"
+            }
+          ],
+          "practical_project": "Design and demonstrate an embedded or robotic prototype that addresses a defined problem. Submit the circuit design, component selection, firmware explanation and testing evidence."
+        },
+        {
+          "number": 3,
+          "title": "ENGINEERING RESEARCH AND FINAL CAPSTONE",
+          "lessons": [
+            {
+              "number": 1,
+              "title": "Engineering Research Methods and Problem Investigation"
+            },
+            {
+              "number": 2,
+              "title": "Technical Problem Definition and Research Objectives"
+            },
+            {
+              "number": 3,
+              "title": "Requirements Analysis and Engineering Specifications"
+            },
+            {
+              "number": 4,
+              "title": "Technical Feasibility and Component Evaluation"
+            },
+            {
+              "number": 5,
+              "title": "Bill of Materials and Engineering Cost Analysis"
+            },
+            {
+              "number": 6,
+              "title": "Hardware Architecture and System Documentation"
+            },
+            {
+              "number": 7,
+              "title": "Prototype Design and System Integration"
+            },
+            {
+              "number": 8,
+              "title": "Performance, Thermal and Power Validation"
+            },
+            {
+              "number": 9,
+              "title": "Reliability, Stress and Environmental Testing"
+            },
+            {
+              "number": 10,
+              "title": "Root-Cause Investigation and Engineering Evaluation"
+            },
+            {
+              "number": 11,
+              "title": "Technical Research Reporting and Project Presentation"
+            },
+            {
+              "number": 12,
+              "title": "Final Hardware Engineering Capstone Defence"
+            }
+          ],
+          "practical_project": "Independently design, implement or simulate, test and document a substantial hardware engineering system. Examples include a workstation architecture, small server system or embedded monitoring product."
+        }
+      ]
+    },
+    {
+      "code": "FORM_4A",
+      "form": 4,
+      "pathway": "A",
+      "division": "SOFTWARE ENGINEERING & DEVELOPMENT",
+      "title": "PROGRAMMING AND WEB FOUNDATIONS",
+      "level": "Foundation",
+      "objective": "Introduce students to programming, computational thinking, web technologies and software development tools. Students should be able to write basic programs and create simple interactive websites.",
+      "terms": [
+        {
+          "number": 1,
+          "title": "PROGRAMMING FOUNDATIONS WITH PYTHON",
+          "lessons": [
+            {
+              "number": 1,
+              "title": "Introduction to Software and Programming Languages"
+            },
+            {
+              "number": 2,
+              "title": "Introduction to Python and Its Development Environment"
+            },
+            {
+              "number": 3,
+              "title": "Variables and Data Types"
+            },
+            {
+              "number": 4,
+              "title": "Numbers, Strings and Boolean Values"
+            },
+            {
+              "number": 5,
+              "title": "Operators and Expressions"
+            },
+            {
+              "number": 6,
+              "title": "User Input and Program Output"
+            },
+            {
+              "number": 7,
+              "title": "Conditional Statements and Decision Making"
+            },
+            {
+              "number": 8,
+              "title": "Introduction to Loops"
+            },
+            {
+              "number": 9,
+              "title": "Working with Strings"
+            },
+            {
+              "number": 10,
+              "title": "Lists, Tuples, Sets and Dictionaries"
+            },
+            {
+              "number": 11,
+              "title": "Introduction to Functions and Reusable Code"
+            },
+            {
+              "number": 12,
+              "title": "Basic Error Identification and Debugging"
+            }
+          ],
+          "practical_project": "Build a simple Python application such as a calculator, grading tool or personal record manager."
+        },
+        {
+          "number": 2,
+          "title": "WEB DEVELOPMENT FOUNDATIONS",
+          "lessons": [
+            {
+              "number": 1,
+              "title": "Introduction to the World Wide Web"
+            },
+            {
+              "number": 2,
+              "title": "How Websites and Web Browsers Work"
+            },
+            {
+              "number": 3,
+              "title": "HTML Document Structure"
+            },
+            {
+              "number": 4,
+              "title": "HTML Text, Headings and Paragraphs"
+            },
+            {
+              "number": 5,
+              "title": "Links, Images and Multimedia"
+            },
+            {
+              "number": 6,
+              "title": "HTML Lists and Tables"
+            },
+            {
+              "number": 7,
+              "title": "HTML Forms and Input Elements"
+            },
+            {
+              "number": 8,
+              "title": "Introduction to CSS and Styling"
+            },
+            {
+              "number": 9,
+              "title": "CSS Selectors, Colours and Typography"
+            },
+            {
+              "number": 10,
+              "title": "The CSS Box Model"
+            },
+            {
+              "number": 11,
+              "title": "Page Layout and Responsive Web Design"
+            },
+            {
+              "number": 12,
+              "title": "Introduction to JavaScript and Basic Interactivity"
+            }
+          ],
+          "practical_project": "Build a responsive multi-page website using HTML, CSS and basic JavaScript."
+        },
+        {
+          "number": 3,
+          "title": "PROGRAMMING LOGIC AND DEVELOPMENT TOOLS",
+          "lessons": [
+            {
+              "number": 1,
+              "title": "Computational Thinking and Problem Decomposition"
+            },
+            {
+              "number": 2,
+              "title": "Algorithms, Flowcharts and Pseudocode"
+            },
+            {
+              "number": 3,
+              "title": "Problem-Solving with Python"
+            },
+            {
+              "number": 4,
+              "title": "Working with Functions and Modules"
+            },
+            {
+              "number": 5,
+              "title": "File Handling and Data Storage Fundamentals"
+            },
+            {
+              "number": 6,
+              "title": "Introduction to Object-Oriented Programming"
+            },
+            {
+              "number": 7,
+              "title": "Classes, Objects and Basic Encapsulation"
+            },
+            {
+              "number": 8,
+              "title": "Introduction to Databases and Data Records"
+            },
+            {
+              "number": 9,
+              "title": "Introduction to SQL"
+            },
+            {
+              "number": 10,
+              "title": "Visual Studio Code and Development Environments"
+            },
+            {
+              "number": 11,
+              "title": "Terminal, Command Line and Basic Git"
+            },
+            {
+              "number": 12,
+              "title": "GitHub, Code Repositories and Software Project Organisation"
+            }
+          ],
+          "practical_project": "Build a small Python application that stores and retrieves information, and maintain its source code in a Git repository."
+        }
+      ]
+    },
+    {
+      "code": "FORM_5A",
+      "form": 5,
+      "pathway": "A",
+      "division": "SOFTWARE ENGINEERING & DEVELOPMENT",
+      "title": "INTERMEDIATE SOFTWARE ENGINEERING & DEVELOPMENT",
+      "level": "Intermediate",
+      "objective": "Move students from writing simple programs to building structured applications. Students learn advanced programming foundations, frontend engineering, backend development, databases and API integration.",
+      "terms": [
+        {
+          "number": 1,
+          "title": "ADVANCED PROGRAMMING AND SOFTWARE CONSTRUCTION",
+          "lessons": [
+            {
+              "number": 1,
+              "title": "Advanced Python Syntax and Runtime Concepts"
+            },
+            {
+              "number": 2,
+              "title": "Data Structures and Algorithmic Complexity"
+            },
+            {
+              "number": 3,
+              "title": "Object-Oriented Design and SOLID Principles"
+            },
+            {
+              "number": 4,
+              "title": "Composition, Inheritance and Polymorphism"
+            },
+            {
+              "number": 5,
+              "title": "Functional Programming, Iterators and Generators"
+            },
+            {
+              "number": 6,
+              "title": "Decorators, Context Managers and Advanced Functions"
+            },
+            {
+              "number": 7,
+              "title": "Type Hints, Static Analysis and Code Contracts"
+            },
+            {
+              "number": 8,
+              "title": "Exception Design and Robust Error Handling"
+            },
+            {
+              "number": 9,
+              "title": "Modules, Packages and Dependency Management"
+            },
+            {
+              "number": 10,
+              "title": "Unit Testing and Test-Driven Development"
+            },
+            {
+              "number": 11,
+              "title": "Debugging, Profiling and Code Quality"
+            },
+            {
+              "number": 12,
+              "title": "Algorithm Design and Practical Application Development"
+            }
+          ],
+          "practical_project": "Build a structured Python application with reusable modules, validation, error handling, tests and documentation."
+        },
+        {
+          "number": 2,
+          "title": "FRONTEND ENGINEERING AND INTERACTIVE APPLICATIONS",
+          "lessons": [
+            {
+              "number": 1,
+              "title": "Advanced HTML Semantics and Web Standards"
+            },
+            {
+              "number": 2,
+              "title": "Advanced CSS Layout: Flexbox, Grid and Responsive Systems"
+            },
+            {
+              "number": 3,
+              "title": "CSS Architecture, Variables and Design Systems"
+            },
+            {
+              "number": 4,
+              "title": "Modern JavaScript and Its Execution Model"
+            },
+            {
+              "number": 5,
+              "title": "DOM Manipulation, Events and Browser APIs"
+            },
+            {
+              "number": 6,
+              "title": "Asynchronous JavaScript, Promises and Fetch"
+            },
+            {
+              "number": 7,
+              "title": "TypeScript Fundamentals and Type-Safe Interfaces"
+            },
+            {
+              "number": 8,
+              "title": "React Components and Application Architecture"
+            },
+            {
+              "number": 9,
+              "title": "React Hooks, Context and State Management"
+            },
+            {
+              "number": 10,
+              "title": "Routing, Navigation and Application Layouts"
+            },
+            {
+              "number": 11,
+              "title": "Forms, Validation and API Integration"
+            },
+            {
+              "number": 12,
+              "title": "Accessibility, Frontend Testing and Performance"
+            }
+          ],
+          "practical_project": "Develop a responsive and accessible React application connected to a backend API."
+        },
+        {
+          "number": 3,
+          "title": "BACKEND ENGINEERING, APIS AND DATABASES",
+          "lessons": [
+            {
+              "number": 1,
+              "title": "Backend Architecture and the Request Lifecycle"
+            },
+            {
+              "number": 2,
+              "title": "Django Project Architecture and Application Design"
+            },
+            {
+              "number": 3,
+              "title": "Django Models, Relationships and ORM"
+            },
+            {
+              "number": 4,
+              "title": "Database Design, Normalisation and Constraints"
+            },
+            {
+              "number": 5,
+              "title": "SQL Queries, Joins and Indexing"
+            },
+            {
+              "number": 6,
+              "title": "Django REST Framework and API Development"
+            },
+            {
+              "number": 7,
+              "title": "REST Principles, HTTP Semantics and API Versioning"
+            },
+            {
+              "number": 8,
+              "title": "Authentication, Authorisation and Role-Based Access"
+            },
+            {
+              "number": 9,
+              "title": "Serialisation, Validation and Error Handling"
+            },
+            {
+              "number": 10,
+              "title": "File Uploads, Media and Database Transactions"
+            },
+            {
+              "number": 11,
+              "title": "Background Tasks, Caching and Redis Fundamentals"
+            },
+            {
+              "number": 12,
+              "title": "Application Testing, Security and API Documentation"
+            }
+          ],
+          "practical_project": "Build a full-stack application using Django, Django REST Framework, React and a relational database. Include authentication, tests and API documentation."
+        }
+      ]
+    },
+    {
+      "code": "FORM_6A",
+      "form": 6,
+      "pathway": "A",
+      "division": "SOFTWARE ENGINEERING & DEVELOPMENT",
+      "title": "ADVANCED SOFTWARE ENGINEERING & DEVELOPMENT",
+      "level": "Advanced academic",
+      "objective": "Develop students’ understanding of software architecture, distributed application systems, software quality, security, reliability and independent product design.",
+      "terms": [
+        {
+          "number": 1,
+          "title": "SOFTWARE ARCHITECTURE AND SYSTEM DESIGN",
+          "lessons": [
+            {
+              "number": 1,
+              "title": "Software Architecture Styles and Design Trade-Offs"
+            },
+            {
+              "number": 2,
+              "title": "Layered, Modular and Hexagonal Architecture"
+            },
+            {
+              "number": 3,
+              "title": "Domain-Driven Design Fundamentals"
+            },
+            {
+              "number": 4,
+              "title": "Design Patterns and Software Refactoring"
+            },
+            {
+              "number": 5,
+              "title": "Advanced Database Architecture and Data Modelling"
+            },
+            {
+              "number": 6,
+              "title": "Transactions, Isolation and Concurrency"
+            },
+            {
+              "number": 7,
+              "title": "Distributed Systems Fundamentals"
+            },
+            {
+              "number": 8,
+              "title": "Service-Oriented Architecture and Microservices Concepts"
+            },
+            {
+              "number": 9,
+              "title": "Messaging and Event-Driven Application Systems"
+            },
+            {
+              "number": 10,
+              "title": "Real-Time Applications, WebSockets and Distributed Communication"
+            },
+            {
+              "number": 11,
+              "title": "Data Consistency, Caching and Fault Tolerance"
+            },
+            {
+              "number": 12,
+              "title": "System Design, Scalability and Architecture Documentation"
+            }
+          ],
+          "practical_project": "Produce the architecture and technical design of a substantial software system. Explain the data model, system boundaries, design choices and scalability considerations."
+        },
+        {
+          "number": 2,
+          "title": "SOFTWARE QUALITY, SECURITY AND RELIABILITY",
+          "lessons": [
+            {
+              "number": 1,
+              "title": "Secure Software Development Principles"
+            },
+            {
+              "number": 2,
+              "title": "Threat Modelling and Application Risk Analysis"
+            },
+            {
+              "number": 3,
+              "title": "Authentication Protocols and Identity Architecture"
+            },
+            {
+              "number": 4,
+              "title": "Application Security Testing and Dependency Analysis"
+            },
+            {
+              "number": 5,
+              "title": "Advanced Automated Testing Strategies"
+            },
+            {
+              "number": 6,
+              "title": "Integration, Contract and End-to-End Testing"
+            },
+            {
+              "number": 7,
+              "title": "Software Build and Release Pipeline Concepts"
+            },
+            {
+              "number": 8,
+              "title": "Linux Application Hosting Architecture"
+            },
+            {
+              "number": 9,
+              "title": "Reverse Proxies, HTTP and TLS Concepts"
+            },
+            {
+              "number": 10,
+              "title": "Container Architecture and Application Isolation"
+            },
+            {
+              "number": 11,
+              "title": "Cloud Infrastructure and Deployment Models"
+            },
+            {
+              "number": 12,
+              "title": "Monitoring, Disaster Recovery and Software Reliability"
+            }
+          ],
+          "practical_project": "Develop a software quality and reliability plan for an application, demonstrating testing, security review, performance evaluation and a documented deployment model."
+        },
+        {
+          "number": 3,
+          "title": "SOFTWARE RESEARCH AND FINAL CAPSTONE",
+          "lessons": [
+            {
+              "number": 1,
+              "title": "Software Research Methods and Problem Investigation"
+            },
+            {
+              "number": 2,
+              "title": "Product Problem Definition and User Research"
+            },
+            {
+              "number": 3,
+              "title": "Requirements Engineering and Acceptance Criteria"
+            },
+            {
+              "number": 4,
+              "title": "User Experience, Accessibility and Product Evaluation"
+            },
+            {
+              "number": 5,
+              "title": "Software Project Planning and Scope Management"
+            },
+            {
+              "number": 6,
+              "title": "Team Collaboration and Technical Communication"
+            },
+            {
+              "number": 7,
+              "title": "Software Product Measurement and Evaluation"
+            },
+            {
+              "number": 8,
+              "title": "Privacy, Data Governance and Responsible Software Design"
+            },
+            {
+              "number": 9,
+              "title": "Third-Party Systems and External API Integration"
+            },
+            {
+              "number": 10,
+              "title": "Software Maintenance, Migration and System Evolution"
+            },
+            {
+              "number": 11,
+              "title": "Technical Documentation, Testing and Project Demonstration"
+            },
+            {
+              "number": 12,
+              "title": "Final Software Engineering Capstone Defence"
+            }
+          ],
+          "practical_project": "Design and implement a substantial software application that addresses a real problem. Submit the requirements, architecture, source code, database design, test evidence, technical report and demonstration."
+        }
+      ]
+    },
+    {
+      "code": "FORM_4C",
+      "form": 4,
+      "pathway": "C",
+      "division": "NETWORKING & INFRASTRUCTURE",
+      "title": "NETWORKING AND INFRASTRUCTURE FOUNDATIONS",
+      "level": "Foundation",
+      "objective": "Introduce students to computer networks, communication systems, network devices, IP addressing, operating systems and basic network services.",
+      "terms": [
+        {
+          "number": 1,
+          "title": "COMPUTER NETWORKING FUNDAMENTALS",
+          "lessons": [
+            {
+              "number": 1,
+              "title": "Introduction to Computer Networking"
+            },
+            {
+              "number": 2,
+              "title": "Why Computer Networks Are Used"
+            },
+            {
+              "number": 3,
+              "title": "Types of Computer Networks: LAN, WAN and PAN"
+            },
+            {
+              "number": 4,
+              "title": "Network Topologies and Their Characteristics"
+            },
+            {
+              "number": 5,
+              "title": "Routers, Switches and Network Devices"
+            },
+            {
+              "number": 6,
+              "title": "Modems, Access Points and Network Adapters"
+            },
+            {
+              "number": 7,
+              "title": "Network Cables, Connectors and Ethernet"
+            },
+            {
+              "number": 8,
+              "title": "Wired and Wireless Communication"
+            },
+            {
+              "number": 9,
+              "title": "Introduction to Network Protocols"
+            },
+            {
+              "number": 10,
+              "title": "OSI Reference Model"
+            },
+            {
+              "number": 11,
+              "title": "TCP/IP Model and Network Communication"
+            },
+            {
+              "number": 12,
+              "title": "MAC Addresses and Network Identification"
+            }
+          ],
+          "practical_project": "Design and build a small local area network using a simulator or supervised physical equipment."
+        },
+        {
+          "number": 2,
+          "title": "IP ADDRESSING AND NETWORK COMMUNICATION",
+          "lessons": [
+            {
+              "number": 1,
+              "title": "Introduction to IP Addressing"
+            },
+            {
+              "number": 2,
+              "title": "Binary Numbers and Network Addressing"
+            },
+            {
+              "number": 3,
+              "title": "IPv4 Address Structure and Address Ranges"
+            },
+            {
+              "number": 4,
+              "title": "Public and Private IP Addresses"
+            },
+            {
+              "number": 5,
+              "title": "Static and Dynamic IP Addressing"
+            },
+            {
+              "number": 6,
+              "title": "Subnet Masks and Basic Subnetting"
+            },
+            {
+              "number": 7,
+              "title": "Default Gateways and Network Communication"
+            },
+            {
+              "number": 8,
+              "title": "Introduction to DHCP"
+            },
+            {
+              "number": 9,
+              "title": "Introduction to DNS"
+            },
+            {
+              "number": 10,
+              "title": "TCP, UDP and Common Network Ports"
+            },
+            {
+              "number": 11,
+              "title": "Network Routing and Packet Forwarding"
+            },
+            {
+              "number": 12,
+              "title": "Basic Network Testing with Ping and Traceroute"
+            }
+          ],
+          "practical_project": "Create a network addressing plan and demonstrate communication between connected devices."
+        },
+        {
+          "number": 3,
+          "title": "NETWORK OPERATING SYSTEMS AND ADMINISTRATION",
+          "lessons": [
+            {
+              "number": 1,
+              "title": "Introduction to Network Operating Systems"
+            },
+            {
+              "number": 2,
+              "title": "Windows Network Configuration"
+            },
+            {
+              "number": 3,
+              "title": "Introduction to Linux Networking"
+            },
+            {
+              "number": 4,
+              "title": "Command-Line Tools for Network Administration"
+            },
+            {
+              "number": 5,
+              "title": "Network Interface Configuration"
+            },
+            {
+              "number": 6,
+              "title": "Basic Network Troubleshooting Commands"
+            },
+            {
+              "number": 7,
+              "title": "Remote Access and SSH Fundamentals"
+            },
+            {
+              "number": 8,
+              "title": "Network File Sharing and Internet Services"
+            },
+            {
+              "number": 9,
+              "title": "Web Servers and Basic Network Services"
+            },
+            {
+              "number": 10,
+              "title": "Firewalls and Basic Network Security"
+            },
+            {
+              "number": 11,
+              "title": "Network Monitoring and System Logs"
+            },
+            {
+              "number": 12,
+              "title": "Router and Switch Configuration Fundamentals"
+            }
+          ],
+          "practical_project": "Configure a small network, connect devices, test communication and produce a network diagram and configuration report."
+        }
+      ]
+    },
+    {
+      "code": "FORM_5C",
+      "form": 5,
+      "pathway": "C",
+      "division": "NETWORKING & INFRASTRUCTURE",
+      "title": "INTERMEDIATE NETWORKING & INFRASTRUCTURE",
+      "level": "Intermediate",
+      "objective": "Develop practical ability in routing, switching, Linux server administration, network services, infrastructure security and basic automation.",
+      "terms": [
+        {
+          "number": 1,
+          "title": "ENTERPRISE ROUTING, SWITCHING AND NETWORK DESIGN",
+          "lessons": [
+            {
+              "number": 1,
+              "title": "Enterprise Network Architecture and Hierarchical Design"
+            },
+            {
+              "number": 2,
+              "title": "Advanced IPv4 Subnetting and VLSM"
+            },
+            {
+              "number": 3,
+              "title": "IPv6 Address Planning and Configuration"
+            },
+            {
+              "number": 4,
+              "title": "VLAN Design and Network Segmentation"
+            },
+            {
+              "number": 5,
+              "title": "Trunking and Inter-VLAN Routing"
+            },
+            {
+              "number": 6,
+              "title": "Spanning Tree Protocol and Loop Prevention"
+            },
+            {
+              "number": 7,
+              "title": "Link Aggregation and Redundant Links"
+            },
+            {
+              "number": 8,
+              "title": "Static Routing and Default Routes"
+            },
+            {
+              "number": 9,
+              "title": "Dynamic Routing Concepts and OSPF"
+            },
+            {
+              "number": 10,
+              "title": "Network Address Translation and PAT"
+            },
+            {
+              "number": 11,
+              "title": "DHCP, DNS and Enterprise Network Services"
+            },
+            {
+              "number": 12,
+              "title": "Wireless LAN Architecture and Network Troubleshooting"
+            }
+          ],
+          "practical_project": "Design a multi-VLAN campus network with routing, wireless access, addressing and technical documentation."
+        },
+        {
+          "number": 2,
+          "title": "LINUX SERVERS AND NETWORK SERVICES",
+          "lessons": [
+            {
+              "number": 1,
+              "title": "Linux Server Architecture and Installation"
+            },
+            {
+              "number": 2,
+              "title": "Linux Command Line, Filesystem and Package Management"
+            },
+            {
+              "number": 3,
+              "title": "Users, Groups, Permissions and Privileges"
+            },
+            {
+              "number": 4,
+              "title": "Processes, Services and systemd"
+            },
+            {
+              "number": 5,
+              "title": "Linux Networking and Firewall Configuration"
+            },
+            {
+              "number": 6,
+              "title": "SSH and Remote Server Administration"
+            },
+            {
+              "number": 7,
+              "title": "DNS and DHCP Server Configuration"
+            },
+            {
+              "number": 8,
+              "title": "Web Servers: HTTP, Nginx and Apache"
+            },
+            {
+              "number": 9,
+              "title": "File Sharing and Network Storage Services"
+            },
+            {
+              "number": 10,
+              "title": "Virtualisation, Hypervisors and Virtual Networks"
+            },
+            {
+              "number": 11,
+              "title": "Server Backup, Logging and Monitoring"
+            },
+            {
+              "number": 12,
+              "title": "Server Hardening, Availability and Troubleshooting"
+            }
+          ],
+          "practical_project": "Deploy a Linux-based server environment providing selected network services, then test and document the services."
+        },
+        {
+          "number": 3,
+          "title": "NETWORK SECURITY AND INFRASTRUCTURE AUTOMATION",
+          "lessons": [
+            {
+              "number": 1,
+              "title": "Network Security Architecture and Defence in Depth"
+            },
+            {
+              "number": 2,
+              "title": "Firewalls, Security Zones and Access Control Lists"
+            },
+            {
+              "number": 3,
+              "title": "VPN Fundamentals and Site-to-Site Connectivity"
+            },
+            {
+              "number": 4,
+              "title": "AAA, RADIUS and Network Access Control Concepts"
+            },
+            {
+              "number": 5,
+              "title": "Network Device Security and Secure Wireless"
+            },
+            {
+              "number": 6,
+              "title": "IDS/IPS and Network Threat Detection"
+            },
+            {
+              "number": 7,
+              "title": "Vulnerability Assessment and Configuration Audits"
+            },
+            {
+              "number": 8,
+              "title": "Network Monitoring with SNMP and Syslog"
+            },
+            {
+              "number": 9,
+              "title": "Network Incident Response and Troubleshooting"
+            },
+            {
+              "number": 10,
+              "title": "Python Fundamentals for Network Automation"
+            },
+            {
+              "number": 11,
+              "title": "Ansible and Network Configuration Management"
+            },
+            {
+              "number": 12,
+              "title": "Infrastructure Documentation and Disaster Recovery"
+            }
+          ],
+          "practical_project": "Secure and monitor a simulated enterprise network, including automated configuration backup and a documented security review."
+        }
+      ]
+    },
+    {
+      "code": "FORM_6C",
+      "form": 6,
+      "pathway": "C",
+      "division": "NETWORKING & INFRASTRUCTURE",
+      "title": "ADVANCED NETWORKING & INFRASTRUCTURE",
+      "level": "Advanced academic",
+      "objective": "Develop the ability to analyse complex network environments, design resilient infrastructure, study cloud and virtualised systems, evaluate network security and complete an independent infrastructure capstone.",
+      "terms": [
+        {
+          "number": 1,
+          "title": "ADVANCED ENTERPRISE NETWORK ARCHITECTURE",
+          "lessons": [
+            {
+              "number": 1,
+              "title": "Enterprise Requirements and Network Architecture"
+            },
+            {
+              "number": 2,
+              "title": "Campus Core, Distribution and Access Layer Design"
+            },
+            {
+              "number": 3,
+              "title": "Advanced Routing Design and OSPF"
+            },
+            {
+              "number": 4,
+              "title": "Dynamic Routing Policy and BGP Concepts"
+            },
+            {
+              "number": 5,
+              "title": "WAN Technologies and Provider Connectivity"
+            },
+            {
+              "number": 6,
+              "title": "Software-Defined WAN Architecture"
+            },
+            {
+              "number": 7,
+              "title": "High Availability and First-Hop Redundancy"
+            },
+            {
+              "number": 8,
+              "title": "Advanced Switching and Resilient Network Topologies"
+            },
+            {
+              "number": 9,
+              "title": "Advanced Wireless Design and RF Planning"
+            },
+            {
+              "number": 10,
+              "title": "Network Access Control and Zero-Trust Principles"
+            },
+            {
+              "number": 11,
+              "title": "IPv6 Enterprise Deployment and Advanced Network Services"
+            },
+            {
+              "number": 12,
+              "title": "Data Centre Network Design and Performance Engineering"
+            }
+          ],
+          "practical_project": "Design a resilient enterprise network for a multi-building organisation. Submit the topology, addressing plan, routing strategy, security boundaries and design justification."
+        },
+        {
+          "number": 2,
+          "title": "CLOUD AND DISTRIBUTED INFRASTRUCTURE",
+          "lessons": [
+            {
+              "number": 1,
+              "title": "Cloud Networking Fundamentals"
+            },
+            {
+              "number": 2,
+              "title": "Public, Private and Hybrid Cloud Architecture"
+            },
+            {
+              "number": 3,
+              "title": "Virtual Private Clouds and Network Segmentation"
+            },
+            {
+              "number": 4,
+              "title": "Cloud Routing, Gateways and Connectivity"
+            },
+            {
+              "number": 5,
+              "title": "Site-to-Site VPN and Private Connectivity"
+            },
+            {
+              "number": 6,
+              "title": "Identity and Access Management for Infrastructure"
+            },
+            {
+              "number": 7,
+              "title": "Cloud DNS, Load Balancing and Content Delivery"
+            },
+            {
+              "number": 8,
+              "title": "Virtualisation Clusters and Resource Management"
+            },
+            {
+              "number": 9,
+              "title": "Container Networking and Service Discovery"
+            },
+            {
+              "number": 10,
+              "title": "Kubernetes Architecture and Networking Concepts"
+            },
+            {
+              "number": 11,
+              "title": "Infrastructure as Code and Configuration Management"
+            },
+            {
+              "number": 12,
+              "title": "Cloud Monitoring, Security and Disaster Recovery"
+            }
+          ],
+          "practical_project": "Design and simulate a secure hybrid infrastructure. Explain its network architecture, virtual resources, access controls, monitoring and recovery strategy."
+        },
+        {
+          "number": 3,
+          "title": "INFRASTRUCTURE RESEARCH AND FINAL CAPSTONE",
+          "lessons": [
+            {
+              "number": 1,
+              "title": "Network Operations and Infrastructure Research"
+            },
+            {
+              "number": 2,
+              "title": "Service Desk, Incident and Problem Management Concepts"
+            },
+            {
+              "number": 3,
+              "title": "Advanced Troubleshooting and Root-Cause Analysis"
+            },
+            {
+              "number": 4,
+              "title": "Security Operations and Network Threat Analysis"
+            },
+            {
+              "number": 5,
+              "title": "Vulnerability Remediation and Security Evaluation"
+            },
+            {
+              "number": 6,
+              "title": "Infrastructure Availability and Service-Level Objectives"
+            },
+            {
+              "number": 7,
+              "title": "Capacity Planning and Infrastructure Forecasting"
+            },
+            {
+              "number": 8,
+              "title": "Network Configuration and Asset Management"
+            },
+            {
+              "number": 9,
+              "title": "Infrastructure Automation Project Design"
+            },
+            {
+              "number": 10,
+              "title": "Backup, Recovery and Business Continuity Testing"
+            },
+            {
+              "number": 11,
+              "title": "Technical Documentation and Infrastructure Proposal"
+            },
+            {
+              "number": 12,
+              "title": "Final Network and Infrastructure Capstone Defence"
+            }
+          ],
+          "practical_project": "Independently design, implement or simulate, secure, monitor and evaluate an enterprise or multi-site network infrastructure. Submit network diagrams, configuration evidence, security analysis, testing results and a final technical report."
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "forms": 9,
+    "terms": 27,
+    "lessons": 324,
+    "projects": 27
+  }
+}

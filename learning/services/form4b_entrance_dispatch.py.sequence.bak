@@ -1,0 +1,79 @@
+"""Form 4B dedicated entrance examination dispatcher."""
+
+from rest_framework.exceptions import ValidationError
+
+from . import entrance_practical_core as core
+from . import form4b_entrance_rubric as rubric
+from .form4b_entrance_engine import ENGINE, SPEC, core_spec
+
+
+def matches(spec):
+    return (
+        isinstance(spec, dict)
+        and spec.get("engine") == ENGINE
+    )
+
+
+def checked(fn, *args):
+    try:
+        return fn(*args)
+    except core.PracticalError as exc:
+        raise ValidationError(str(exc)) from exc
+
+
+def validate(spec):
+    if not matches(spec):
+        raise ValidationError(
+            "Unsupported Form 4B examination engine."
+        )
+
+    if spec != SPEC:
+        raise ValidationError(
+            "Unsupported Form 4B examination specification."
+        )
+
+    checked(core.validate, core_spec(spec))
+
+
+def workspace(spec, answers):
+    validate(spec)
+
+    return checked(
+        core.public_workspace,
+        core_spec(spec),
+        answers,
+    )
+
+
+def action(spec, answers, data):
+    validate(spec)
+
+    if set(data) != {"task_id", "operation", "revision"}:
+        raise ValidationError(
+            "Invalid hardware operation payload."
+        )
+
+    if not isinstance(data["task_id"], str):
+        raise ValidationError("Invalid task identifier.")
+
+    if not isinstance(data["operation"], str):
+        raise ValidationError("Invalid operation identifier.")
+
+    return checked(
+        core.apply_action,
+        core_spec(spec),
+        answers,
+        data["task_id"],
+        data["operation"],
+        data["revision"],
+    )
+
+
+def grade(spec, answers):
+    validate(spec)
+
+    return checked(
+        rubric.grade,
+        spec,
+        answers,
+    )

@@ -1,0 +1,14 @@
+from django.core.management.base import BaseCommand
+from django.core.exceptions import ValidationError
+from learning.admission_billing_models import AcademyPaymentTransaction as Payment
+from learning.services.admission_gateway import verify
+
+class Command(BaseCommand):
+    help = 'Reconcile pending Academy payments; safe to run repeatedly.'
+    def handle(self, *args, **options):
+        for p in Payment.objects.filter(status='PENDING').select_related('invoice__application__applicant').order_by('created_at').iterator():
+            try:
+                result = verify(p.invoice.application.applicant,p.reference)
+                self.stdout.write(f'{p.reference}: {result.status}')
+            except ValidationError as exc:
+                self.stderr.write(f'{p.reference}: {exc.messages}')

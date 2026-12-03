@@ -1,0 +1,1766 @@
+{
+  "metadata": {
+    "curriculum_id": 1,
+    "level_id": 5,
+    "form": "Form 4A",
+    "status": "PARTIAL_DRAFT_FORM4A_TERM1_LESSONS_AND_EXAM",
+    "expected_total": 1500,
+    "question_records": 150
+  },
+  "assessments": [
+    {
+      "scope": "LESSON",
+      "subject_id": 40,
+      "lesson_id": 459,
+      "title": "Form 4A — Introduction to Software and Programming Languages — Quiz",
+      "questions": [
+        {
+          "question": "A student writes Python instructions that calculate the cost of three items. What is the Python source file?",
+          "options": [
+            "A software program containing instructions",
+            "A physical processor inside the computer",
+            "An internet connection protocol",
+            "A replacement for the operating system"
+          ],
+          "correct": 0,
+          "explanation": "Source code is a written set of instructions that a programming language implementation can execute or translate."
+        },
+        {
+          "question": "Which statement best distinguishes system software from application software?",
+          "options": [
+            "System software manages the computing environment; applications help users perform tasks",
+            "Applications always run without an operating system",
+            "System software is always stored in RAM permanently",
+            "Applications are physical components"
+          ],
+          "correct": 0,
+          "explanation": "Operating systems are system software; a spreadsheet or browser is application software."
+        },
+        {
+          "question": "A programmer wants to automate a repetitive report calculation. Why is programming useful?",
+          "options": [
+            "It expresses repeatable rules as executable instructions",
+            "It guarantees every calculation is correct without testing",
+            "It removes the need for input data",
+            "It converts the monitor into storage"
+          ],
+          "correct": 0,
+          "explanation": "Programs automate defined procedures, but their logic and inputs still need validation."
+        },
+        {
+          "question": "Which of these is a programming language rather than a web browser?",
+          "options": [
+            "Python",
+            "Firefox",
+            "Safari",
+            "Chrome"
+          ],
+          "correct": 0,
+          "explanation": "Python is a general-purpose programming language; the other choices are web browsers."
+        },
+        {
+          "question": "A student changes the wording of a Python instruction but the program no longer runs. What is the most likely issue?",
+          "options": [
+            "The new code may violate Python syntax rules",
+            "The keyboard has become an output device",
+            "The computer has lost all storage capacity",
+            "Python no longer supports variables"
+          ],
+          "correct": 0,
+          "explanation": "Programming languages have syntax rules; invalid syntax can prevent code from executing."
+        },
+        {
+          "question": "What is the main purpose of an interpreter when running Python code?",
+          "options": [
+            "To execute Python instructions using the language runtime",
+            "To manufacture computer chips",
+            "To replace the computer power supply",
+            "To provide a graphical monitor"
+          ],
+          "correct": 0,
+          "explanation": "The Python interpreter runs Python code, typically compiling it internally to bytecode before execution."
+        },
+        {
+          "question": "Which activity is part of the software development process?",
+          "options": [
+            "Testing whether a program meets its requirements",
+            "Assuming code is correct because it runs once",
+            "Avoiding documentation in every project",
+            "Changing hardware whenever a typo appears"
+          ],
+          "correct": 0,
+          "explanation": "Testing verifies expected behaviour and helps detect defects before release."
+        },
+        {
+          "question": "A developer must choose a language for a small automation script. Which factor is most relevant?",
+          "options": [
+            "The language's libraries, tooling and suitability for the task",
+            "The colour of the keyboard",
+            "The size of the computer desk",
+            "The brand of the monitor stand"
+          ],
+          "correct": 0,
+          "explanation": "Language choice depends on requirements, available tools, deployment and maintainability."
+        },
+        {
+          "question": "What is a bug in a software program?",
+          "options": [
+            "A defect that can cause incorrect or unexpected behaviour",
+            "A required part of every valid algorithm",
+            "A type of computer network cable",
+            "A physical component inside the CPU"
+          ],
+          "correct": 0,
+          "explanation": "A bug is an error or defect in software behaviour, design or implementation."
+        },
+        {
+          "question": "Two developers use the same programming language but create different applications. What best explains this?",
+          "options": [
+            "A language provides building blocks that can implement many different algorithms",
+            "A language can only solve one problem",
+            "All programs in a language must produce identical output",
+            "The programming language decides the business requirements"
+          ],
+          "correct": 0,
+          "explanation": "A general-purpose language provides constructs developers combine to solve different problems."
+        }
+      ]
+    },
+    {
+      "scope": "LESSON",
+      "subject_id": 40,
+      "lesson_id": 460,
+      "title": "Form 4A — Introduction to Python and Its Development Environment — Quiz",
+      "questions": [
+        {
+          "question": "Which command typically starts the Python 3 interpreter in a terminal?",
+          "options": [
+            "python3",
+            "pip install",
+            "git init",
+            "cd python"
+          ],
+          "correct": 0,
+          "explanation": "python3 starts the interpreter when it is installed and available on PATH."
+        },
+        {
+          "question": "What does a Python virtual environment primarily isolate?",
+          "options": [
+            "The computer BIOS",
+            "The physical network adapter",
+            "The operating system kernel",
+            "Project-specific Python packages"
+          ],
+          "correct": 3,
+          "explanation": "A virtual environment keeps project dependencies separate from other projects."
+        },
+        {
+          "question": "A student saves code in hello.py. Which command usually runs it?",
+          "options": [
+            "pip hello.py",
+            "git run hello.py",
+            "python3 hello.py",
+            "python3 --install hello.py"
+          ],
+          "correct": 2,
+          "explanation": "The Python interpreter executes the script named after the command."
+        },
+        {
+          "question": "Which file extension is normally used for Python source files?",
+          "options": [
+            ".css",
+            ".py",
+            ".html",
+            ".exe"
+          ],
+          "correct": 1,
+          "explanation": "Python source code is conventionally saved in files ending in .py."
+        },
+        {
+          "question": "What is the main purpose of pip in a Python development workflow?",
+          "options": [
+            "Installing and managing Python packages",
+            "Compiling a computer processor",
+            "Editing motherboard firmware",
+            "Assigning IP addresses"
+          ],
+          "correct": 0,
+          "explanation": "pip manages installable Python packages and their dependencies."
+        },
+        {
+          "question": "A terminal reports python3: command not found. What should the student check first?",
+          "options": [
+            "Whether the monitor brightness is low",
+            "Whether the script contains a loop",
+            "Whether GitHub is online",
+            "Whether Python 3 is installed and on PATH"
+          ],
+          "correct": 3,
+          "explanation": "The shell cannot locate the executable, so installation and PATH are the first checks."
+        },
+        {
+          "question": "What does the >>> prompt usually indicate?",
+          "options": [
+            "A database table is locked",
+            "A Python file has been deleted",
+            "An interactive Python interpreter is waiting for input",
+            "A web server has failed"
+          ],
+          "correct": 2,
+          "explanation": "The >>> prompt is the standard primary prompt in the Python REPL."
+        },
+        {
+          "question": "Why should a student check python3 --version before a lesson?",
+          "options": [
+            "To test the internet speed",
+            "To confirm which Python interpreter version is available",
+            "To create a new Git repository",
+            "To install all project packages"
+          ],
+          "correct": 1,
+          "explanation": "The version command reports the Python interpreter version being invoked."
+        },
+        {
+          "question": "What is the role of a code editor such as VS Code when learning Python?",
+          "options": [
+            "Writing and organizing source code",
+            "Replacing the Python interpreter automatically",
+            "Providing electricity to the CPU",
+            "Turning Python into HTML"
+          ],
+          "correct": 0,
+          "explanation": "An editor helps author code; execution still requires a suitable runtime."
+        },
+        {
+          "question": "A student installs a package inside an activated virtual environment. Where should it normally become available?",
+          "options": [
+            "In every computer on the network",
+            "Only inside the BIOS",
+            "Only in the web browser cache",
+            "In that virtual environment"
+          ],
+          "correct": 3,
+          "explanation": "An activated virtual environment directs package installation to its isolated environment."
+        }
+      ]
+    },
+    {
+      "scope": "LESSON",
+      "subject_id": 40,
+      "lesson_id": 461,
+      "title": "Form 4A — Variables and Data Types — Quiz",
+      "questions": [
+        {
+          "question": "After x = 7, what is the value stored in x?",
+          "options": [
+            "The integer 7",
+            "The string \"x\"",
+            "The Boolean True",
+            "An undefined value"
+          ],
+          "correct": 0,
+          "explanation": "Assignment binds the name x to the integer object 7."
+        },
+        {
+          "question": "Which Python expression checks the type of a variable named age?",
+          "options": [
+            "age.type()",
+            "typeof age",
+            "checktype age",
+            "type(age)"
+          ],
+          "correct": 3,
+          "explanation": "The built-in type() function returns the type of an object."
+        },
+        {
+          "question": "Which assignment stores a string rather than an integer?",
+          "options": [
+            "age = 16.0",
+            "age = True",
+            "age = \"16\"",
+            "age = 16"
+          ],
+          "correct": 2,
+          "explanation": "Quotation marks make \"16\" a string, not a numeric value."
+        },
+        {
+          "question": "What does Python do when count = 4 is followed by count = 9?",
+          "options": [
+            "Makes count immutable forever",
+            "Rebinds count to 9",
+            "Adds 4 and 9 automatically",
+            "Creates a syntax error"
+          ],
+          "correct": 1,
+          "explanation": "Variable names can be rebound to different values."
+        },
+        {
+          "question": "Which variable name is valid in Python?",
+          "options": [
+            "student_score",
+            "2student",
+            "student-score",
+            "class"
+          ],
+          "correct": 0,
+          "explanation": "Identifiers may contain underscores but cannot start with a digit or use a reserved keyword."
+        },
+        {
+          "question": "What is the type of 3.5 in Python?",
+          "options": [
+            "int",
+            "str",
+            "bool",
+            "float"
+          ],
+          "correct": 3,
+          "explanation": "A decimal literal such as 3.5 is represented as a float."
+        },
+        {
+          "question": "What does the assignment active = False store?",
+          "options": [
+            "The integer 0 explicitly",
+            "A missing value",
+            "A Boolean value",
+            "The text \"False\""
+          ],
+          "correct": 2,
+          "explanation": "False is a Boolean literal, distinct from a quoted string."
+        },
+        {
+          "question": "A program receives user_age = \"18\" from input(). What is needed before arithmetic with the age?",
+          "options": [
+            "Store it in a tuple first",
+            "Convert the string to a suitable numeric type",
+            "Change the variable name to age18",
+            "Print the value twice"
+          ],
+          "correct": 1,
+          "explanation": "input() returns text; int() can convert a valid whole-number string."
+        },
+        {
+          "question": "Which statement best describes dynamic typing in Python?",
+          "options": [
+            "Names can refer to values of different types over time",
+            "Every variable must be declared as int",
+            "Python has no data types",
+            "Variables cannot be reassigned"
+          ],
+          "correct": 0,
+          "explanation": "Python checks object types at runtime and names are not fixed to one type."
+        },
+        {
+          "question": "What value does score hold after score = 5; score += 2?",
+          "options": [
+            "5",
+            "2",
+            "52",
+            "7"
+          ],
+          "correct": 3,
+          "explanation": "The augmented assignment adds 2 to the existing numeric value."
+        }
+      ]
+    },
+    {
+      "scope": "LESSON",
+      "subject_id": 40,
+      "lesson_id": 462,
+      "title": "Form 4A — Numbers, Strings and Boolean Values — Quiz",
+      "questions": [
+        {
+          "question": "What is the result of 7 // 2 in Python?",
+          "options": [
+            "3",
+            "3.5",
+            "4",
+            "1"
+          ],
+          "correct": 0,
+          "explanation": "Floor division // returns the floor of the quotient for these positive integers."
+        },
+        {
+          "question": "What is the result of 7 % 2?",
+          "options": [
+            "3",
+            "3.5",
+            "0",
+            "1"
+          ],
+          "correct": 3,
+          "explanation": "The modulo operator % returns the remainder after division."
+        },
+        {
+          "question": "Which Python literal represents a Boolean value?",
+          "options": [
+            "\"yes\"",
+            "1.0",
+            "True",
+            "\"True\""
+          ],
+          "correct": 2,
+          "explanation": "True is a Boolean literal; quoted text is a string."
+        },
+        {
+          "question": "What is the result of \"ab\" * 3?",
+          "options": [
+            "A TypeError in all cases",
+            "\"ababab\"",
+            "\"ab3\"",
+            "6"
+          ],
+          "correct": 1,
+          "explanation": "Multiplying a string by a positive integer repeats its content."
+        },
+        {
+          "question": "What does len(\"Python\") return?",
+          "options": [
+            "6",
+            "5",
+            "7",
+            "\"6\""
+          ],
+          "correct": 0,
+          "explanation": "len() counts the six characters in the string."
+        },
+        {
+          "question": "Which expression converts the string \"42\" to an integer?",
+          "options": [
+            "str(\"42\")",
+            "bool(\"42\")",
+            "float(\"forty-two\")",
+            "int(\"42\")"
+          ],
+          "correct": 3,
+          "explanation": "int() parses a valid whole-number string as an integer."
+        },
+        {
+          "question": "What is the result of 2 ** 3?",
+          "options": [
+            "9",
+            "5",
+            "8",
+            "6"
+          ],
+          "correct": 2,
+          "explanation": "The ** operator raises 2 to the power 3."
+        },
+        {
+          "question": "What does bool(\"\") evaluate to?",
+          "options": [
+            "None",
+            "False",
+            "True",
+            "\"False\""
+          ],
+          "correct": 1,
+          "explanation": "An empty string is falsy in Python."
+        },
+        {
+          "question": "Which comparison evaluates to True?",
+          "options": [
+            "5 > 3",
+            "5 < 3",
+            "5 == \"5\"",
+            "5 != 5"
+          ],
+          "correct": 0,
+          "explanation": "Five is greater than three; an integer is not equal to the string \"5\"."
+        },
+        {
+          "question": "What is the result of \"Hi\" + \"!\"?",
+          "options": [
+            "\"Hi !\"",
+            "\"HiHi\"",
+            "A numeric value of 3",
+            "\"Hi!\""
+          ],
+          "correct": 3,
+          "explanation": "The + operator concatenates strings without inserting extra spaces."
+        }
+      ]
+    },
+    {
+      "scope": "LESSON",
+      "subject_id": 40,
+      "lesson_id": 463,
+      "title": "Form 4A — Operators and Expressions — Quiz",
+      "questions": [
+        {
+          "question": "What is the value of 7 + 3 * 2 in Python?",
+          "options": [
+            "10",
+            "20",
+            "17",
+            "13"
+          ],
+          "correct": 3,
+          "explanation": "Multiplication takes precedence over addition, so 3 * 2 is evaluated first."
+        },
+        {
+          "question": "What does 17 // 5 return in Python?",
+          "options": [
+            "3",
+            "2",
+            "4",
+            "3.4"
+          ],
+          "correct": 0,
+          "explanation": "Floor division returns the integer floor of the quotient."
+        },
+        {
+          "question": "What is the result of 17 % 5?",
+          "options": [
+            "5",
+            "3",
+            "0",
+            "2"
+          ],
+          "correct": 3,
+          "explanation": "The remainder after dividing 17 by 5 is 2."
+        },
+        {
+          "question": "Which expression evaluates to True when age is at least 18?",
+          "options": [
+            "age <= 18",
+            "age > 18",
+            "age = 18",
+            "age >= 18"
+          ],
+          "correct": 3,
+          "explanation": "The >= comparison includes 18 and all greater values."
+        },
+        {
+          "question": "What does 2 ** 4 evaluate to?",
+          "options": [
+            "6",
+            "8",
+            "16",
+            "24"
+          ],
+          "correct": 2,
+          "explanation": "The ** operator raises 2 to the fourth power."
+        },
+        {
+          "question": "What is the result of not (4 > 2)?",
+          "options": [
+            "False",
+            "True",
+            "4",
+            "2"
+          ],
+          "correct": 0,
+          "explanation": "4 > 2 is True, and not reverses a Boolean value."
+        },
+        {
+          "question": "Which expression checks that x is between 1 and 10 inclusive?",
+          "options": [
+            "1 < x < 10",
+            "x >= 1 or x <= 10",
+            "x == 1 and 10",
+            "1 <= x <= 10"
+          ],
+          "correct": 3,
+          "explanation": "A chained comparison checks both inclusive boundaries."
+        },
+        {
+          "question": "If x = 5, what value does x += 3 assign to x?",
+          "options": [
+            "5",
+            "15",
+            "8",
+            "3"
+          ],
+          "correct": 2,
+          "explanation": "Augmented addition adds 3 to the existing value of x."
+        },
+        {
+          "question": "What is the value of 10 / 4 in Python 3?",
+          "options": [
+            "2",
+            "3",
+            "2.5",
+            "2.0"
+          ],
+          "correct": 2,
+          "explanation": "The / operator performs true division and returns a floating-point result."
+        },
+        {
+          "question": "What is the result of True and False or True?",
+          "options": [
+            "True",
+            "0",
+            "False",
+            "None"
+          ],
+          "correct": 0,
+          "explanation": "and is evaluated before or, giving False or True."
+        }
+      ]
+    },
+    {
+      "scope": "LESSON",
+      "subject_id": 40,
+      "lesson_id": 464,
+      "title": "Form 4A — User Input and Program Output — Quiz",
+      "questions": [
+        {
+          "question": "What type does input(\"Age: \") return before conversion?",
+          "options": [
+            "bool",
+            "int",
+            "float",
+            "str"
+          ],
+          "correct": 3,
+          "explanation": "Python input reads text and returns a string."
+        },
+        {
+          "question": "Which line reads a whole-number age from the keyboard?",
+          "options": [
+            "age = input(int(\"Age: \"))",
+            "age = str(18)",
+            "age = print(\"Age: \")",
+            "age = int(input(\"Age: \"))"
+          ],
+          "correct": 3,
+          "explanation": "int converts the input string to an integer if it is valid."
+        },
+        {
+          "question": "What does print(\"A\", \"B\") display by default?",
+          "options": [
+            "A B",
+            "A,B",
+            "\"A\" \"B\"",
+            "AB"
+          ],
+          "correct": 0,
+          "explanation": "print inserts a space between positional arguments by default."
+        },
+        {
+          "question": "How can print output avoid adding a newline at the end?",
+          "options": [
+            "print(\"Loading\", stop=True)",
+            "print(\"Loading\", newline=False)",
+            "print(\"Loading\", sep=\"\")",
+            "print(\"Loading\", end=\"\")"
+          ],
+          "correct": 3,
+          "explanation": "The end argument controls the final characters printed."
+        },
+        {
+          "question": "Which expression correctly embeds a name variable in a greeting?",
+          "options": [
+            "f\"Hello, (name)\"",
+            "\"Hello, {name}\"",
+            "\"Hello, \" + {name}",
+            "f\"Hello, {name}\""
+          ],
+          "correct": 3,
+          "explanation": "An f-string evaluates expressions inside braces."
+        },
+        {
+          "question": "What happens when int(\"twelve\") is executed?",
+          "options": [
+            "The value 12 is returned",
+            "The string remains unchanged",
+            "The result is None",
+            "A ValueError is raised"
+          ],
+          "correct": 3,
+          "explanation": "The string is not a valid integer literal."
+        },
+        {
+          "question": "A student enters 8 and 9 using input and concatenates the values. What is the result?",
+          "options": [
+            "An error every time",
+            "72",
+            "\"89\"",
+            "17"
+          ],
+          "correct": 2,
+          "explanation": "Two strings joined with + are concatenated rather than added numerically."
+        },
+        {
+          "question": "Which line prints a number with exactly two decimal places?",
+          "options": [
+            "print(f\"{price:2}\")",
+            "print(price, decimals=2)",
+            "print(round(price), 2)",
+            "print(f\"{price:.2f}\")"
+          ],
+          "correct": 3,
+          "explanation": "The .2f format specification displays two digits after the decimal point."
+        },
+        {
+          "question": "What does the sep argument of print control?",
+          "options": [
+            "The number of input prompts",
+            "The text inserted between printed arguments",
+            "The output file encoding",
+            "The type of every argument"
+          ],
+          "correct": 1,
+          "explanation": "sep defines the separator between positional values."
+        },
+        {
+          "question": "Why should a program validate input before converting it to an integer?",
+          "options": [
+            "It guarantees the user is an adult",
+            "input always returns an integer",
+            "Invalid text can cause a conversion exception",
+            "Validation changes the keyboard layout"
+          ],
+          "correct": 2,
+          "explanation": "Checking input avoids unhandled conversion errors and improves feedback."
+        }
+      ]
+    },
+    {
+      "scope": "LESSON",
+      "subject_id": 40,
+      "lesson_id": 465,
+      "title": "Form 4A — Conditional Statements and Decision Making — Quiz",
+      "questions": [
+        {
+          "question": "Which Python keyword begins a conditional branch?",
+          "options": [
+            "when",
+            "if",
+            "check",
+            "caseof"
+          ],
+          "correct": 1,
+          "explanation": "An if statement executes its suite when its condition is truthy."
+        },
+        {
+          "question": "What does elif mean in an if statement?",
+          "options": [
+            "Check another condition if earlier branches were false",
+            "End the entire program",
+            "Repeat the previous branch",
+            "Always execute the next block"
+          ],
+          "correct": 0,
+          "explanation": "elif introduces an alternative conditional branch."
+        },
+        {
+          "question": "What is printed by if 5 > 3: print(\"yes\")?",
+          "options": [
+            "yes",
+            "no",
+            "True",
+            "Nothing"
+          ],
+          "correct": 0,
+          "explanation": "The comparison is true, so the indented print statement runs."
+        },
+        {
+          "question": "Which operator tests whether two values are equal?",
+          "options": [
+            "=",
+            "!=",
+            "==",
+            ">="
+          ],
+          "correct": 2,
+          "explanation": "Double equals compares values; single equals assigns a variable."
+        },
+        {
+          "question": "If score = 39, which condition correctly identifies a score below 40?",
+          "options": [
+            "score <= 39 and score > 40",
+            "score > 40",
+            "score == 40",
+            "score < 40"
+          ],
+          "correct": 3,
+          "explanation": "The less-than comparison includes every score below 40."
+        },
+        {
+          "question": "In a valid Python if block, what indicates which statements belong to the branch?",
+          "options": [
+            "Braces around every line",
+            "Semicolons at the beginning",
+            "A closing endif keyword",
+            "Indentation"
+          ],
+          "correct": 3,
+          "explanation": "Python uses consistent indentation to delimit blocks."
+        },
+        {
+          "question": "Which expression is true only when a user is logged in and verified?",
+          "options": [
+            "not logged_in",
+            "logged_in or verified",
+            "logged_in != verified",
+            "logged_in and verified"
+          ],
+          "correct": 3,
+          "explanation": "Both conditions must be true for and to evaluate to true."
+        },
+        {
+          "question": "If temperature = 25, which branch executes in if temperature > 30: ... elif temperature >= 20: ... else: ...?",
+          "options": [
+            "The first if branch",
+            "The elif branch",
+            "The else branch",
+            "All three branches"
+          ],
+          "correct": 1,
+          "explanation": "25 fails the first condition but meets the second."
+        },
+        {
+          "question": "What does an else block do after an if/elif chain?",
+          "options": [
+            "Repeats the entire chain",
+            "Runs before the if condition",
+            "Runs when none of the earlier conditions match",
+            "Runs after every true branch"
+          ],
+          "correct": 2,
+          "explanation": "else provides the fallback path."
+        },
+        {
+          "question": "Which condition tests whether a supplied password is not an empty string?",
+          "options": [
+            "password != \"\"",
+            "password >= 0",
+            "password == \"\"",
+            "password = \"\""
+          ],
+          "correct": 0,
+          "explanation": "The != comparison checks that the string differs from an empty string."
+        }
+      ]
+    },
+    {
+      "scope": "LESSON",
+      "subject_id": 40,
+      "lesson_id": 466,
+      "title": "Form 4A — Introduction to Loops — Quiz",
+      "questions": [
+        {
+          "question": "Which loop is most appropriate for visiting every item in a known list?",
+          "options": [
+            "if",
+            "for",
+            "try",
+            "while True without break"
+          ],
+          "correct": 1,
+          "explanation": "A for loop iterates over items in an iterable."
+        },
+        {
+          "question": "What values does range(3) produce?",
+          "options": [
+            "0, 1, 2, 3",
+            "3 only",
+            "1, 2, 3",
+            "0, 1, 2"
+          ],
+          "correct": 3,
+          "explanation": "The stop argument is excluded from range."
+        },
+        {
+          "question": "What is the result of sum(range(1, 5))?",
+          "options": [
+            "6",
+            "10",
+            "5",
+            "15"
+          ],
+          "correct": 1,
+          "explanation": "range(1, 5) yields 1, 2, 3 and 4."
+        },
+        {
+          "question": "What does break do inside a loop?",
+          "options": [
+            "Restarts the program",
+            "Exits the nearest enclosing loop",
+            "Skips only the current iteration",
+            "Deletes the iterable"
+          ],
+          "correct": 1,
+          "explanation": "break stops the loop immediately."
+        },
+        {
+          "question": "What does continue do inside a loop?",
+          "options": [
+            "Skips to the next iteration",
+            "Resets all variables",
+            "Exits the loop permanently",
+            "Runs the else block immediately"
+          ],
+          "correct": 0,
+          "explanation": "continue skips the remaining statements in the current iteration."
+        },
+        {
+          "question": "When is a while loop condition evaluated?",
+          "options": [
+            "Before each iteration",
+            "Only once after the loop",
+            "Only when break runs",
+            "At the end of the program"
+          ],
+          "correct": 0,
+          "explanation": "A while loop checks its condition before running its body."
+        },
+        {
+          "question": "What is the main risk of while True with no reachable break?",
+          "options": [
+            "A syntax error in every case",
+            "Automatic file deletion",
+            "An unintended infinite loop",
+            "A forced integer conversion"
+          ],
+          "correct": 2,
+          "explanation": "A loop whose condition never becomes false may run indefinitely."
+        },
+        {
+          "question": "How many times does for i in range(2, 8, 2) execute?",
+          "options": [
+            "6",
+            "3",
+            "4",
+            "2"
+          ],
+          "correct": 1,
+          "explanation": "The values are 2, 4 and 6."
+        },
+        {
+          "question": "What is the purpose of enumerate(items) in a for loop?",
+          "options": [
+            "Provide each item together with its index",
+            "Sort items automatically",
+            "Remove duplicates",
+            "Convert all items to integers"
+          ],
+          "correct": 0,
+          "explanation": "enumerate yields index-value pairs."
+        },
+        {
+          "question": "What does a loop else clause do when the loop ends normally without break?",
+          "options": [
+            "Executes only when break occurs",
+            "Repeats the loop",
+            "Executes the else suite",
+            "Runs after every iteration"
+          ],
+          "correct": 2,
+          "explanation": "A loop else suite runs after normal completion, but not after break."
+        }
+      ]
+    },
+    {
+      "scope": "LESSON",
+      "subject_id": 40,
+      "lesson_id": 467,
+      "title": "Form 4A — Working with Strings — Quiz",
+      "questions": [
+        {
+          "question": "What does len(\"software\") return?",
+          "options": [
+            "7",
+            "0",
+            "9",
+            "8"
+          ],
+          "correct": 3,
+          "explanation": "The string contains eight characters."
+        },
+        {
+          "question": "What is \"Python\"[0]?",
+          "options": [
+            "P",
+            "n",
+            "0",
+            "y"
+          ],
+          "correct": 0,
+          "explanation": "Python uses zero-based indexing."
+        },
+        {
+          "question": "What is \"Python\"[-1]?",
+          "options": [
+            "o",
+            "-1",
+            "n",
+            "P"
+          ],
+          "correct": 2,
+          "explanation": "Index -1 selects the last character."
+        },
+        {
+          "question": "What does \"Python\"[1:4] return?",
+          "options": [
+            "ytho",
+            "tho",
+            "yth",
+            "Pyt"
+          ],
+          "correct": 2,
+          "explanation": "A slice includes start index 1 and excludes stop index 4."
+        },
+        {
+          "question": "Which method converts a string to lowercase?",
+          "options": [
+            "downcase()",
+            "small()",
+            "casefolded()",
+            "lower()"
+          ],
+          "correct": 3,
+          "explanation": "The str.lower method produces a lowercase copy."
+        },
+        {
+          "question": "What is \"  hello  \".strip()?",
+          "options": [
+            "\"  hello\"",
+            "\"hello\"",
+            "\"hello  \"",
+            "\"HELLO\""
+          ],
+          "correct": 1,
+          "explanation": "strip removes leading and trailing whitespace."
+        },
+        {
+          "question": "What does \"a,b,c\".split(\",\") produce?",
+          "options": [
+            "[\"a,b,c\"]",
+            "(\"a,b,c\",)",
+            "[\"a\", \"b\", \"c\"]",
+            "\"abc\""
+          ],
+          "correct": 2,
+          "explanation": "split divides the string at each comma and returns a list."
+        },
+        {
+          "question": "Which expression checks whether \"cat\" occurs inside \"concatenate\"?",
+          "options": [
+            "\"cat\" == \"concatenate\"",
+            "\"concatenate\" in \"cat\"",
+            "\"cat\" is \"concatenate\"",
+            "\"cat\" in \"concatenate\""
+          ],
+          "correct": 3,
+          "explanation": "The in operator tests for a substring."
+        },
+        {
+          "question": "What does \"-\".join([\"red\", \"blue\"]) return?",
+          "options": [
+            "\"red,blue\"",
+            "\"redblue\"",
+            "[\"red-blue\"]",
+            "\"red-blue\""
+          ],
+          "correct": 3,
+          "explanation": "join combines strings using the separator."
+        },
+        {
+          "question": "Why does name[0] = \"A\" fail when name is a Python string?",
+          "options": [
+            "Index zero is reserved",
+            "Strings cannot contain capitals",
+            "Strings cannot be indexed",
+            "Strings are immutable"
+          ],
+          "correct": 3,
+          "explanation": "Individual characters cannot be assigned in place in an immutable string."
+        }
+      ]
+    },
+    {
+      "scope": "LESSON",
+      "subject_id": 40,
+      "lesson_id": 468,
+      "title": "Form 4A — Lists, Tuples, Sets and Dictionaries — Quiz",
+      "questions": [
+        {
+          "question": "Which Python collection can be modified by assigning to an index?",
+          "options": [
+            "tuple",
+            "list",
+            "str",
+            "frozenset"
+          ],
+          "correct": 1,
+          "explanation": "Lists are mutable sequences."
+        },
+        {
+          "question": "What does [10, 20, 30][1] return?",
+          "options": [
+            "10",
+            "1",
+            "20",
+            "30"
+          ],
+          "correct": 2,
+          "explanation": "Index 1 refers to the second list element."
+        },
+        {
+          "question": "Which method adds an item to the end of a list?",
+          "options": [
+            "addlast()",
+            "pushright()",
+            "append()",
+            "insertend()"
+          ],
+          "correct": 2,
+          "explanation": "list.append adds a single element at the end."
+        },
+        {
+          "question": "What is a key feature of a tuple?",
+          "options": [
+            "It always contains unique values",
+            "It cannot contain numbers",
+            "It automatically sorts its values",
+            "It is an immutable ordered sequence"
+          ],
+          "correct": 3,
+          "explanation": "Tuples retain order but do not support item assignment."
+        },
+        {
+          "question": "What does set([1, 1, 2, 3]) contain?",
+          "options": [
+            "1, 1, 2 and 3",
+            "1, 2 and 3",
+            "Only 3",
+            "Only 1"
+          ],
+          "correct": 1,
+          "explanation": "Sets contain unique elements."
+        },
+        {
+          "question": "Which expression retrieves the value stored under key \"name\" in a dictionary d?",
+          "options": [
+            "d[\"name\"]",
+            "d( \"name\" )",
+            "d[0] always",
+            "d.name()"
+          ],
+          "correct": 0,
+          "explanation": "Dictionary indexing looks up a value by key."
+        },
+        {
+          "question": "What is the result of len({\"a\": 1, \"b\": 2})?",
+          "options": [
+            "0",
+            "2",
+            "4",
+            "1"
+          ],
+          "correct": 1,
+          "explanation": "The dictionary contains two key-value pairs."
+        },
+        {
+          "question": "Which method returns a dictionary value or a fallback when a key is missing?",
+          "options": [
+            "append()",
+            "index()",
+            "get()",
+            "extend()"
+          ],
+          "correct": 2,
+          "explanation": "dict.get can return a default instead of raising KeyError."
+        },
+        {
+          "question": "What is the result of [1, 2] + [3]?",
+          "options": [
+            "[1, 2, 3]",
+            "[4, 2]",
+            "An error",
+            "[1, 2, [3]]"
+          ],
+          "correct": 0,
+          "explanation": "The + operator concatenates lists."
+        },
+        {
+          "question": "Which collection is most suitable for quickly testing membership among unique student IDs?",
+          "options": [
+            "set",
+            "list of repeated IDs",
+            "plain string",
+            "single integer"
+          ],
+          "correct": 0,
+          "explanation": "A set stores unique hashable values and supports efficient membership testing."
+        }
+      ]
+    },
+    {
+      "scope": "LESSON",
+      "subject_id": 40,
+      "lesson_id": 469,
+      "title": "Form 4A — Introduction to Functions and Reusable Code — Quiz",
+      "questions": [
+        {
+          "question": "Which keyword defines a function in Python?",
+          "options": [
+            "method",
+            "def",
+            "define",
+            "func"
+          ],
+          "correct": 1,
+          "explanation": "Python function definitions begin with def."
+        },
+        {
+          "question": "What does return do inside a function?",
+          "options": [
+            "Sends a result back to the caller",
+            "Restarts the function",
+            "Deletes all arguments",
+            "Always prints a value"
+          ],
+          "correct": 0,
+          "explanation": "return ends the function call and provides its result."
+        },
+        {
+          "question": "What is the result of def double(x): return x * 2 followed by double(4)?",
+          "options": [
+            "An error",
+            "4",
+            "2",
+            "8"
+          ],
+          "correct": 3,
+          "explanation": "The argument 4 is multiplied by 2 and returned."
+        },
+        {
+          "question": "What is a parameter?",
+          "options": [
+            "A file imported into Python",
+            "A loop that never ends",
+            "A printed error message",
+            "A name in a function definition that receives an argument"
+          ],
+          "correct": 3,
+          "explanation": "Parameters receive values passed to the function."
+        },
+        {
+          "question": "What is a default parameter value used for?",
+          "options": [
+            "Making the function run twice",
+            "Providing a value when the caller omits that argument",
+            "Preventing any arguments",
+            "Forcing the function to return None"
+          ],
+          "correct": 1,
+          "explanation": "Default values are used when no explicit value is supplied."
+        },
+        {
+          "question": "Which call passes 5 to the parameter named quantity?",
+          "options": [
+            "calculate(return 5)",
+            "calculate(quantity:5)",
+            "calculate(quantity=5)",
+            "calculate(def quantity=5)"
+          ],
+          "correct": 2,
+          "explanation": "Keyword arguments use parameter=value syntax."
+        },
+        {
+          "question": "Why are small reusable functions valuable?",
+          "options": [
+            "They reduce repetition and isolate responsibilities",
+            "They remove the need for tests",
+            "They prevent programs from accepting input",
+            "They guarantee bug-free software"
+          ],
+          "correct": 0,
+          "explanation": "Functions package reusable logic into testable units."
+        },
+        {
+          "question": "What is the result of a Python function that finishes without a return statement?",
+          "options": [
+            "0",
+            "An empty string always",
+            "False always",
+            "None"
+          ],
+          "correct": 3,
+          "explanation": "A function implicitly returns None when it reaches the end."
+        },
+        {
+          "question": "Where is a variable assigned inside a function normally scoped?",
+          "options": [
+            "Locally to that function",
+            "Only to the terminal",
+            "Permanently in the database",
+            "Globally in every module"
+          ],
+          "correct": 0,
+          "explanation": "Assignments within functions normally create local bindings."
+        },
+        {
+          "question": "Which is the correct way to call a function named greet with no arguments?",
+          "options": [
+            "greet()",
+            "def greet()",
+            "greet[]",
+            "call greet"
+          ],
+          "correct": 0,
+          "explanation": "Parentheses invoke the callable."
+        }
+      ]
+    },
+    {
+      "scope": "LESSON",
+      "subject_id": 40,
+      "lesson_id": 470,
+      "title": "Form 4A — Basic Error Identification and Debugging — Quiz",
+      "questions": [
+        {
+          "question": "What kind of error is caused by a missing closing parenthesis in Python source?",
+          "options": [
+            "FileNotFoundError",
+            "ZeroDivisionError",
+            "SyntaxError",
+            "KeyError"
+          ],
+          "correct": 2,
+          "explanation": "Invalid source grammar causes a syntax error before execution."
+        },
+        {
+          "question": "What exception is raised by 10 / 0?",
+          "options": [
+            "ZeroDivisionError",
+            "NameError",
+            "ValueError",
+            "IndexError"
+          ],
+          "correct": 0,
+          "explanation": "Division by zero is undefined and raises ZeroDivisionError."
+        },
+        {
+          "question": "What error occurs when accessing items[10] in a three-element list?",
+          "options": [
+            "KeyError",
+            "ImportError",
+            "TypeError",
+            "IndexError"
+          ],
+          "correct": 3,
+          "explanation": "An index outside the list bounds raises IndexError."
+        },
+        {
+          "question": "What exception occurs when a variable name has not been defined?",
+          "options": [
+            "StopIteration",
+            "ValueError",
+            "NameError",
+            "AssertionError"
+          ],
+          "correct": 2,
+          "explanation": "Python raises NameError when it cannot resolve a name."
+        },
+        {
+          "question": "Which block handles a matching exception raised in a try block?",
+          "options": [
+            "finally",
+            "return",
+            "else",
+            "except"
+          ],
+          "correct": 3,
+          "explanation": "An except clause catches matching exceptions."
+        },
+        {
+          "question": "What is the purpose of a traceback?",
+          "options": [
+            "Show the call path and location of an exception",
+            "Hide error messages from developers",
+            "Translate Python into HTML",
+            "Automatically repair all errors"
+          ],
+          "correct": 0,
+          "explanation": "A traceback helps identify where and how an exception occurred."
+        },
+        {
+          "question": "Which technique best helps locate a wrong intermediate calculation?",
+          "options": [
+            "Change every variable to a string",
+            "Ignore test failures",
+            "Delete all functions",
+            "Inspect or log variable values at key steps"
+          ],
+          "correct": 3,
+          "explanation": "Observing intermediate state helps isolate faulty logic."
+        },
+        {
+          "question": "What is a logical bug?",
+          "options": [
+            "A missing Python installation",
+            "Code runs but produces an incorrect result",
+            "The computer loses power",
+            "Code cannot be parsed"
+          ],
+          "correct": 1,
+          "explanation": "Logical errors can execute without exceptions but yield wrong behavior."
+        },
+        {
+          "question": "Why is reproducing a bug with a small input useful?",
+          "options": [
+            "It guarantees the bug is caused by hardware",
+            "It permanently fixes the error",
+            "It makes the failure easier to isolate and test",
+            "It removes the need to understand the code"
+          ],
+          "correct": 2,
+          "explanation": "A minimal reproducible example reduces unrelated complexity."
+        },
+        {
+          "question": "Which test would best reveal a boundary error in a function accepting ages 18 and above?",
+          "options": [
+            "Test only a blank screen",
+            "Test the keyboard manufacturer",
+            "Test ages 17, 18 and 19",
+            "Test only age 50"
+          ],
+          "correct": 2,
+          "explanation": "Values just below, at and above the boundary reveal off-by-one mistakes."
+        }
+      ]
+    },
+    {
+      "scope": "TERM",
+      "subject_id": 40,
+      "lesson_id": null,
+      "title": "Form 4A — Term 1 — Programming Foundations With Python — Examination",
+      "questions": [
+        {
+          "question": "[Lesson 459] A team needs to automate the same invoice calculation every Friday. Which deliverable directly makes that possible?",
+          "options": [
+            "A faster monitor refresh rate",
+            "A program that reads invoice data and applies defined calculation rules",
+            "A new keyboard layout",
+            "A screenshot of last week's invoice"
+          ],
+          "correct": 1,
+          "explanation": "A program executes repeatable rules on new input data; a screenshot does not."
+        },
+        {
+          "question": "[Lesson 459] A learner writes correct Python code but has not run it. Which claim is justified?",
+          "options": [
+            "The program has automatically backed up its results",
+            "The code is already a compiled operating system",
+            "The code is guaranteed free of logic errors",
+            "The source code expresses instructions, but its behavior still needs testing"
+          ],
+          "correct": 3,
+          "explanation": "Correct syntax or readable code does not guarantee correct behavior."
+        },
+        {
+          "question": "[Lesson 460] A Python script runs in an editor's terminal but fails when opened as plain text. What explains the difference?",
+          "options": [
+            "A text editor always deletes the interpreter",
+            "Python files execute only when renamed .html",
+            "A text viewer displays source code, whereas the Python interpreter executes it",
+            "The terminal converts Python into a physical device"
+          ],
+          "correct": 2,
+          "explanation": "Execution requires a Python runtime; viewing a file does not execute it."
+        },
+        {
+          "question": "[Lesson 460] A classmate receives 'python: command not found' in a terminal. What is the best first diagnostic step?",
+          "options": [
+            "Replace every print statement with input",
+            "Change every variable name to uppercase",
+            "Delete all source files",
+            "Check whether Python is installed and its executable is available on PATH"
+          ],
+          "correct": 3,
+          "explanation": "The shell cannot locate the Python executable when the command is unavailable."
+        },
+        {
+          "question": "[Lesson 460] Why should a learner create a separate project folder before developing a Python program?",
+          "options": [
+            "To remove the need to save files",
+            "To make all Python syntax errors impossible",
+            "To keep source files, dependencies and outputs organized",
+            "To force the CPU to run at maximum speed"
+          ],
+          "correct": 2,
+          "explanation": "Project organization improves reproducibility and prevents confusion between files."
+        },
+        {
+          "question": "[Lesson 461] After `score = 12`, which statement changes score to a string containing the digits 12?",
+          "options": [
+            "`score + '12'`",
+            "`score = str(score)`",
+            "`score = int(score)`",
+            "`score == '12'`"
+          ],
+          "correct": 1,
+          "explanation": "str converts the integer to text and assignment stores the new value."
+        },
+        {
+          "question": "[Lesson 461] What does `type(3.0).__name__` evaluate to in Python?",
+          "options": [
+            "`'int'`",
+            "`'str'`",
+            "`'bool'`",
+            "`'float'`"
+          ],
+          "correct": 3,
+          "explanation": "A numeric literal with a decimal point is a float."
+        },
+        {
+          "question": "[Lesson 461] A program stores a learner's name as `'Ada'`. Why is a string appropriate?",
+          "options": [
+            "Strings can only contain letters, never spaces",
+            "Names are textual data rather than quantities for arithmetic",
+            "Python cannot store names in variables",
+            "Strings always occupy less memory than integers"
+          ],
+          "correct": 1,
+          "explanation": "A string represents sequences of characters, including spaces and punctuation."
+        },
+        {
+          "question": "[Lesson 462] What is the result of `7 // 2` in Python?",
+          "options": [
+            "`3`",
+            "`4`",
+            "`1`",
+            "`3.5`"
+          ],
+          "correct": 0,
+          "explanation": "The // operator performs floor division."
+        },
+        {
+          "question": "[Lesson 462] What is the value of `bool('False')`?",
+          "options": [
+            "`False`",
+            "`0`",
+            "`'False'`",
+            "`True`"
+          ],
+          "correct": 3,
+          "explanation": "Any nonempty string is truthy, even when its text says False."
+        },
+        {
+          "question": "[Lesson 462] What is produced by `str(5) + str(2)`?",
+          "options": [
+            "`'52'`",
+            "`52` as an integer",
+            "`'7'`",
+            "`7`"
+          ],
+          "correct": 0,
+          "explanation": "Both operands are strings, so + concatenates them."
+        },
+        {
+          "question": "[Lesson 463] Evaluate `2 + 3 * 4` using Python's operator precedence.",
+          "options": [
+            "`24`",
+            "`9`",
+            "`14`",
+            "`20`"
+          ],
+          "correct": 2,
+          "explanation": "Multiplication is evaluated before addition."
+        },
+        {
+          "question": "[Lesson 463] Which expression is true when `age` is at least 13 and less than 18?",
+          "options": [
+            "`age < 13 and age >= 18`",
+            "`age == 13 and age == 18`",
+            "`age >= 13 or age < 18`",
+            "`13 <= age < 18`"
+          ],
+          "correct": 3,
+          "explanation": "Chained comparisons express both lower and upper bounds."
+        },
+        {
+          "question": "[Lesson 463] After `x = 5; x += 3`, what is the value of x?",
+          "options": [
+            "`8`",
+            "`53`",
+            "`3`",
+            "`5`"
+          ],
+          "correct": 0,
+          "explanation": "Augmented assignment adds 3 to the previous value of x."
+        },
+        {
+          "question": "[Lesson 464] Why does `input('Age: ') + 1` raise a TypeError when the user types 16?",
+          "options": [
+            "input always returns a float",
+            "Python does not allow arithmetic with variables",
+            "The prompt must end with a period",
+            "input returns a string, so it must be converted before integer addition"
+          ],
+          "correct": 3,
+          "explanation": "Convert validated numeric text using int before arithmetic."
+        },
+        {
+          "question": "[Lesson 464] A learner must display `Total: 15` when total equals 15. Which statement is appropriate?",
+          "options": [
+            "`input(f'Total: {total}')`",
+            "`print = total`",
+            "`print(f'Total: {total}')`",
+            "`total = print('Total')`"
+          ],
+          "correct": 2,
+          "explanation": "An f-string interpolates the variable into output."
+        },
+        {
+          "question": "[Lesson 465] What does the following code print when `mark = 40`? `if mark >= 40: print('Pass')`",
+          "options": [
+            "`40`",
+            "Nothing",
+            "`Fail`",
+            "`Pass`"
+          ],
+          "correct": 3,
+          "explanation": "The condition includes the boundary value 40."
+        },
+        {
+          "question": "[Lesson 465] A login check should accept access only if both password and one-time code are valid. Which operator joins the checks?",
+          "options": [
+            "`and`",
+            "`or`",
+            "`not`",
+            "`is`"
+          ],
+          "correct": 0,
+          "explanation": "Both conditions must be true, so logical AND is required."
+        },
+        {
+          "question": "[Lesson 465] Why is `elif` useful in a grading decision tree?",
+          "options": [
+            "It converts all conditions to strings",
+            "It defines a reusable function",
+            "It repeats a block until the condition changes",
+            "It checks another condition only when earlier branches did not match"
+          ],
+          "correct": 3,
+          "explanation": "elif expresses mutually ordered alternatives."
+        },
+        {
+          "question": "[Lesson 466] What does `list(range(2, 7, 2))` produce?",
+          "options": [
+            "`[2, 4, 6, 8]`",
+            "`[7, 5, 3]`",
+            "`[2, 3, 4, 5, 6, 7]`",
+            "`[2, 4, 6]`"
+          ],
+          "correct": 3,
+          "explanation": "range stops before 7 and advances by 2."
+        },
+        {
+          "question": "[Lesson 466] What is printed by `for n in [1, 2, 3]: print(n*n)`?",
+          "options": [
+            "1, 4 and 9 on separate lines",
+            "9 three times",
+            "6 on one line",
+            "1, 2 and 3 on one line"
+          ],
+          "correct": 0,
+          "explanation": "Each iteration squares the current item."
+        },
+        {
+          "question": "[Lesson 466] A `while` loop never updates the value used in its condition. What risk does this create?",
+          "options": [
+            "Immediate deletion of all variables",
+            "An infinite loop if the condition stays true",
+            "Automatic conversion to a for loop",
+            "A guaranteed syntax error"
+          ],
+          "correct": 1,
+          "explanation": "A while loop must have a path to make its continuation condition false."
+        },
+        {
+          "question": "[Lesson 467] What does `'network'.upper()` return?",
+          "options": [
+            "`'network'`",
+            "`'NETWORK'`",
+            "`'Network'`",
+            "`'N E T W O R K'`"
+          ],
+          "correct": 1,
+          "explanation": "upper creates an uppercase string."
+        },
+        {
+          "question": "[Lesson 467] For `name = 'Ada Lovelace'`, what does `name.split()` return?",
+          "options": [
+            "`['A', 'd', 'a']`",
+            "`'AdaLovelace'`",
+            "`['Ada', 'Lovelace']`",
+            "`12`"
+          ],
+          "correct": 2,
+          "explanation": "split without arguments separates text on whitespace."
+        },
+        {
+          "question": "[Lesson 468] A program must keep student IDs unique while allowing quick membership checks. Which collection is most suitable?",
+          "options": [
+            "A single string",
+            "A list with repeated entries",
+            "A tuple with repeated entries",
+            "A set"
+          ],
+          "correct": 3,
+          "explanation": "Sets enforce uniqueness and support efficient membership testing."
+        },
+        {
+          "question": "[Lesson 468] Given `grades = {'Ada': 80}`, which expression retrieves Ada's grade?",
+          "options": [
+            "`grades['Ada']`",
+            "`grades(0)`",
+            "`grades.Ada()`",
+            "`grades[80]`"
+          ],
+          "correct": 0,
+          "explanation": "A dictionary retrieves values using keys."
+        },
+        {
+          "question": "[Lesson 468] Why might a tuple be preferred over a list for fixed coordinates?",
+          "options": [
+            "A tuple can contain only integers",
+            "A tuple cannot be modified in place after creation",
+            "A tuple is always sorted",
+            "A tuple automatically encrypts its contents"
+          ],
+          "correct": 1,
+          "explanation": "Tuples are immutable, which suits fixed records."
+        },
+        {
+          "question": "[Lesson 469] What is returned by `def double(x): return x * 2` when called as `double(6)`?",
+          "options": [
+            "`12`",
+            "`6`",
+            "`None`",
+            "`'66'`"
+          ],
+          "correct": 0,
+          "explanation": "return sends the computed numeric value to the caller."
+        },
+        {
+          "question": "[Lesson 469] Why is a parameter preferable to reading a global variable inside a reusable function?",
+          "options": [
+            "It makes the function's required input explicit and easier to test",
+            "It makes Python skip function calls",
+            "It guarantees the function never raises errors",
+            "It prevents the function from returning values"
+          ],
+          "correct": 0,
+          "explanation": "Explicit inputs reduce hidden dependencies and improve testability."
+        },
+        {
+          "question": "[Lesson 470] A program executes but calculates 10% discount as 90%. Which error category best describes this?",
+          "options": [
+            "A logic error",
+            "A syntax error",
+            "A missing interpreter",
+            "An indentation error preventing execution"
+          ],
+          "correct": 0,
+          "explanation": "The code runs but its calculation rule is wrong, so it is a logic error."
+        }
+      ]
+    }
+  ]
+}

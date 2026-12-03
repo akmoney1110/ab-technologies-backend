@@ -45,6 +45,110 @@ class LoginView(APIView):
         )
     
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+from django.db import transaction
+
+from rest_framework import generics, status
+from rest_framework.permissions import AllowAny
+from rest_framework.response import Response
+from rest_framework.exceptions import ValidationError
+
+from rest_framework_simplejwt.tokens import RefreshToken
+
+from learning.models import SchoolMembership, SchoolProfile
+
+from .serializers import StudentRegistrationSerializer
+
+
+class StudentRegistrationAPIView(generics.CreateAPIView):
+    serializer_class = StudentRegistrationSerializer
+    permission_classes = [AllowAny]
+
+    @transaction.atomic
+    def create(self, request, *args, **kwargs):
+
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+
+        # Find AB Tech Bridge's own school profile.
+        school_profile = SchoolProfile.objects.filter(
+            is_abtechbridge_school=True
+        ).select_related("organization").first()
+
+        if not school_profile:
+            raise ValidationError({
+                "school": (
+                    "AB Tech Bridge Academy has not been configured. "
+                    "Please contact the administrator."
+                )
+            })
+
+        organization = school_profile.organization
+
+        # Create the student's account.
+        student = serializer.save()
+
+        # Automatically make the student a member of AB Tech Bridge.
+        SchoolMembership.objects.create(
+            organization=organization,
+            user=student,
+            role=SchoolMembership.Role.STUDENT,
+            is_active=True,
+        )
+
+        # Issue tokens so the student can continue enrollment.
+        refresh = RefreshToken.for_user(student)
+
+        return Response(
+            {
+                "message": (
+                    "Your account has been created. "
+                    "Continue to academic enrollment."
+                ),
+                "access": str(refresh.access_token),
+                "refresh": str(refresh),
+                "next_step": "/academy/enroll",
+                "user": {
+                    "id": student.id,
+                    "email": student.email,
+                    "first_name": student.first_name,
+                    "last_name": student.last_name,
+                    "full_name": student.full_name,
+                    "role": student.role,
+                },
+            },
+            status=status.HTTP_201_CREATED,
+        )
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 from rest_framework import status
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response

@@ -1,0 +1,195 @@
+from django.core.exceptions import (
+    ValidationError as DjangoValidationError
+)
+
+from rest_framework.exceptions import ValidationError
+from rest_framework.response import Response
+from rest_framework import serializers
+
+from learning.admission_api import Base
+from learning.services.admission_gateway import start, verify
+from learning.services.tuition_clearance import summary
+
+
+class ProviderInput(serializers.Serializer):
+    provider = serializers.ChoiceField(
+        choices=["PAYSTACK", "FLUTTERWAVE"]
+    )
+
+
+class Checkout(Base):
+
+    def post(self, request, reference):
+
+        serializer = ProviderInput(data=request.data)
+        serializer.is_valid(raise_exception=True)
+
+        try:
+            payment, url = start(
+                request.user,
+                reference,
+                serializer.validated_data["provider"],
+            )
+
+        except DjangoValidationError as exc:
+            raise ValidationError(exc.messages)
+
+        return Response({
+            "reference": str(payment.reference),
+            "checkout_url": url,
+            "sandbox": payment.environment == "TEST",
+        })
+
+
+class VerifyPayment(Base):
+
+    def post(self, request, reference):
+
+        try:
+            payment = verify(request.user, reference)
+
+        except DjangoValidationError as exc:
+            raise ValidationError(exc.messages)
+
+        payment.refresh_from_db()
+
+        invoice = payment.invoice
+        app = invoice.application
+
+        sandbox = payment.environment == "TEST"
+
+        account = summary(app)
+
+        enrollment_active = (
+            app.status == "ENROLLED"
+            and app.enrollment_id is not None
+        )
+
+        financially_cleared = bool(
+            account and account["cleared"]
+        )
+
+        settled = (
+            payment.environment == "LIVE"
+            and payment.status == "VERIFIED"
+            and invoice.status == "PAID"
+        )
+
+        result = "PENDING"
+        title = "Payment confirmation pending"
+        message = (
+            "We are waiting for confirmation "
+            "from your payment provider."
+        )
+
+        if settled:
+
+            result = "SUCCESS"
+            title = "Payment successful"
+
+            if invoice.installment == 2:
+                message = (
+                    "Your outstanding tuition payment "
+                    "has been confirmed."
+                )
+
+            elif enrollment_active:
+                message = (
+                    "Your tuition payment has been verified "
+                    "and your academic enrollment is active."
+                )
+
+            else:
+                result = "ACTIVATION_PENDING"
+                title = "Payment received"
+                message = (
+                    "Your payment has been confirmed. "
+                    "Your enrollment is being processed."
+                )
+
+        elif payment.status == "FAILED":
+
+            result = "FAILED"
+            title = "Payment unsuccessful"
+            message = (
+                "Your payment could not be completed. "
+                "Your existing academic access is unchanged."
+            )
+
+        elif (
+            sandbox
+            and payment.status == "REVIEW"
+            and payment.verified_at
+            and payment.provider_reference
+        ):
+
+            result = "TEST_SUCCESS"
+            title = "Test payment successful"
+            message = (
+                "Your sandbox payment has been confirmed. "
+                "No real tuition settlement has occurred."
+            )
+
+        elif payment.status == "REVIEW":
+
+            result = "REVIEW"
+            title = "Payment under review"
+            message = (
+                "Your transaction requires reconciliation. "
+                "Please do not repeat this payment yet."
+            )
+
+        return Response({
+            "reference": str(payment.reference),
+            "invoice_reference": str(invoice.reference),
+            "application_reference": str(app.reference),
+
+            "status": payment.status,
+            "result": result,
+            "title": title,
+            "message": message,
+
+            "provider": payment.provider,
+            "environment": payment.environment,
+            "sandbox": sandbox,
+
+            "amount": str(payment.amount),
+            "currency": payment.currency,
+            "plan": invoice.plan,
+            "installment": invoice.installment,
+
+            "payment_confirmed": settled,
+            "invoice_status": invoice.status,
+
+            "application_status": app.status,
+            "enrollment_activated": enrollment_active,
+            "enrollment_id": app.enrollment_id,
+
+            "learning_mode": app.learning_mode,
+            "academic_level": str(app.level),
+
+            "tuition": account,
+
+            "access": {
+                "enrollment_active": enrollment_active,
+                "financial_clearance": financially_cleared,
+                "overall_exam_financially_eligible": (
+                    enrollment_active
+                    and financially_cleared
+                ),
+            },
+
+            "can_retry": (
+                payment.status == "FAILED"
+                and invoice.status == "OPEN"
+                and not invoice.transactions.filter(
+                    status__in=["VERIFIED", "REVIEW"]
+                ).exists()
+            ),
+
+            "verified_at": (
+                payment.verified_at.isoformat()
+                if payment.verified_at
+                else None
+            ),
+        })

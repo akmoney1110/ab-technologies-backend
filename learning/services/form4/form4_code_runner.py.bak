@@ -1,0 +1,239 @@
+
+"""Form 4 Python practical examination runner.
+
+Runs untrusted student Python in short-lived, network-disabled
+Docker containers on a DEDICATED execution host.
+
+Never run this service on the main Django production host.
+"""
+
+import json
+import os
+import subprocess
+from decimal import Decimal
+from pathlib import Path
+
+from django.core.exceptions import ValidationError
+
+from .form4_private_fixtures import snapshot_digest
+
+
+IMAGE = os.environ.get(
+    "FORM4_PYTHON_IMAGE",
+    "python:3.12-alpine",
+)
+TIMEOUT = 8
+MAX_CODE_BYTES = 20_000
+MAX_OUTPUT_BYTES = 16_000
+
+
+def _run_python(code, stdin=""):
+    if not isinstance(code, str):
+        raise ValidationError("Python source must be text.")
+
+    if len(code.encode("utf-8")) > MAX_CODE_BYTES:
+        raise ValidationError("Python source exceeds size limit.")
+
+    if not isinstance(stdin, str) or len(stdin) > 4096:
+        raise ValidationError("Invalid test input.")
+
+    command = [
+        "docker", "run",
+        "--rm",
+        "--network", "none",
+        "--read-only",
+        "--cap-drop", "ALL",
+        "--security-opt", "no-new-privileges",
+        "--memory", "64m",
+        "--memory-swap", "64m",
+        "--cpus", "0.5",
+        "--pids-limit", "32",
+        "--user", "65534:65534",
+        "--tmpfs", "/tmp:rw,noexec,nosuid,size=8m",
+        "--workdir", "/tmp",
+        "--interactive",
+        IMAGE,
+        "python", "-I", "-B", "-c", code,
+    ]
+
+    try:
+        completed = subprocess.run(
+            command,
+            input=stdin,
+            text=True,
+            capture_output=True,
+            timeout=TIMEOUT,
+            check=False,
+        )
+    except subprocess.TimeoutExpired:
+        return {
+            "passed": False,
+            "error": "Execution timed out.",
+            "stdout": "",
+        }
+    except OSError as exc:
+        raise ValidationError(
+            "The isolated Python execution worker is unavailable."
+        ) from exc
+
+    stdout = completed.stdout[:MAX_OUTPUT_BYTES]
+    stderr = completed.stderr[:MAX_OUTPUT_BYTES]
+
+    return {
+        "passed": completed.returncode == 0,
+        "stdout": stdout,
+        "error": stderr,
+    }
+
+
+def _load_code_fixture(engine, frozen_tasks):
+    """Load private tests. Never accept tests from student input."""
+    from django.conf import settings
+
+    directory = getattr(
+        settings, "FORM4_PRIVATE_FIXTURE_DIRECTORY", None
+    )
+
+    if not directory:
+        raise ValidationError("Private fixture directory is missing.")
+
+    digest = snapshot_digest(engine, frozen_tasks)
+    path = Path(directory) / f"{digest}.json"
+
+    try:
+        fixture = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise ValidationError(
+            "Approved Python examination tests are unavailable."
+        ) from exc
+
+    if (
+        not isinstance(fixture, dict)
+        or fixture.get("engine") != engine
+        or fixture.get("snapshot_sha256") != digest
+        or fixture.get("approved") is not True
+    ):
+        raise ValidationError("Python test fixture is not approved.")
+
+    return fixture
+
+
+def grade_code_exam(
+    *,
+    engine,
+    frozen_tasks,
+    workspace,
+    private_fixture=None,
+):
+    """
+    Return (task_marks, total), compatible with the
+    existing universal practical grading dispatcher.
+
+    Expected student workspace:
+        {
+            "task_id": {"code": "print('hello')"}
+        }
+
+    Expected private fixture:
+        {
+            "engine": "form4a_python",
+            "snapshot_sha256": "...",
+            "approved": true,
+            "tests": {
+                "task_id": [
+                    {
+                        "stdin": "",
+                        "expected_stdout": "hello",
+                        "marks": 2
+                    }
+                ]
+            }
+        }
+    """
+    if engine != "form4a_python":
+        raise ValidationError("Unsupported Python examination engine.")
+
+    if not isinstance(frozen_tasks, list) or len(frozen_tasks) != 5:
+        raise ValidationError("Exactly five tasks are required.")
+
+    if not isinstance(workspace, dict):
+        raise ValidationError("Invalid student workspace.")
+
+    fixture = (
+        private_fixture
+        if private_fixture is not None
+        else _load_code_fixture(engine, frozen_tasks)
+    )
+
+    tests_by_task = fixture.get("tests")
+    if not isinstance(tests_by_task, dict):
+        raise ValidationError("Private Python tests are missing.")
+
+    task_ids = {str(task["task_id"]) for task in frozen_tasks}
+    if set(tests_by_task) != task_ids:
+        raise ValidationError("Incomplete Python test fixture.")
+
+    if set(workspace) - task_ids:
+        raise ValidationError("Unknown practical task.")
+
+    marks = {}
+    total = Decimal("0")
+
+    for task in frozen_tasks:
+        task_id = str(task["task_id"])
+        maximum = Decimal(str(task["max_marks"]))
+
+        if task.get("engine") != engine or maximum != 10:
+            raise ValidationError("Invalid Python task definition.")
+
+        submitted = workspace.get(task_id, {})
+        if not isinstance(submitted, dict):
+            raise ValidationError("Invalid Python task submission.")
+
+        code = submitted.get("code", "")
+        if not isinstance(code, str):
+            raise ValidationError("Python code must be text.")
+
+        tests = tests_by_task[task_id]
+        if not isinstance(tests, list) or not tests:
+            raise ValidationError("Python task has no examiner tests.")
+
+        test_total = Decimal("0")
+        task_score = Decimal("0")
+
+        for test in tests:
+            if not isinstance(test, dict):
+                raise ValidationError("Malformed Python test.")
+
+            weight = Decimal(str(test["marks"]))
+            if not weight.is_finite() or weight <= 0:
+                raise ValidationError("Invalid test mark.")
+
+            expected = test["expected_stdout"]
+            stdin = test.get("stdin", "")
+
+            if not isinstance(expected, str):
+                raise ValidationError("Invalid expected output.")
+
+            test_total += weight
+
+            if code.strip():
+                result = _run_python(code, stdin)
+                if (
+                    result["passed"]
+                    and result["stdout"].strip() == expected.strip()
+                ):
+                    task_score += weight
+
+        if test_total != maximum:
+            raise ValidationError(
+                f"Private tests for task {task_id} must total 10 marks."
+            )
+
+        marks[task_id] = task_score
+        total += task_score
+
+    if total > Decimal("50"):
+        raise ValidationError("Practical score exceeds 50.")
+
+    return marks, total

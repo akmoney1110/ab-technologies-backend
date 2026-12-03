@@ -1,0 +1,3877 @@
+[
+  {
+    "lesson": "What is the Internet?",
+    "question": "A laptop connects to a local printer while the router has no Internet service. What still works?",
+    "options": [
+      {
+        "text": "Sending an email through a cloud service",
+        "is_correct": false
+      },
+      {
+        "text": "Printing over the local network",
+        "is_correct": true
+      },
+      {
+        "text": "Streaming a remote video",
+        "is_correct": false
+      },
+      {
+        "text": "Opening a remote news website",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Printing over the local network.",
+    "concept": 101,
+    "variant": 1
+  },
+  {
+    "lesson": "What is the Internet?",
+    "question": "What is an Internet service provider (ISP)?",
+    "options": [
+      {
+        "text": "A company that writes every website",
+        "is_correct": false
+      },
+      {
+        "text": "A company that provides Internet connectivity",
+        "is_correct": true
+      },
+      {
+        "text": "The owner of all IP addresses",
+        "is_correct": false
+      },
+      {
+        "text": "A type of web browser",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: A company that provides Internet connectivity.",
+    "concept": 102,
+    "variant": 1
+  },
+  {
+    "lesson": "What is the Internet?",
+    "question": "Which statement best distinguishes the Internet from the Web?",
+    "options": [
+      {
+        "text": "The Web is the physical router in a house",
+        "is_correct": false
+      },
+      {
+        "text": "The two terms describe identical technologies",
+        "is_correct": false
+      },
+      {
+        "text": "The Web is one service that runs over the Internet",
+        "is_correct": true
+      },
+      {
+        "text": "The Internet is a single website",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: The Web is one service that runs over the Internet.",
+    "concept": 103,
+    "variant": 1
+  },
+  {
+    "lesson": "What is the Internet?",
+    "question": "A student is online but a particular website will not load. What is a reasonable conclusion?",
+    "options": [
+      {
+        "text": "The website or its service may be unavailable",
+        "is_correct": true
+      },
+      {
+        "text": "All browsers have stopped working worldwide",
+        "is_correct": false
+      },
+      {
+        "text": "The computer must be permanently damaged",
+        "is_correct": false
+      },
+      {
+        "text": "The entire Internet must be down",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: The website or its service may be unavailable.",
+    "concept": 104,
+    "variant": 1
+  },
+  {
+    "lesson": "What is the Internet?",
+    "question": "Which technology commonly allows devices on different networks to exchange data?",
+    "options": [
+      {
+        "text": "A spreadsheet formula",
+        "is_correct": false
+      },
+      {
+        "text": "A monitor cable",
+        "is_correct": false
+      },
+      {
+        "text": "A word processor",
+        "is_correct": false
+      },
+      {
+        "text": "Internet Protocol",
+        "is_correct": true
+      }
+    ],
+    "explanation": "Correct answer: Internet Protocol.",
+    "concept": 105,
+    "variant": 1
+  },
+  {
+    "lesson": "Websites",
+    "question": "What is a homepage in your terms?",
+    "options": [
+      {
+        "text": "The computer desktop background",
+        "is_correct": false
+      },
+      {
+        "text": "The router configuration password",
+        "is_correct": false
+      },
+      {
+        "text": "An email inbox",
+        "is_correct": false
+      },
+      {
+        "text": "A main entry page for a website",
+        "is_correct": true
+      }
+    ],
+    "explanation": "Correct answer: A main entry page for a website.",
+    "concept": 101,
+    "variant": 1
+  },
+  {
+    "lesson": "Websites",
+    "question": "A school website contains About, Admissions and Contact pages. These are examples of what?",
+    "options": [
+      {
+        "text": "Three operating systems",
+        "is_correct": false
+      },
+      {
+        "text": "Three separate Internet connections",
+        "is_correct": false
+      },
+      {
+        "text": "Different webpages within one website",
+        "is_correct": true
+      },
+      {
+        "text": "Three IP protocols",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Different webpages within one website.",
+    "concept": 102,
+    "variant": 1
+  },
+  {
+    "lesson": "Websites",
+    "question": "Which sign is most useful for judging whether a school website is official?",
+    "options": [
+      {
+        "text": "A large number of pop-up ads",
+        "is_correct": false
+      },
+      {
+        "text": "A domain and contact details verified through the school",
+        "is_correct": true
+      },
+      {
+        "text": "A claim that it is official without evidence",
+        "is_correct": false
+      },
+      {
+        "text": "A bright animated banner",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: A domain and contact details verified through the school.",
+    "concept": 103,
+    "variant": 1
+  },
+  {
+    "lesson": "Websites",
+    "question": "What does a hyperlink usually do when selected?",
+    "options": [
+      {
+        "text": "Opens a linked page or resource",
+        "is_correct": true
+      },
+      {
+        "text": "Deletes browser history",
+        "is_correct": false
+      },
+      {
+        "text": "Turns off Wi-Fi",
+        "is_correct": false
+      },
+      {
+        "text": "Changes the computer operating system",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Opens a linked page or resource.",
+    "concept": 104,
+    "variant": 1
+  },
+  {
+    "lesson": "Websites",
+    "question": "A website looks broken after loading. Which first step is reasonable?",
+    "options": [
+      {
+        "text": "Share your password with the site",
+        "is_correct": false
+      },
+      {
+        "text": "Refresh the page and check the connection",
+        "is_correct": true
+      },
+      {
+        "text": "Format the computer immediately",
+        "is_correct": false
+      },
+      {
+        "text": "Disable all security protection",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Refresh the page and check the connection.",
+    "concept": 105,
+    "variant": 1
+  },
+  {
+    "lesson": "Browsers",
+    "question": "What is a browser tab used for?",
+    "options": [
+      {
+        "text": "Storing a Wi-Fi password in plain text",
+        "is_correct": false
+      },
+      {
+        "text": "Keeping multiple pages open in one browser window",
+        "is_correct": true
+      },
+      {
+        "text": "Increasing Internet subscription speed",
+        "is_correct": false
+      },
+      {
+        "text": "Replacing the computer operating system",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Keeping multiple pages open in one browser window.",
+    "concept": 101,
+    "variant": 1
+  },
+  {
+    "lesson": "Browsers",
+    "question": "Which action is safest before installing a browser extension?",
+    "options": [
+      {
+        "text": "Install it from an unknown pop-up",
+        "is_correct": false
+      },
+      {
+        "text": "Accept every permission without reading",
+        "is_correct": false
+      },
+      {
+        "text": "Check its publisher, permissions and reviews",
+        "is_correct": true
+      },
+      {
+        "text": "Disable browser updates",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Check its publisher, permissions and reviews.",
+    "concept": 102,
+    "variant": 1
+  },
+  {
+    "lesson": "Browsers",
+    "question": "What does private browsing primarily do?",
+    "options": [
+      {
+        "text": "Encrypt every file on the computer",
+        "is_correct": false
+      },
+      {
+        "text": "Reduce local saving of history for that session",
+        "is_correct": true
+      },
+      {
+        "text": "Prevent websites from seeing your IP address",
+        "is_correct": false
+      },
+      {
+        "text": "Make you anonymous to every website and ISP",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Reduce local saving of history for that session.",
+    "concept": 103,
+    "variant": 1
+  },
+  {
+    "lesson": "Browsers",
+    "question": "A webpage displays old content despite a recent update. What might help?",
+    "options": [
+      {
+        "text": "Change the keyboard language",
+        "is_correct": false
+      },
+      {
+        "text": "Delete every personal document",
+        "is_correct": false
+      },
+      {
+        "text": "Refresh or clear the relevant cached page data",
+        "is_correct": true
+      },
+      {
+        "text": "Unplug the monitor",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Refresh or clear the relevant cached page data.",
+    "concept": 104,
+    "variant": 1
+  },
+  {
+    "lesson": "Browsers",
+    "question": "Why should browsers be updated?",
+    "options": [
+      {
+        "text": "Updates make passwords unnecessary",
+        "is_correct": false
+      },
+      {
+        "text": "Updates can fix security vulnerabilities and bugs",
+        "is_correct": true
+      },
+      {
+        "text": "Updates guarantee free Internet access",
+        "is_correct": false
+      },
+      {
+        "text": "Updates eliminate all phishing scams",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Updates can fix security vulnerabilities and bugs.",
+    "concept": 105,
+    "variant": 1
+  },
+  {
+    "lesson": "Search engines",
+    "question": "Which query is most likely to find a specific PDF guide on computer safety?",
+    "options": [
+      {
+        "text": "guide maybe perhaps",
+        "is_correct": false
+      },
+      {
+        "text": "pdf",
+        "is_correct": false
+      },
+      {
+        "text": "computer safety guide filetype:pdf",
+        "is_correct": true
+      },
+      {
+        "text": "computer safety everything anywhere",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: computer safety guide filetype:pdf.",
+    "concept": 101,
+    "variant": 1
+  },
+  {
+    "lesson": "Search engines",
+    "question": "Why should search results be evaluated rather than trusted automatically?",
+    "options": [
+      {
+        "text": "The first result is always the most accurate",
+        "is_correct": false
+      },
+      {
+        "text": "Every result is checked by a government",
+        "is_correct": false
+      },
+      {
+        "text": "Search engines only show academic sources",
+        "is_correct": false
+      },
+      {
+        "text": "Results may include advertisements, errors or misleading pages",
+        "is_correct": true
+      }
+    ],
+    "explanation": "Correct answer: Results may include advertisements, errors or misleading pages.",
+    "concept": 102,
+    "variant": 1
+  },
+  {
+    "lesson": "Search engines",
+    "question": "What is a sponsored search result?",
+    "options": [
+      {
+        "text": "A result from your saved bookmarks",
+        "is_correct": false
+      },
+      {
+        "text": "A result displayed as advertising",
+        "is_correct": true
+      },
+      {
+        "text": "A page guaranteed to be factually correct",
+        "is_correct": false
+      },
+      {
+        "text": "A page that cannot collect data",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: A result displayed as advertising.",
+    "concept": 103,
+    "variant": 1
+  },
+  {
+    "lesson": "Search engines",
+    "question": "A search returns too many unrelated results. What should you try?",
+    "options": [
+      {
+        "text": "Use more specific keywords",
+        "is_correct": true
+      },
+      {
+        "text": "Use fewer meaningful words every time",
+        "is_correct": false
+      },
+      {
+        "text": "Turn off the computer",
+        "is_correct": false
+      },
+      {
+        "text": "Click every advertisement",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Use more specific keywords.",
+    "concept": 104,
+    "variant": 1
+  },
+  {
+    "lesson": "Search engines",
+    "question": "How can you verify an important claim found through search?",
+    "options": [
+      {
+        "text": "Trust the first anonymous comment",
+        "is_correct": false
+      },
+      {
+        "text": "Assume a high ranking proves accuracy",
+        "is_correct": false
+      },
+      {
+        "text": "Compare it with reliable independent sources",
+        "is_correct": true
+      },
+      {
+        "text": "Count how many emojis the page contains",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Compare it with reliable independent sources.",
+    "concept": 105,
+    "variant": 1
+  },
+  {
+    "lesson": "URLs",
+    "question": "In https://example.org/students, what does /students identify?",
+    "options": [
+      {
+        "text": "The browser application",
+        "is_correct": false
+      },
+      {
+        "text": "The computer serial number",
+        "is_correct": false
+      },
+      {
+        "text": "The Wi-Fi network name",
+        "is_correct": false
+      },
+      {
+        "text": "A path to a resource on the site",
+        "is_correct": true
+      }
+    ],
+    "explanation": "Correct answer: A path to a resource on the site.",
+    "concept": 101,
+    "variant": 1
+  },
+  {
+    "lesson": "URLs",
+    "question": "What does HTTPS indicate about a connection?",
+    "options": [
+      {
+        "text": "The website content is guaranteed truthful",
+        "is_correct": false
+      },
+      {
+        "text": "The website can never be hacked",
+        "is_correct": false
+      },
+      {
+        "text": "Communication with the site uses TLS encryption",
+        "is_correct": true
+      },
+      {
+        "text": "The website belongs to a government",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Communication with the site uses TLS encryption.",
+    "concept": 102,
+    "variant": 1
+  },
+  {
+    "lesson": "URLs",
+    "question": "Which URL is more suspicious for a bank login?",
+    "options": [
+      {
+        "text": "https://www.examplebank.com",
+        "is_correct": false
+      },
+      {
+        "text": "https://help.examplebank.com",
+        "is_correct": false
+      },
+      {
+        "text": "https://www.examplebank.com/security",
+        "is_correct": false
+      },
+      {
+        "text": "https://bank-login-check.example.net",
+        "is_correct": true
+      }
+    ],
+    "explanation": "Correct answer: https://bank-login-check.example.net.",
+    "concept": 103,
+    "variant": 1
+  },
+  {
+    "lesson": "URLs",
+    "question": "What does a query string in a URL often carry?",
+    "options": [
+      {
+        "text": "A physical cable address",
+        "is_correct": false
+      },
+      {
+        "text": "The screen resolution",
+        "is_correct": false
+      },
+      {
+        "text": "Parameters sent to a webpage",
+        "is_correct": true
+      },
+      {
+        "text": "The computer battery level",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Parameters sent to a webpage.",
+    "concept": 104,
+    "variant": 1
+  },
+  {
+    "lesson": "URLs",
+    "question": "Why inspect the actual domain before entering a password?",
+    "options": [
+      {
+        "text": "The color of the page proves its owner",
+        "is_correct": false
+      },
+      {
+        "text": "Attackers can imitate familiar page designs on different domains",
+        "is_correct": true
+      },
+      {
+        "text": "Every short URL is automatically safe",
+        "is_correct": false
+      },
+      {
+        "text": "A padlock always proves the site is official",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Attackers can imitate familiar page designs on different domains.",
+    "concept": 105,
+    "variant": 1
+  },
+  {
+    "lesson": "Domains",
+    "question": "What does DNS usually do?",
+    "options": [
+      {
+        "text": "Create passwords automatically",
+        "is_correct": false
+      },
+      {
+        "text": "Increase monitor brightness",
+        "is_correct": false
+      },
+      {
+        "text": "Encrypt files on a USB drive",
+        "is_correct": false
+      },
+      {
+        "text": "Translate domain names into network addresses",
+        "is_correct": true
+      }
+    ],
+    "explanation": "Correct answer: Translate domain names into network addresses.",
+    "concept": 101,
+    "variant": 1
+  },
+  {
+    "lesson": "Domains",
+    "question": "What is a subdomain in learn.example.org?",
+    "options": [
+      {
+        "text": "learn",
+        "is_correct": true
+      },
+      {
+        "text": "https",
+        "is_correct": false
+      },
+      {
+        "text": "The browser version",
+        "is_correct": false
+      },
+      {
+        "text": "org",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: learn.",
+    "concept": 102,
+    "variant": 1
+  },
+  {
+    "lesson": "Domains",
+    "question": "Which part is the top-level domain in school.edu.ng?",
+    "options": [
+      {
+        "text": "school",
+        "is_correct": false
+      },
+      {
+        "text": "school.edu",
+        "is_correct": false
+      },
+      {
+        "text": "edu",
+        "is_correct": false
+      },
+      {
+        "text": "ng",
+        "is_correct": true
+      }
+    ],
+    "explanation": "Correct answer: ng.",
+    "concept": 103,
+    "variant": 1
+  },
+  {
+    "lesson": "Domains",
+    "question": "Why might a domain stop resolving temporarily?",
+    "options": [
+      {
+        "text": "The monitor is unplugged",
+        "is_correct": false
+      },
+      {
+        "text": "DNS records or DNS service may have a problem",
+        "is_correct": true
+      },
+      {
+        "text": "The mouse battery is low",
+        "is_correct": false
+      },
+      {
+        "text": "The keyboard layout changed",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: DNS records or DNS service may have a problem.",
+    "concept": 104,
+    "variant": 1
+  },
+  {
+    "lesson": "Domains",
+    "question": "What should a school do to protect its domain account?",
+    "options": [
+      {
+        "text": "Ignore renewal notifications",
+        "is_correct": false
+      },
+      {
+        "text": "Disable account recovery protections",
+        "is_correct": false
+      },
+      {
+        "text": "Use strong authentication and restrict registrar access",
+        "is_correct": true
+      },
+      {
+        "text": "Share registrar passwords publicly",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Use strong authentication and restrict registrar access.",
+    "concept": 105,
+    "variant": 1
+  },
+  {
+    "lesson": "IP addresses — introduction",
+    "question": "What is a common role of an IP address?",
+    "options": [
+      {
+        "text": "Measuring screen size",
+        "is_correct": false
+      },
+      {
+        "text": "Storing browser bookmarks",
+        "is_correct": false
+      },
+      {
+        "text": "Naming a word-processing document",
+        "is_correct": false
+      },
+      {
+        "text": "Identifying a network interface for data delivery",
+        "is_correct": true
+      }
+    ],
+    "explanation": "Correct answer: Identifying a network interface for data delivery.",
+    "concept": 101,
+    "variant": 1
+  },
+  {
+    "lesson": "IP addresses — introduction",
+    "question": "Which address is an example of IPv4 notation?",
+    "options": [
+      {
+        "text": "192.168.1.20",
+        "is_correct": true
+      },
+      {
+        "text": "www.school.org",
+        "is_correct": false
+      },
+      {
+        "text": "AA-BB-CC-DD-EE-FF",
+        "is_correct": false
+      },
+      {
+        "text": "student@example.org",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: 192.168.1.20.",
+    "concept": 102,
+    "variant": 1
+  },
+  {
+    "lesson": "IP addresses — introduction",
+    "question": "Which statement about private IP addresses is accurate?",
+    "options": [
+      {
+        "text": "They are commonly used inside local networks",
+        "is_correct": true
+      },
+      {
+        "text": "They are all publicly routable on the Internet",
+        "is_correct": false
+      },
+      {
+        "text": "They cannot be assigned to phones",
+        "is_correct": false
+      },
+      {
+        "text": "They are always email addresses",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: They are commonly used inside local networks.",
+    "concept": 103,
+    "variant": 1
+  },
+  {
+    "lesson": "IP addresses — introduction",
+    "question": "What is a router often responsible for at home?",
+    "options": [
+      {
+        "text": "Storing all Internet content",
+        "is_correct": false
+      },
+      {
+        "text": "Writing every webpage you visit",
+        "is_correct": false
+      },
+      {
+        "text": "Forwarding traffic between the local network and other networks",
+        "is_correct": true
+      },
+      {
+        "text": "Changing your laptop screen size",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Forwarding traffic between the local network and other networks.",
+    "concept": 104,
+    "variant": 1
+  },
+  {
+    "lesson": "IP addresses — introduction",
+    "question": "Why might two devices show the same public IP address to a website?",
+    "options": [
+      {
+        "text": "They must have identical passwords",
+        "is_correct": false
+      },
+      {
+        "text": "They must be the same physical device",
+        "is_correct": false
+      },
+      {
+        "text": "They may share one Internet connection through NAT",
+        "is_correct": true
+      },
+      {
+        "text": "Their screens must be the same size",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: They may share one Internet connection through NAT.",
+    "concept": 105,
+    "variant": 1
+  },
+  {
+    "lesson": "Wi-Fi",
+    "question": "Which is a sensible way to secure a home Wi-Fi network?",
+    "options": [
+      {
+        "text": "Use WPA2 or WPA3 with a strong unique password",
+        "is_correct": true
+      },
+      {
+        "text": "Disable router firmware updates",
+        "is_correct": false
+      },
+      {
+        "text": "Leave the network open for convenience",
+        "is_correct": false
+      },
+      {
+        "text": "Publish the router admin password",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Use WPA2 or WPA3 with a strong unique password.",
+    "concept": 101,
+    "variant": 1
+  },
+  {
+    "lesson": "Wi-Fi",
+    "question": "A phone shows strong Wi-Fi signal but websites do not load. What is possible?",
+    "options": [
+      {
+        "text": "The phone must be stolen",
+        "is_correct": false
+      },
+      {
+        "text": "Wi-Fi signal always guarantees Internet service",
+        "is_correct": false
+      },
+      {
+        "text": "The browser cannot use Wi-Fi",
+        "is_correct": false
+      },
+      {
+        "text": "The router has Wi-Fi but no working Internet uplink",
+        "is_correct": true
+      }
+    ],
+    "explanation": "Correct answer: The router has Wi-Fi but no working Internet uplink.",
+    "concept": 102,
+    "variant": 1
+  },
+  {
+    "lesson": "Wi-Fi",
+    "question": "What is an SSID in yout terms?",
+    "options": [
+      {
+        "text": "The Internet subscription invoice",
+        "is_correct": false
+      },
+      {
+        "text": "A browser security certificate",
+        "is_correct": false
+      },
+      {
+        "text": "The name used to identify a wireless network",
+        "is_correct": true
+      },
+      {
+        "text": "A file extension",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: The name used to identify a wireless network.",
+    "concept": 103,
+    "variant": 1
+  },
+  {
+    "lesson": "Wi-Fi",
+    "question": "What is a safer approach on public Wi-Fi?",
+    "options": [
+      {
+        "text": "Avoid sensitive logins unless the connection and site are trusted",
+        "is_correct": true
+      },
+      {
+        "text": "Enter passwords into any captive portal",
+        "is_correct": false
+      },
+      {
+        "text": "Turn off all device security",
+        "is_correct": false
+      },
+      {
+        "text": "Share files with every connected device",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Avoid sensitive logins unless the connection and site are trusted.",
+    "concept": 104,
+    "variant": 1
+  },
+  {
+    "lesson": "Wi-Fi",
+    "question": "Why can Wi-Fi speed fall with distance from a router?",
+    "options": [
+      {
+        "text": "The domain name gets shorter",
+        "is_correct": false
+      },
+      {
+        "text": "Signal quality can weaken through distance and obstacles",
+        "is_correct": true
+      },
+      {
+        "text": "The keyboard sends fewer characters",
+        "is_correct": false
+      },
+      {
+        "text": "The screen resolution changes",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Signal quality can weaken through distance and obstacles.",
+    "concept": 105,
+    "variant": 1
+  },
+  {
+    "lesson": "Mobile data",
+    "question": "What is a mobile data allowance?",
+    "options": [
+      {
+        "text": "The phone battery capacity",
+        "is_correct": false
+      },
+      {
+        "text": "The screen refresh rate",
+        "is_correct": false
+      },
+      {
+        "text": "The number of photos stored locally",
+        "is_correct": false
+      },
+      {
+        "text": "The amount of cellular network data included in a plan",
+        "is_correct": true
+      }
+    ],
+    "explanation": "Correct answer: The amount of cellular network data included in a plan.",
+    "concept": 101,
+    "variant": 1
+  },
+  {
+    "lesson": "Mobile data",
+    "question": "Which activity is likely to consume the most mobile data?",
+    "options": [
+      {
+        "text": "Using the calculator",
+        "is_correct": false
+      },
+      {
+        "text": "Changing the wallpaper",
+        "is_correct": false
+      },
+      {
+        "text": "Streaming high-resolution video",
+        "is_correct": true
+      },
+      {
+        "text": "Reading a short offline note",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Streaming high-resolution video.",
+    "concept": 102,
+    "variant": 1
+  },
+  {
+    "lesson": "Mobile data",
+    "question": "What does roaming usually mean?",
+    "options": [
+      {
+        "text": "Opening two browser tabs",
+        "is_correct": false
+      },
+      {
+        "text": "Restarting a phone",
+        "is_correct": false
+      },
+      {
+        "text": "Sharing a file by Bluetooth",
+        "is_correct": false
+      },
+      {
+        "text": "Using a mobile network outside the usual provider coverage arrangement",
+        "is_correct": true
+      }
+    ],
+    "explanation": "Correct answer: Using a mobile network outside the usual provider coverage arrangement.",
+    "concept": 103,
+    "variant": 1
+  },
+  {
+    "lesson": "Mobile data",
+    "question": "How can a student reduce mobile data usage?",
+    "options": [
+      {
+        "text": "Enable automatic high-resolution streaming",
+        "is_correct": false
+      },
+      {
+        "text": "Keep all apps uploading continuously",
+        "is_correct": false
+      },
+      {
+        "text": "Disable data usage monitoring",
+        "is_correct": false
+      },
+      {
+        "text": "Download large materials over trusted Wi-Fi when appropriate",
+        "is_correct": true
+      }
+    ],
+    "explanation": "Correct answer: Download large materials over trusted Wi-Fi when appropriate.",
+    "concept": 104,
+    "variant": 1
+  },
+  {
+    "lesson": "Mobile data",
+    "question": "What does a phone hotspot do?",
+    "options": [
+      {
+        "text": "Converts a phone into a website domain",
+        "is_correct": false
+      },
+      {
+        "text": "Removes mobile data charges",
+        "is_correct": false
+      },
+      {
+        "text": "Shares the phone connection with other devices",
+        "is_correct": true
+      },
+      {
+        "text": "Makes a phone immune to malware",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Shares the phone connection with other devices.",
+    "concept": 105,
+    "variant": 1
+  },
+  {
+    "lesson": "Downloading/uploading",
+    "question": "Which action is an upload?",
+    "options": [
+      {
+        "text": "Sending an assignment file from a laptop to a class portal",
+        "is_correct": true
+      },
+      {
+        "text": "Renaming a folder",
+        "is_correct": false
+      },
+      {
+        "text": "Opening a local image",
+        "is_correct": false
+      },
+      {
+        "text": "Saving a webpage PDF from the portal to a laptop",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Sending an assignment file from a laptop to a class portal.",
+    "concept": 101,
+    "variant": 1
+  },
+  {
+    "lesson": "Downloading/uploading",
+    "question": "What should you check before opening a downloaded executable?",
+    "options": [
+      {
+        "text": "Whether it was shared in a group chat",
+        "is_correct": false
+      },
+      {
+        "text": "Only whether its icon is attractive",
+        "is_correct": false
+      },
+      {
+        "text": "Its source, authenticity and security risk",
+        "is_correct": true
+      },
+      {
+        "text": "Whether the filename is very short",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Its source, authenticity and security risk.",
+    "concept": 102,
+    "variant": 1
+  },
+  {
+    "lesson": "Downloading/uploading",
+    "question": "Why can a large upload fail on a weak connection?",
+    "options": [
+      {
+        "text": "Uploads never use bandwidth",
+        "is_correct": false
+      },
+      {
+        "text": "The keyboard has too many keys",
+        "is_correct": false
+      },
+      {
+        "text": "The monitor resolution is low",
+        "is_correct": false
+      },
+      {
+        "text": "The connection may disconnect before transfer completes",
+        "is_correct": true
+      }
+    ],
+    "explanation": "Correct answer: The connection may disconnect before transfer completes.",
+    "concept": 103,
+    "variant": 1
+  },
+  {
+    "lesson": "Downloading/uploading",
+    "question": "What is a good practice after downloading a class document?",
+    "options": [
+      {
+        "text": "Share it publicly by default",
+        "is_correct": false
+      },
+      {
+        "text": "Run it as an administrator regardless of file type",
+        "is_correct": false
+      },
+      {
+        "text": "Delete the original assignment instructions",
+        "is_correct": false
+      },
+      {
+        "text": "Save it in an organized folder with a clear filename",
+        "is_correct": true
+      }
+    ],
+    "explanation": "Correct answer: Save it in an organized folder with a clear filename.",
+    "concept": 104,
+    "variant": 1
+  },
+  {
+    "lesson": "Downloading/uploading",
+    "question": "What does a progress bar during a file transfer usually indicate?",
+    "options": [
+      {
+        "text": "How much of the transfer has completed",
+        "is_correct": true
+      },
+      {
+        "text": "Whether the document is accurate",
+        "is_correct": false
+      },
+      {
+        "text": "The price of the Internet subscription",
+        "is_correct": false
+      },
+      {
+        "text": "Whether the file contains malware",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: How much of the transfer has completed.",
+    "concept": 105,
+    "variant": 1
+  },
+  {
+    "lesson": "Cloud computing — introduction",
+    "question": "Which is an example of a cloud-hosted service?",
+    "options": [
+      {
+        "text": "Changing a monitor setting",
+        "is_correct": false
+      },
+      {
+        "text": "Editing a document in a web-based office suite",
+        "is_correct": true
+      },
+      {
+        "text": "Using a disconnected calculator",
+        "is_correct": false
+      },
+      {
+        "text": "Typing into an offline text editor only",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Editing a document in a web-based office suite.",
+    "concept": 101,
+    "variant": 1
+  },
+  {
+    "lesson": "Cloud computing — introduction",
+    "question": "What is a major benefit of cloud services?",
+    "options": [
+      {
+        "text": "Guaranteed operation without any network",
+        "is_correct": false
+      },
+      {
+        "text": "Accessing authorized resources from different connected devices",
+        "is_correct": true
+      },
+      {
+        "text": "No need for account security",
+        "is_correct": false
+      },
+      {
+        "text": "Automatic immunity to data loss",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Accessing authorized resources from different connected devices.",
+    "concept": 102,
+    "variant": 1
+  },
+  {
+    "lesson": "Cloud computing — introduction",
+    "question": "Why should cloud accounts use multifactor authentication?",
+    "options": [
+      {
+        "text": "Cloud storage cannot be hacked",
+        "is_correct": false
+      },
+      {
+        "text": "Passwords are never used online",
+        "is_correct": false
+      },
+      {
+        "text": "Cloud accounts can expose data across devices if compromised",
+        "is_correct": true
+      },
+      {
+        "text": "It increases the physical disk size",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Cloud accounts can expose data across devices if compromised.",
+    "concept": 103,
+    "variant": 1
+  },
+  {
+    "lesson": "Cloud computing — introduction",
+    "question": "What does service availability mean in cloud computing?",
+    "options": [
+      {
+        "text": "The file extension of every document",
+        "is_correct": false
+      },
+      {
+        "text": "How bright the cloud logo appears",
+        "is_correct": false
+      },
+      {
+        "text": "The number of keys on a keyboard",
+        "is_correct": false
+      },
+      {
+        "text": "Whether the service is accessible when needed",
+        "is_correct": true
+      }
+    ],
+    "explanation": "Correct answer: Whether the service is accessible when needed.",
+    "concept": 104,
+    "variant": 1
+  },
+  {
+    "lesson": "Cloud computing — introduction",
+    "question": "Why is a local backup still useful when using cloud storage?",
+    "options": [
+      {
+        "text": "It prevents every possible security incident",
+        "is_correct": false
+      },
+      {
+        "text": "Cloud files never change",
+        "is_correct": false
+      },
+      {
+        "text": "It provides another recovery option if access or synchronization fails",
+        "is_correct": true
+      },
+      {
+        "text": "It makes the Internet unnecessary for all cloud features",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: It provides another recovery option if access or synchronization fails.",
+    "concept": 105,
+    "variant": 1
+  },
+  {
+    "lesson": "Email",
+    "question": "Which part of an email address comes after the @ symbol?",
+    "options": [
+      {
+        "text": "The domain portion",
+        "is_correct": true
+      },
+      {
+        "text": "The message subject",
+        "is_correct": false
+      },
+      {
+        "text": "The attachment name",
+        "is_correct": false
+      },
+      {
+        "text": "The inbox folder",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: The domain portion.",
+    "concept": 101,
+    "variant": 1
+  },
+  {
+    "lesson": "Email",
+    "question": "What does CC usually mean in an email?",
+    "options": [
+      {
+        "text": "Delete the message after reading",
+        "is_correct": false
+      },
+      {
+        "text": "Send a visible copy to additional recipients",
+        "is_correct": true
+      },
+      {
+        "text": "Encrypt the attachment automatically",
+        "is_correct": false
+      },
+      {
+        "text": "Hide every recipient",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Send a visible copy to additional recipients.",
+    "concept": 102,
+    "variant": 1
+  },
+  {
+    "lesson": "Email",
+    "question": "What is the purpose of an email subject line?",
+    "options": [
+      {
+        "text": "Summarize the message topic",
+        "is_correct": true
+      },
+      {
+        "text": "Store the sender password",
+        "is_correct": false
+      },
+      {
+        "text": "Replace the message body",
+        "is_correct": false
+      },
+      {
+        "text": "Set the Internet speed",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Summarize the message topic.",
+    "concept": 103,
+    "variant": 1
+  },
+  {
+    "lesson": "Email",
+    "question": "A message remains in Outbox. What is a reasonable first check?",
+    "options": [
+      {
+        "text": "Delete the email account",
+        "is_correct": false
+      },
+      {
+        "text": "Assume the recipient has read it",
+        "is_correct": false
+      },
+      {
+        "text": "Disable spam filtering permanently",
+        "is_correct": false
+      },
+      {
+        "text": "Check connectivity and sending status",
+        "is_correct": true
+      }
+    ],
+    "explanation": "Correct answer: Check connectivity and sending status.",
+    "concept": 104,
+    "variant": 1
+  },
+  {
+    "lesson": "Email",
+    "question": "What does Reply All do?",
+    "options": [
+      {
+        "text": "Sends only to yourself",
+        "is_correct": false
+      },
+      {
+        "text": "Deletes every attachment",
+        "is_correct": false
+      },
+      {
+        "text": "Replies to the sender and other included recipients",
+        "is_correct": true
+      },
+      {
+        "text": "Forwards to all contacts in your address book",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Replies to the sender and other included recipients.",
+    "concept": 105,
+    "variant": 1
+  },
+  {
+    "lesson": "Attachments",
+    "question": "Which attachment should be treated with extra caution?",
+    "options": [
+      {
+        "text": "A document you verified through your school portal",
+        "is_correct": false
+      },
+      {
+        "text": "A PDF you requested from a trusted teacher",
+        "is_correct": false
+      },
+      {
+        "text": "A photo you just created yourself",
+        "is_correct": false
+      },
+      {
+        "text": "An unexpected executable file from an unknown sender",
+        "is_correct": true
+      }
+    ],
+    "explanation": "Correct answer: An unexpected executable file from an unknown sender.",
+    "concept": 101,
+    "variant": 1
+  },
+  {
+    "lesson": "Attachments",
+    "question": "Why compress several documents into a ZIP archive?",
+    "options": [
+      {
+        "text": "To make all files publicly accessible",
+        "is_correct": false
+      },
+      {
+        "text": "To package multiple files for transfer",
+        "is_correct": true
+      },
+      {
+        "text": "To convert all files to video",
+        "is_correct": false
+      },
+      {
+        "text": "To guarantee they contain no malware",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: To package multiple files for transfer.",
+    "concept": 102,
+    "variant": 1
+  },
+  {
+    "lesson": "Attachments",
+    "question": "An email provider rejects a 40 MB attachment. What is a reasonable alternative?",
+    "options": [
+      {
+        "text": "Share a permission-controlled cloud link",
+        "is_correct": true
+      },
+      {
+        "text": "Split your password across emails",
+        "is_correct": false
+      },
+      {
+        "text": "Send the file to random addresses",
+        "is_correct": false
+      },
+      {
+        "text": "Turn off the recipient antivirus",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Share a permission-controlled cloud link.",
+    "concept": 103,
+    "variant": 1
+  },
+  {
+    "lesson": "Attachments",
+    "question": "What should you verify before sending a confidential attachment?",
+    "options": [
+      {
+        "text": "Recipient address and file-sharing permissions",
+        "is_correct": true
+      },
+      {
+        "text": "The recipient wallpaper color",
+        "is_correct": false
+      },
+      {
+        "text": "The browser font size",
+        "is_correct": false
+      },
+      {
+        "text": "The keyboard manufacturer",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Recipient address and file-sharing permissions.",
+    "concept": 104,
+    "variant": 1
+  },
+  {
+    "lesson": "Attachments",
+    "question": "Why is naming attachments clearly helpful?",
+    "options": [
+      {
+        "text": "It helps recipients identify the correct document",
+        "is_correct": true
+      },
+      {
+        "text": "It increases the network speed",
+        "is_correct": false
+      },
+      {
+        "text": "It prevents every accidental deletion",
+        "is_correct": false
+      },
+      {
+        "text": "It guarantees the file is encrypted",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: It helps recipients identify the correct document.",
+    "concept": 105,
+    "variant": 1
+  },
+  {
+    "lesson": "Professional email",
+    "question": "Which subject line is best for a school assignment email?",
+    "options": [
+      {
+        "text": "Form 2 Internet Assignment — Submission",
+        "is_correct": true
+      },
+      {
+        "text": "IMPORTANT READ NOW!!!",
+        "is_correct": false
+      },
+      {
+        "text": "No subject",
+        "is_correct": false
+      },
+      {
+        "text": "Hello!!!!!",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Form 2 Internet Assignment — Submission.",
+    "concept": 101,
+    "variant": 1
+  },
+  {
+    "lesson": "Professional email",
+    "question": "Which opening is appropriate for a formal email to a teacher?",
+    "options": [
+      {
+        "text": "No greeting is ever needed",
+        "is_correct": false
+      },
+      {
+        "text": "Dear Ms. Ade,",
+        "is_correct": true
+      },
+      {
+        "text": "Yo!!!",
+        "is_correct": false
+      },
+      {
+        "text": "HEY YOU",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Dear Ms. Ade,.",
+    "concept": 102,
+    "variant": 1
+  },
+  {
+    "lesson": "Professional email",
+    "question": "What should you do before sending a professional email?",
+    "options": [
+      {
+        "text": "Send without checking the subject",
+        "is_correct": false
+      },
+      {
+        "text": "Write entirely in capital letters",
+        "is_correct": false
+      },
+      {
+        "text": "Proofread and confirm the recipient and attachments",
+        "is_correct": true
+      },
+      {
+        "text": "Include unrelated personal information",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Proofread and confirm the recipient and attachments.",
+    "concept": 103,
+    "variant": 1
+  },
+  {
+    "lesson": "Professional email",
+    "question": "A teacher has not replied to your request after a reasonable period. What is best?",
+    "options": [
+      {
+        "text": "Send a brief polite follow-up with context",
+        "is_correct": true
+      },
+      {
+        "text": "Assume they rejected the request",
+        "is_correct": false
+      },
+      {
+        "text": "Send repeated angry messages every minute",
+        "is_correct": false
+      },
+      {
+        "text": "Post their private email publicly",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Send a brief polite follow-up with context.",
+    "concept": 104,
+    "variant": 1
+  },
+  {
+    "lesson": "Professional email",
+    "question": "Which closing is suitable for a professional request?",
+    "options": [
+      {
+        "text": "SEND NOW",
+        "is_correct": false
+      },
+      {
+        "text": "Whatever",
+        "is_correct": false
+      },
+      {
+        "text": "Kind regards, followed by your name",
+        "is_correct": true
+      },
+      {
+        "text": "No identification at all",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Kind regards, followed by your name.",
+    "concept": 105,
+    "variant": 1
+  },
+  {
+    "lesson": "Video meetings",
+    "question": "Why should you test your microphone before joining an online class?",
+    "options": [
+      {
+        "text": "To avoid audio problems during participation",
+        "is_correct": true
+      },
+      {
+        "text": "To change the meeting host",
+        "is_correct": false
+      },
+      {
+        "text": "To increase the screen size",
+        "is_correct": false
+      },
+      {
+        "text": "To make the Internet free",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: To avoid audio problems during participation.",
+    "concept": 101,
+    "variant": 1
+  },
+  {
+    "lesson": "Video meetings",
+    "question": "What should you do when not speaking in a large meeting?",
+    "options": [
+      {
+        "text": "Share your entire desktop continuously",
+        "is_correct": false
+      },
+      {
+        "text": "Keep playing background music",
+        "is_correct": false
+      },
+      {
+        "text": "Disable the host controls",
+        "is_correct": false
+      },
+      {
+        "text": "Mute your microphone when appropriate",
+        "is_correct": true
+      }
+    ],
+    "explanation": "Correct answer: Mute your microphone when appropriate.",
+    "concept": 102,
+    "variant": 1
+  },
+  {
+    "lesson": "Video meetings",
+    "question": "What is a meeting waiting room used for?",
+    "options": [
+      {
+        "text": "Automatically grading assignments",
+        "is_correct": false
+      },
+      {
+        "text": "Making the video higher resolution",
+        "is_correct": false
+      },
+      {
+        "text": "Changing a file extension",
+        "is_correct": false
+      },
+      {
+        "text": "Allowing hosts to admit participants",
+        "is_correct": true
+      }
+    ],
+    "explanation": "Correct answer: Allowing hosts to admit participants.",
+    "concept": 103,
+    "variant": 1
+  },
+  {
+    "lesson": "Video meetings",
+    "question": "Before sharing your screen, what should you check?",
+    "options": [
+      {
+        "text": "Open private passwords for everyone",
+        "is_correct": false
+      },
+      {
+        "text": "Share every browser tab without reviewing",
+        "is_correct": false
+      },
+      {
+        "text": "Close or hide confidential notifications and documents",
+        "is_correct": true
+      },
+      {
+        "text": "Disable all account protection",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Close or hide confidential notifications and documents.",
+    "concept": 104,
+    "variant": 1
+  },
+  {
+    "lesson": "Video meetings",
+    "question": "A meeting link arrives unexpectedly from an unknown sender. What should you do?",
+    "options": [
+      {
+        "text": "Verify the invitation through a trusted channel",
+        "is_correct": true
+      },
+      {
+        "text": "Enter your password immediately",
+        "is_correct": false
+      },
+      {
+        "text": "Install any software requested by the sender",
+        "is_correct": false
+      },
+      {
+        "text": "Forward it to all classmates",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Verify the invitation through a trusted channel.",
+    "concept": 105,
+    "variant": 1
+  },
+  {
+    "lesson": "Messaging",
+    "question": "What is an advantage of group messaging for a class project?",
+    "options": [
+      {
+        "text": "Automatic verification of every claim",
+        "is_correct": false
+      },
+      {
+        "text": "Quick coordination among team members",
+        "is_correct": true
+      },
+      {
+        "text": "No need for respectful communication",
+        "is_correct": false
+      },
+      {
+        "text": "Guaranteed confidentiality on all platforms",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Quick coordination among team members.",
+    "concept": 101,
+    "variant": 1
+  },
+  {
+    "lesson": "Messaging",
+    "question": "What should you do before forwarding an alarming message?",
+    "options": [
+      {
+        "text": "Remove the original source",
+        "is_correct": false
+      },
+      {
+        "text": "Forward it immediately to everyone",
+        "is_correct": false
+      },
+      {
+        "text": "Check whether the information is credible",
+        "is_correct": true
+      },
+      {
+        "text": "Add more dramatic claims",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Check whether the information is credible.",
+    "concept": 102,
+    "variant": 1
+  },
+  {
+    "lesson": "Messaging",
+    "question": "Why should a student avoid sharing one-time login codes in chats?",
+    "options": [
+      {
+        "text": "They can be used to access an account",
+        "is_correct": true
+      },
+      {
+        "text": "They improve group coordination",
+        "is_correct": false
+      },
+      {
+        "text": "They are never sensitive",
+        "is_correct": false
+      },
+      {
+        "text": "They are required for all school discussions",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: They can be used to access an account.",
+    "concept": 103,
+    "variant": 1
+  },
+  {
+    "lesson": "Messaging",
+    "question": "What is an appropriate response to harassment in a class group?",
+    "options": [
+      {
+        "text": "Preserve evidence and report through the proper channel",
+        "is_correct": true
+      },
+      {
+        "text": "Publish the victim private messages",
+        "is_correct": false
+      },
+      {
+        "text": "Share more personal details",
+        "is_correct": false
+      },
+      {
+        "text": "Retaliate with threats",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Preserve evidence and report through the proper channel.",
+    "concept": 104,
+    "variant": 1
+  },
+  {
+    "lesson": "Messaging",
+    "question": "What does end-to-end encryption aim to protect?",
+    "options": [
+      {
+        "text": "Message content between communicating endpoints",
+        "is_correct": true
+      },
+      {
+        "text": "Every screenshot taken by recipients",
+        "is_correct": false
+      },
+      {
+        "text": "The identity of every participant in all situations",
+        "is_correct": false
+      },
+      {
+        "text": "The accuracy of every message",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Message content between communicating endpoints.",
+    "concept": 105,
+    "variant": 1
+  },
+  {
+    "lesson": "Collaboration",
+    "question": "Why assign clear roles in a team project?",
+    "options": [
+      {
+        "text": "To guarantee everyone has identical skills",
+        "is_correct": false
+      },
+      {
+        "text": "To remove deadlines",
+        "is_correct": false
+      },
+      {
+        "text": "To reduce duplicated effort and missed responsibilities",
+        "is_correct": true
+      },
+      {
+        "text": "To prevent any discussion",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: To reduce duplicated effort and missed responsibilities.",
+    "concept": 101,
+    "variant": 1
+  },
+  {
+    "lesson": "Collaboration",
+    "question": "What is a shared project checklist useful for?",
+    "options": [
+      {
+        "text": "Tracking tasks and ownership",
+        "is_correct": true
+      },
+      {
+        "text": "Changing Internet speed",
+        "is_correct": false
+      },
+      {
+        "text": "Replacing every team meeting automatically",
+        "is_correct": false
+      },
+      {
+        "text": "Encrypting every file",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Tracking tasks and ownership.",
+    "concept": 102,
+    "variant": 1
+  },
+  {
+    "lesson": "Collaboration",
+    "question": "Two students edit the same paragraph differently. What should the team do?",
+    "options": [
+      {
+        "text": "Publish both versions without review",
+        "is_correct": false
+      },
+      {
+        "text": "Review changes and agree on a final version",
+        "is_correct": true
+      },
+      {
+        "text": "Ignore the conflict",
+        "is_correct": false
+      },
+      {
+        "text": "Delete both accounts",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Review changes and agree on a final version.",
+    "concept": 103,
+    "variant": 1
+  },
+  {
+    "lesson": "Collaboration",
+    "question": "What makes feedback constructive?",
+    "options": [
+      {
+        "text": "Vague criticism without examples",
+        "is_correct": false
+      },
+      {
+        "text": "Specific suggestions focused on the work",
+        "is_correct": true
+      },
+      {
+        "text": "Personal insults",
+        "is_correct": false
+      },
+      {
+        "text": "Publicly exposing private details",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Specific suggestions focused on the work.",
+    "concept": 104,
+    "variant": 1
+  },
+  {
+    "lesson": "Collaboration",
+    "question": "How can a remote team avoid confusion about deadlines?",
+    "options": [
+      {
+        "text": "Record dates, time zones and responsibilities clearly",
+        "is_correct": true
+      },
+      {
+        "text": "Assume everyone lives in the same time zone",
+        "is_correct": false
+      },
+      {
+        "text": "Use only informal guesses",
+        "is_correct": false
+      },
+      {
+        "text": "Never document decisions",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Record dates, time zones and responsibilities clearly.",
+    "concept": 105,
+    "variant": 1
+  },
+  {
+    "lesson": "Google Workspace / Microsoft 365 concepts",
+    "question": "Which application category is used to create formatted reports?",
+    "options": [
+      {
+        "text": "Disk partitioning",
+        "is_correct": false
+      },
+      {
+        "text": "Antivirus scanning",
+        "is_correct": false
+      },
+      {
+        "text": "Network routing",
+        "is_correct": false
+      },
+      {
+        "text": "Word processing",
+        "is_correct": true
+      }
+    ],
+    "explanation": "Correct answer: Word processing.",
+    "concept": 101,
+    "variant": 1
+  },
+  {
+    "lesson": "Google Workspace / Microsoft 365 concepts",
+    "question": "Which application category is best for formulas and tabular calculations?",
+    "options": [
+      {
+        "text": "Spreadsheet",
+        "is_correct": true
+      },
+      {
+        "text": "Web browser bookmarks",
+        "is_correct": false
+      },
+      {
+        "text": "Password manager only",
+        "is_correct": false
+      },
+      {
+        "text": "Video conferencing only",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Spreadsheet.",
+    "concept": 102,
+    "variant": 1
+  },
+  {
+    "lesson": "Google Workspace / Microsoft 365 concepts",
+    "question": "What is a cloud office suite?",
+    "options": [
+      {
+        "text": "A Wi-Fi radio standard",
+        "is_correct": false
+      },
+      {
+        "text": "A domain registration service",
+        "is_correct": false
+      },
+      {
+        "text": "A replacement for every computer component",
+        "is_correct": false
+      },
+      {
+        "text": "A collection of online productivity and collaboration tools",
+        "is_correct": true
+      }
+    ],
+    "explanation": "Correct answer: A collection of online productivity and collaboration tools.",
+    "concept": 103,
+    "variant": 1
+  },
+  {
+    "lesson": "Google Workspace / Microsoft 365 concepts",
+    "question": "What does version history in an online document help with?",
+    "options": [
+      {
+        "text": "Preventing all unauthorized sharing",
+        "is_correct": false
+      },
+      {
+        "text": "Increasing monitor resolution",
+        "is_correct": false
+      },
+      {
+        "text": "Reviewing and restoring earlier edits",
+        "is_correct": true
+      },
+      {
+        "text": "Automatically proving facts in the document",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Reviewing and restoring earlier edits.",
+    "concept": 104,
+    "variant": 1
+  },
+  {
+    "lesson": "Google Workspace / Microsoft 365 concepts",
+    "question": "Why might a school administrator assign user licenses?",
+    "options": [
+      {
+        "text": "To change classroom furniture",
+        "is_correct": false
+      },
+      {
+        "text": "To manage access to subscribed productivity services",
+        "is_correct": true
+      },
+      {
+        "text": "To register a new IP protocol",
+        "is_correct": false
+      },
+      {
+        "text": "To increase a laptop battery capacity",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: To manage access to subscribed productivity services.",
+    "concept": 105,
+    "variant": 1
+  },
+  {
+    "lesson": "Cloud storage",
+    "question": "What does synchronization mean in cloud storage?",
+    "options": [
+      {
+        "text": "Turning documents into emails",
+        "is_correct": false
+      },
+      {
+        "text": "Deleting all local files immediately",
+        "is_correct": false
+      },
+      {
+        "text": "Removing the need for passwords",
+        "is_correct": false
+      },
+      {
+        "text": "Keeping selected files updated across devices",
+        "is_correct": true
+      }
+    ],
+    "explanation": "Correct answer: Keeping selected files updated across devices.",
+    "concept": 101,
+    "variant": 1
+  },
+  {
+    "lesson": "Cloud storage",
+    "question": "Why can accidental deletion spread across synchronized devices?",
+    "options": [
+      {
+        "text": "A deleted file is always malware",
+        "is_correct": false
+      },
+      {
+        "text": "The deletion may be synchronized as a change",
+        "is_correct": true
+      },
+      {
+        "text": "All storage devices are physically connected",
+        "is_correct": false
+      },
+      {
+        "text": "Synchronization only copies photographs",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: The deletion may be synchronized as a change.",
+    "concept": 102,
+    "variant": 1
+  },
+  {
+    "lesson": "Cloud storage",
+    "question": "What should you do before sharing a cloud folder publicly?",
+    "options": [
+      {
+        "text": "Disable account authentication",
+        "is_correct": false
+      },
+      {
+        "text": "Check its contents and access settings",
+        "is_correct": true
+      },
+      {
+        "text": "Assume every file is safe to publish",
+        "is_correct": false
+      },
+      {
+        "text": "Post the account recovery codes",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Check its contents and access settings.",
+    "concept": 103,
+    "variant": 1
+  },
+  {
+    "lesson": "Cloud storage",
+    "question": "What is a common purpose of cloud file version history?",
+    "options": [
+      {
+        "text": "Changing the device processor",
+        "is_correct": false
+      },
+      {
+        "text": "Recovering an earlier file state",
+        "is_correct": true
+      },
+      {
+        "text": "Automatically translating every file",
+        "is_correct": false
+      },
+      {
+        "text": "Increasing mobile data allowance",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Recovering an earlier file state.",
+    "concept": 104,
+    "variant": 1
+  },
+  {
+    "lesson": "Cloud storage",
+    "question": "A cloud folder shows storage quota exceeded. What might help?",
+    "options": [
+      {
+        "text": "Review storage use and remove unnecessary items or upgrade capacity",
+        "is_correct": true
+      },
+      {
+        "text": "Turn off the monitor",
+        "is_correct": false
+      },
+      {
+        "text": "Rename the Wi-Fi network",
+        "is_correct": false
+      },
+      {
+        "text": "Change the mouse battery",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Review storage use and remove unnecessary items or upgrade capacity.",
+    "concept": 105,
+    "variant": 1
+  },
+  {
+    "lesson": "Sharing documents",
+    "question": "Which permission should you grant someone who only needs to read a report?",
+    "options": [
+      {
+        "text": "Editor with sharing rights",
+        "is_correct": false
+      },
+      {
+        "text": "Full administrator",
+        "is_correct": false
+      },
+      {
+        "text": "Viewer",
+        "is_correct": true
+      },
+      {
+        "text": "Owner",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Viewer.",
+    "concept": 101,
+    "variant": 1
+  },
+  {
+    "lesson": "Sharing documents",
+    "question": "What is the principle of least privilege in document sharing?",
+    "options": [
+      {
+        "text": "Share account passwords instead of files",
+        "is_correct": false
+      },
+      {
+        "text": "Give everyone editing access",
+        "is_correct": false
+      },
+      {
+        "text": "Make all links public",
+        "is_correct": false
+      },
+      {
+        "text": "Give people only the access they need",
+        "is_correct": true
+      }
+    ],
+    "explanation": "Correct answer: Give people only the access they need.",
+    "concept": 102,
+    "variant": 1
+  },
+  {
+    "lesson": "Sharing documents",
+    "question": "A shared document link is accessible to anyone. What is the main risk?",
+    "options": [
+      {
+        "text": "Unintended people may view the content",
+        "is_correct": true
+      },
+      {
+        "text": "The computer will lose Wi-Fi",
+        "is_correct": false
+      },
+      {
+        "text": "The file will automatically become a video",
+        "is_correct": false
+      },
+      {
+        "text": "The document title must change",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Unintended people may view the content.",
+    "concept": 103,
+    "variant": 1
+  },
+  {
+    "lesson": "Sharing documents",
+    "question": "What should you do when a collaborator no longer needs access?",
+    "options": [
+      {
+        "text": "Disable document history",
+        "is_correct": false
+      },
+      {
+        "text": "Share the link more widely",
+        "is_correct": false
+      },
+      {
+        "text": "Remove or reduce their permission",
+        "is_correct": true
+      },
+      {
+        "text": "Send them your password",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Remove or reduce their permission.",
+    "concept": 104,
+    "variant": 1
+  },
+  {
+    "lesson": "Sharing documents",
+    "question": "Why use comments instead of directly rewriting someone draft?",
+    "options": [
+      {
+        "text": "Comments increase file size limits",
+        "is_correct": false
+      },
+      {
+        "text": "Comments prevent all mistakes",
+        "is_correct": false
+      },
+      {
+        "text": "Comments allow suggestions without immediately replacing the text",
+        "is_correct": true
+      },
+      {
+        "text": "Comments encrypt the document",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Comments allow suggestions without immediately replacing the text.",
+    "concept": 105,
+    "variant": 1
+  },
+  {
+    "lesson": "Online collaboration",
+    "question": "What is an asynchronous collaboration activity?",
+    "options": [
+      {
+        "text": "Sharing a screen in real time",
+        "is_correct": false
+      },
+      {
+        "text": "Leaving document comments for teammates to review later",
+        "is_correct": true
+      },
+      {
+        "text": "Joining a live voice call",
+        "is_correct": false
+      },
+      {
+        "text": "Speaking simultaneously in a live meeting",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Leaving document comments for teammates to review later.",
+    "concept": 101,
+    "variant": 1
+  },
+  {
+    "lesson": "Online collaboration",
+    "question": "How should a team document a decision made in a video call?",
+    "options": [
+      {
+        "text": "Record it in a shared notes or task document",
+        "is_correct": true
+      },
+      {
+        "text": "Delete previous project notes",
+        "is_correct": false
+      },
+      {
+        "text": "Rely entirely on memory",
+        "is_correct": false
+      },
+      {
+        "text": "Send the decision to unrelated contacts",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Record it in a shared notes or task document.",
+    "concept": 102,
+    "variant": 1
+  },
+  {
+    "lesson": "Online collaboration",
+    "question": "What helps avoid accidental overwriting of a shared file?",
+    "options": [
+      {
+        "text": "Disable all change tracking",
+        "is_correct": false
+      },
+      {
+        "text": "Share one account among everyone",
+        "is_correct": false
+      },
+      {
+        "text": "Create many unnamed duplicate files",
+        "is_correct": false
+      },
+      {
+        "text": "Use collaborative editing and version history appropriately",
+        "is_correct": true
+      }
+    ],
+    "explanation": "Correct answer: Use collaborative editing and version history appropriately.",
+    "concept": 103,
+    "variant": 1
+  },
+  {
+    "lesson": "Online collaboration",
+    "question": "What should a team do if a member loses access to a project folder?",
+    "options": [
+      {
+        "text": "Delete the shared project",
+        "is_correct": false
+      },
+      {
+        "text": "Ask the owner to verify and restore appropriate permissions",
+        "is_correct": true
+      },
+      {
+        "text": "Publish the folder publicly",
+        "is_correct": false
+      },
+      {
+        "text": "Request the owner password",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Ask the owner to verify and restore appropriate permissions.",
+    "concept": 104,
+    "variant": 1
+  },
+  {
+    "lesson": "Online collaboration",
+    "question": "Which practice improves remote collaboration across schedules?",
+    "options": [
+      {
+        "text": "Clear updates, assigned tasks and documented deadlines",
+        "is_correct": true
+      },
+      {
+        "text": "Unannounced changes to every task",
+        "is_correct": false
+      },
+      {
+        "text": "Using private chats for all decisions",
+        "is_correct": false
+      },
+      {
+        "text": "Avoiding written instructions",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Clear updates, assigned tasks and documented deadlines.",
+    "concept": 105,
+    "variant": 1
+  },
+  {
+    "lesson": "Passwords",
+    "question": "Which password is generally stronger?",
+    "options": [
+      {
+        "text": "A long unique passphrase made of unrelated words",
+        "is_correct": true
+      },
+      {
+        "text": "12345678",
+        "is_correct": false
+      },
+      {
+        "text": "password2026",
+        "is_correct": false
+      },
+      {
+        "text": "The student first name",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: A long unique passphrase made of unrelated words.",
+    "concept": 101,
+    "variant": 1
+  },
+  {
+    "lesson": "Passwords",
+    "question": "Why should passwords not be reused across services?",
+    "options": [
+      {
+        "text": "A breach of one service can expose other accounts",
+        "is_correct": true
+      },
+      {
+        "text": "It makes typing slower",
+        "is_correct": false
+      },
+      {
+        "text": "Reused passwords are always encrypted twice",
+        "is_correct": false
+      },
+      {
+        "text": "Websites cannot accept unique passwords",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: A breach of one service can expose other accounts.",
+    "concept": 102,
+    "variant": 1
+  },
+  {
+    "lesson": "Passwords",
+    "question": "What does a password manager help with?",
+    "options": [
+      {
+        "text": "Generating and storing unique passwords securely",
+        "is_correct": true
+      },
+      {
+        "text": "Preventing every phishing attempt",
+        "is_correct": false
+      },
+      {
+        "text": "Guaranteeing every website is legitimate",
+        "is_correct": false
+      },
+      {
+        "text": "Removing the need for account recovery",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Generating and storing unique passwords securely.",
+    "concept": 103,
+    "variant": 1
+  },
+  {
+    "lesson": "Passwords",
+    "question": "What should you do if a password appears in a known breach?",
+    "options": [
+      {
+        "text": "Change it and secure affected accounts",
+        "is_correct": true
+      },
+      {
+        "text": "Send it to an unknown support agent",
+        "is_correct": false
+      },
+      {
+        "text": "Keep using it until next year",
+        "is_correct": false
+      },
+      {
+        "text": "Post it to ask friends for help",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Change it and secure affected accounts.",
+    "concept": 104,
+    "variant": 1
+  },
+  {
+    "lesson": "Passwords",
+    "question": "Why is a long passphrase often effective?",
+    "options": [
+      {
+        "text": "All passphrases are impossible to crack",
+        "is_correct": false
+      },
+      {
+        "text": "Length and unpredictability make guessing harder",
+        "is_correct": true
+      },
+      {
+        "text": "It eliminates the need for account security",
+        "is_correct": false
+      },
+      {
+        "text": "Spaces make passwords publicly visible",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Length and unpredictability make guessing harder.",
+    "concept": 105,
+    "variant": 1
+  },
+  {
+    "lesson": "2FA",
+    "question": "What does two-factor authentication add to a password?",
+    "options": [
+      {
+        "text": "A faster Internet connection",
+        "is_correct": false
+      },
+      {
+        "text": "A second verification factor",
+        "is_correct": true
+      },
+      {
+        "text": "A second username",
+        "is_correct": false
+      },
+      {
+        "text": "A longer email address",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: A second verification factor.",
+    "concept": 101,
+    "variant": 1
+  },
+  {
+    "lesson": "2FA",
+    "question": "Which is an example of a possession factor?",
+    "options": [
+      {
+        "text": "A date of birth",
+        "is_correct": false
+      },
+      {
+        "text": "A hardware security key",
+        "is_correct": true
+      },
+      {
+        "text": "A favorite color",
+        "is_correct": false
+      },
+      {
+        "text": "A public username",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: A hardware security key.",
+    "concept": 102,
+    "variant": 1
+  },
+  {
+    "lesson": "2FA",
+    "question": "Why should backup authentication codes be stored securely?",
+    "options": [
+      {
+        "text": "They may allow account access if the main factor is unavailable",
+        "is_correct": true
+      },
+      {
+        "text": "They increase mobile data speed",
+        "is_correct": false
+      },
+      {
+        "text": "They are needed to open all websites",
+        "is_correct": false
+      },
+      {
+        "text": "They are public classroom identifiers",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: They may allow account access if the main factor is unavailable.",
+    "concept": 103,
+    "variant": 1
+  },
+  {
+    "lesson": "2FA",
+    "question": "A login approval appears that you did not initiate. What should you do?",
+    "options": [
+      {
+        "text": "Share the code in a group chat",
+        "is_correct": false
+      },
+      {
+        "text": "Approve it to stop notifications",
+        "is_correct": false
+      },
+      {
+        "text": "Reject it and investigate account security",
+        "is_correct": true
+      },
+      {
+        "text": "Disable all security alerts",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Reject it and investigate account security.",
+    "concept": 104,
+    "variant": 1
+  },
+  {
+    "lesson": "2FA",
+    "question": "Which authentication method is generally more phishing-resistant?",
+    "options": [
+      {
+        "text": "A reused password alone",
+        "is_correct": false
+      },
+      {
+        "text": "An SMS code read aloud to a stranger",
+        "is_correct": false
+      },
+      {
+        "text": "A recovery code posted online",
+        "is_correct": false
+      },
+      {
+        "text": "A correctly configured FIDO2 security key",
+        "is_correct": true
+      }
+    ],
+    "explanation": "Correct answer: A correctly configured FIDO2 security key.",
+    "concept": 105,
+    "variant": 1
+  },
+  {
+    "lesson": "Phishing",
+    "question": "An email claims your account closes in 10 minutes unless you click a link. What is safest?",
+    "options": [
+      {
+        "text": "Open the service through its known official address and verify",
+        "is_correct": true
+      },
+      {
+        "text": "Forward the link to everyone",
+        "is_correct": false
+      },
+      {
+        "text": "Reply with your password",
+        "is_correct": false
+      },
+      {
+        "text": "Click immediately because of the deadline",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Open the service through its known official address and verify.",
+    "concept": 101,
+    "variant": 1
+  },
+  {
+    "lesson": "Phishing",
+    "question": "What is spear phishing?",
+    "options": [
+      {
+        "text": "A Wi-Fi encryption standard",
+        "is_correct": false
+      },
+      {
+        "text": "A type of file compression",
+        "is_correct": false
+      },
+      {
+        "text": "A targeted phishing attempt tailored to a person or group",
+        "is_correct": true
+      },
+      {
+        "text": "A browser update",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: A targeted phishing attempt tailored to a person or group.",
+    "concept": 102,
+    "variant": 1
+  },
+  {
+    "lesson": "Phishing",
+    "question": "Why can a sender display name be misleading?",
+    "options": [
+      {
+        "text": "Attackers can imitate names while using different addresses",
+        "is_correct": true
+      },
+      {
+        "text": "Email cannot be forged",
+        "is_correct": false
+      },
+      {
+        "text": "A familiar name guarantees authenticity",
+        "is_correct": false
+      },
+      {
+        "text": "Display names are always government verified",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Attackers can imitate names while using different addresses.",
+    "concept": 103,
+    "variant": 1
+  },
+  {
+    "lesson": "Phishing",
+    "question": "A school administrator asks for your login code by email. What should you do?",
+    "options": [
+      {
+        "text": "Post the code in the class group",
+        "is_correct": false
+      },
+      {
+        "text": "Send the code because the title sounds official",
+        "is_correct": false
+      },
+      {
+        "text": "Disable two-factor authentication",
+        "is_correct": false
+      },
+      {
+        "text": "Do not share it; verify the request independently",
+        "is_correct": true
+      }
+    ],
+    "explanation": "Correct answer: Do not share it; verify the request independently.",
+    "concept": 104,
+    "variant": 1
+  },
+  {
+    "lesson": "Phishing",
+    "question": "What is a common phishing goal?",
+    "options": [
+      {
+        "text": "Teaching safe file organization",
+        "is_correct": false
+      },
+      {
+        "text": "Tricking someone into revealing credentials or opening malicious content",
+        "is_correct": true
+      },
+      {
+        "text": "Repairing damaged keyboards",
+        "is_correct": false
+      },
+      {
+        "text": "Improving browser performance",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Tricking someone into revealing credentials or opening malicious content.",
+    "concept": 105,
+    "variant": 1
+  },
+  {
+    "lesson": "Scams",
+    "question": "A stranger promises guaranteed returns if you pay a registration fee immediately. What is a warning sign?",
+    "options": [
+      {
+        "text": "A secure and verified payment process",
+        "is_correct": false
+      },
+      {
+        "text": "Guaranteed profits combined with urgency",
+        "is_correct": true
+      },
+      {
+        "text": "A written refund policy from a verified provider",
+        "is_correct": false
+      },
+      {
+        "text": "A clear independent business registration",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Guaranteed profits combined with urgency.",
+    "concept": 101,
+    "variant": 1
+  },
+  {
+    "lesson": "Scams",
+    "question": "A seller asks you to pay outside a marketplace to avoid its protection system. What is safest?",
+    "options": [
+      {
+        "text": "Send money immediately",
+        "is_correct": false
+      },
+      {
+        "text": "Keep payment within verified protected channels",
+        "is_correct": true
+      },
+      {
+        "text": "Ignore seller identity checks",
+        "is_correct": false
+      },
+      {
+        "text": "Share your bank PIN",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Keep payment within verified protected channels.",
+    "concept": 102,
+    "variant": 1
+  },
+  {
+    "lesson": "Scams",
+    "question": "What is an impersonation scam?",
+    "options": [
+      {
+        "text": "A normal software update",
+        "is_correct": false
+      },
+      {
+        "text": "Someone pretending to be a trusted person or organization to deceive you",
+        "is_correct": true
+      },
+      {
+        "text": "An approved school examination",
+        "is_correct": false
+      },
+      {
+        "text": "A file backup process",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Someone pretending to be a trusted person or organization to deceive you.",
+    "concept": 103,
+    "variant": 1
+  },
+  {
+    "lesson": "Scams",
+    "question": "What should you do if you suspect a payment scam?",
+    "options": [
+      {
+        "text": "Give the scammer your account password",
+        "is_correct": false
+      },
+      {
+        "text": "Stop contact, preserve evidence and contact the payment provider promptly",
+        "is_correct": true
+      },
+      {
+        "text": "Send additional money to recover the first payment",
+        "is_correct": false
+      },
+      {
+        "text": "Delete all transaction records",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Stop contact, preserve evidence and contact the payment provider promptly.",
+    "concept": 104,
+    "variant": 1
+  },
+  {
+    "lesson": "Scams",
+    "question": "Why should unexpected prize messages be treated cautiously?",
+    "options": [
+      {
+        "text": "They automatically prove your identity",
+        "is_correct": false
+      },
+      {
+        "text": "Every prize message is genuine",
+        "is_correct": false
+      },
+      {
+        "text": "Prizes always require a bank PIN",
+        "is_correct": false
+      },
+      {
+        "text": "They may request fees or personal information to steal from you",
+        "is_correct": true
+      }
+    ],
+    "explanation": "Correct answer: They may request fees or personal information to steal from you.",
+    "concept": 105,
+    "variant": 1
+  },
+  {
+    "lesson": "Malware",
+    "question": "What is ransomware in your terms?",
+    "options": [
+      {
+        "text": "Malware that can lock or encrypt data and demand payment",
+        "is_correct": true
+      },
+      {
+        "text": "A Wi-Fi connection type",
+        "is_correct": false
+      },
+      {
+        "text": "A secure cloud backup service",
+        "is_correct": false
+      },
+      {
+        "text": "A tool for organizing bookmarks",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Malware that can lock or encrypt data and demand payment.",
+    "concept": 101,
+    "variant": 1
+  },
+  {
+    "lesson": "Malware",
+    "question": "What is a common route for malware infection?",
+    "options": [
+      {
+        "text": "Reading a printed book",
+        "is_correct": false
+      },
+      {
+        "text": "Changing the desktop wallpaper",
+        "is_correct": false
+      },
+      {
+        "text": "Opening malicious attachments or installing untrusted software",
+        "is_correct": true
+      },
+      {
+        "text": "Using a calculator offline",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Opening malicious attachments or installing untrusted software.",
+    "concept": 102,
+    "variant": 1
+  },
+  {
+    "lesson": "Malware",
+    "question": "Why keep software and operating systems updated?",
+    "options": [
+      {
+        "text": "Updates guarantee no device can be infected",
+        "is_correct": false
+      },
+      {
+        "text": "Updates make all passwords public",
+        "is_correct": false
+      },
+      {
+        "text": "Updates can patch vulnerabilities exploited by attackers",
+        "is_correct": true
+      },
+      {
+        "text": "Updates remove the need for backups",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Updates can patch vulnerabilities exploited by attackers.",
+    "concept": 103,
+    "variant": 1
+  },
+  {
+    "lesson": "Malware",
+    "question": "A computer unexpectedly shows a message demanding payment to unlock files. What is best?",
+    "options": [
+      {
+        "text": "Pay immediately without reporting",
+        "is_correct": false
+      },
+      {
+        "text": "Disconnect it from networks and seek trusted incident-response help",
+        "is_correct": true
+      },
+      {
+        "text": "Share the ransom link with classmates",
+        "is_correct": false
+      },
+      {
+        "text": "Disable all future backups",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Disconnect it from networks and seek trusted incident-response help.",
+    "concept": 104,
+    "variant": 1
+  },
+  {
+    "lesson": "Malware",
+    "question": "Why is a reputable antivirus tool useful?",
+    "options": [
+      {
+        "text": "It can detect and block many known malicious threats",
+        "is_correct": true
+      },
+      {
+        "text": "It replaces careful browsing habits",
+        "is_correct": false
+      },
+      {
+        "text": "It makes phishing impossible",
+        "is_correct": false
+      },
+      {
+        "text": "It guarantees protection from every attack",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: It can detect and block many known malicious threats.",
+    "concept": 105,
+    "variant": 1
+  },
+  {
+    "lesson": "Privacy",
+    "question": "Which is a privacy-friendly app permission choice?",
+    "options": [
+      {
+        "text": "Share location publicly by default",
+        "is_correct": false
+      },
+      {
+        "text": "Allow permanent microphone access to every app",
+        "is_correct": false
+      },
+      {
+        "text": "Grant only permissions needed for the app function",
+        "is_correct": true
+      },
+      {
+        "text": "Disable all permission reviews",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Grant only permissions needed for the app function.",
+    "concept": 101,
+    "variant": 1
+  },
+  {
+    "lesson": "Privacy",
+    "question": "What is a privacy policy intended to explain?",
+    "options": [
+      {
+        "text": "How a service collects, uses and shares personal information",
+        "is_correct": true
+      },
+      {
+        "text": "The speed of the Wi-Fi router",
+        "is_correct": false
+      },
+      {
+        "text": "The cost of the user device",
+        "is_correct": false
+      },
+      {
+        "text": "The number of browser tabs",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: How a service collects, uses and shares personal information.",
+    "concept": 102,
+    "variant": 1
+  },
+  {
+    "lesson": "Privacy",
+    "question": "Why review social media audience settings?",
+    "options": [
+      {
+        "text": "Settings prevent every data breach",
+        "is_correct": false
+      },
+      {
+        "text": "Public posts cannot be copied",
+        "is_correct": false
+      },
+      {
+        "text": "Posts may otherwise be visible to unintended people",
+        "is_correct": true
+      },
+      {
+        "text": "Settings guarantee that screenshots are impossible",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Posts may otherwise be visible to unintended people.",
+    "concept": 103,
+    "variant": 1
+  },
+  {
+    "lesson": "Privacy",
+    "question": "What should you do before posting someone else photograph?",
+    "options": [
+      {
+        "text": "Publish their address with it",
+        "is_correct": false
+      },
+      {
+        "text": "Assume consent because you took the photo",
+        "is_correct": false
+      },
+      {
+        "text": "Ignore their objections",
+        "is_correct": false
+      },
+      {
+        "text": "Ask for appropriate consent and consider context",
+        "is_correct": true
+      }
+    ],
+    "explanation": "Correct answer: Ask for appropriate consent and consider context.",
+    "concept": 104,
+    "variant": 1
+  },
+  {
+    "lesson": "Privacy",
+    "question": "What is data minimization in your terms?",
+    "options": [
+      {
+        "text": "Collecting or sharing only the personal data necessary for a purpose",
+        "is_correct": true
+      },
+      {
+        "text": "Copying every contact to every app",
+        "is_correct": false
+      },
+      {
+        "text": "Publishing all personal data for convenience",
+        "is_correct": false
+      },
+      {
+        "text": "Keeping every record forever",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Collecting or sharing only the personal data necessary for a purpose.",
+    "concept": 105,
+    "variant": 1
+  },
+  {
+    "lesson": "Social engineering",
+    "question": "A caller claims to be IT support and requests your password. What is safest?",
+    "options": [
+      {
+        "text": "Give the caller remote access immediately",
+        "is_correct": false
+      },
+      {
+        "text": "Share it because the caller sounds confident",
+        "is_correct": false
+      },
+      {
+        "text": "Disable account notifications",
+        "is_correct": false
+      },
+      {
+        "text": "Refuse and verify through the official support channel",
+        "is_correct": true
+      }
+    ],
+    "explanation": "Correct answer: Refuse and verify through the official support channel.",
+    "concept": 101,
+    "variant": 1
+  },
+  {
+    "lesson": "Social engineering",
+    "question": "What is pretexting?",
+    "options": [
+      {
+        "text": "Saving a file in a folder",
+        "is_correct": false
+      },
+      {
+        "text": "Installing a printer driver",
+        "is_correct": false
+      },
+      {
+        "text": "Encrypting a website connection",
+        "is_correct": false
+      },
+      {
+        "text": "Using a fabricated story or identity to obtain information",
+        "is_correct": true
+      }
+    ],
+    "explanation": "Correct answer: Using a fabricated story or identity to obtain information.",
+    "concept": 102,
+    "variant": 1
+  },
+  {
+    "lesson": "Social engineering",
+    "question": "What is tailgating in physical security?",
+    "options": [
+      {
+        "text": "Following an authorized person into a restricted area without permission",
+        "is_correct": true
+      },
+      {
+        "text": "Sharing a document with view access",
+        "is_correct": false
+      },
+      {
+        "text": "Backing up a hard drive",
+        "is_correct": false
+      },
+      {
+        "text": "Searching for a website",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Following an authorized person into a restricted area without permission.",
+    "concept": 103,
+    "variant": 1
+  },
+  {
+    "lesson": "Social engineering",
+    "question": "Why do attackers create artificial urgency?",
+    "options": [
+      {
+        "text": "To make passwords longer",
+        "is_correct": false
+      },
+      {
+        "text": "To pressure people into acting before verifying requests",
+        "is_correct": true
+      },
+      {
+        "text": "To improve Wi-Fi coverage",
+        "is_correct": false
+      },
+      {
+        "text": "To reduce cloud storage costs",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: To pressure people into acting before verifying requests.",
+    "concept": 104,
+    "variant": 1
+  },
+  {
+    "lesson": "Social engineering",
+    "question": "What is a good defense against social engineering?",
+    "options": [
+      {
+        "text": "Verify unusual requests through trusted independent channels",
+        "is_correct": true
+      },
+      {
+        "text": "Skip identity checks for urgent requests",
+        "is_correct": false
+      },
+      {
+        "text": "Trust every caller who knows your name",
+        "is_correct": false
+      },
+      {
+        "text": "Share one-time codes whenever asked",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Verify unusual requests through trusted independent channels.",
+    "concept": 105,
+    "variant": 1
+  },
+  {
+    "lesson": "Safe browsing",
+    "question": "A webpage displays a fake virus warning and demands an immediate download. What should you do?",
+    "options": [
+      {
+        "text": "Share your password to clear the warning",
+        "is_correct": false
+      },
+      {
+        "text": "Enter payment details immediately",
+        "is_correct": false
+      },
+      {
+        "text": "Install the offered unknown software",
+        "is_correct": false
+      },
+      {
+        "text": "Close the suspicious page and use trusted security tools",
+        "is_correct": true
+      }
+    ],
+    "explanation": "Correct answer: Close the suspicious page and use trusted security tools.",
+    "concept": 101,
+    "variant": 1
+  },
+  {
+    "lesson": "Safe browsing",
+    "question": "Why should software be downloaded from official sources?",
+    "options": [
+      {
+        "text": "Official sources make all software free",
+        "is_correct": false
+      },
+      {
+        "text": "It removes the need to check permissions",
+        "is_correct": false
+      },
+      {
+        "text": "It reduces exposure to tampered or malicious installers",
+        "is_correct": true
+      },
+      {
+        "text": "It guarantees every application is perfect",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: It reduces exposure to tampered or malicious installers.",
+    "concept": 102,
+    "variant": 1
+  },
+  {
+    "lesson": "Safe browsing",
+    "question": "What does a browser security warning about a certificate suggest?",
+    "options": [
+      {
+        "text": "The site is always a government service",
+        "is_correct": false
+      },
+      {
+        "text": "The site connection identity or encryption may not be trustworthy",
+        "is_correct": true
+      },
+      {
+        "text": "The keyboard is disconnected",
+        "is_correct": false
+      },
+      {
+        "text": "The monitor is damaged",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: The site connection identity or encryption may not be trustworthy.",
+    "concept": 103,
+    "variant": 1
+  },
+  {
+    "lesson": "Safe browsing",
+    "question": "What should you do before entering payment details on an unfamiliar website?",
+    "options": [
+      {
+        "text": "Trust the site because it has a logo",
+        "is_correct": false
+      },
+      {
+        "text": "Verify the merchant, domain and payment protections",
+        "is_correct": true
+      },
+      {
+        "text": "Enter card details into any pop-up",
+        "is_correct": false
+      },
+      {
+        "text": "Disable browser security warnings",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Verify the merchant, domain and payment protections.",
+    "concept": 104,
+    "variant": 1
+  },
+  {
+    "lesson": "Safe browsing",
+    "question": "Why should you avoid clicking unknown shortened links?",
+    "options": [
+      {
+        "text": "Their destination may be hidden and malicious",
+        "is_correct": true
+      },
+      {
+        "text": "They use no Internet bandwidth",
+        "is_correct": false
+      },
+      {
+        "text": "Short links always contain malware",
+        "is_correct": false
+      },
+      {
+        "text": "They cannot lead to websites",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Their destination may be hidden and malicious.",
+    "concept": 105,
+    "variant": 1
+  },
+  {
+    "lesson": "Backups",
+    "question": "What does the 3-2-1 backup principle recommend?",
+    "options": [
+      {
+        "text": "Three folders with identical names on one disk",
+        "is_correct": false
+      },
+      {
+        "text": "Three copies, two storage media, one off-site copy",
+        "is_correct": true
+      },
+      {
+        "text": "Three devices on one Wi-Fi network",
+        "is_correct": false
+      },
+      {
+        "text": "Three passwords, two emails, one browser",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Three copies, two storage media, one off-site copy.",
+    "concept": 101,
+    "variant": 1
+  },
+  {
+    "lesson": "Backups",
+    "question": "Why should backups be tested periodically?",
+    "options": [
+      {
+        "text": "To verify that files can actually be restored",
+        "is_correct": true
+      },
+      {
+        "text": "To increase the screen brightness",
+        "is_correct": false
+      },
+      {
+        "text": "To remove all file permissions",
+        "is_correct": false
+      },
+      {
+        "text": "To make backups unnecessary",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: To verify that files can actually be restored.",
+    "concept": 102,
+    "variant": 1
+  },
+  {
+    "lesson": "Backups",
+    "question": "What is the main risk of storing all backups on one laptop?",
+    "options": [
+      {
+        "text": "A single failure or theft may destroy every copy",
+        "is_correct": true
+      },
+      {
+        "text": "The keyboard stops working",
+        "is_correct": false
+      },
+      {
+        "text": "Files become encrypted automatically",
+        "is_correct": false
+      },
+      {
+        "text": "The Internet becomes unavailable worldwide",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: A single failure or theft may destroy every copy.",
+    "concept": 103,
+    "variant": 1
+  },
+  {
+    "lesson": "Backups",
+    "question": "What is an incremental backup?",
+    "options": [
+      {
+        "text": "A type of Internet connection",
+        "is_correct": false
+      },
+      {
+        "text": "A backup of changes since a previous backup",
+        "is_correct": true
+      },
+      {
+        "text": "A complete reinstall of the operating system",
+        "is_correct": false
+      },
+      {
+        "text": "A method for deleting old documents",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: A backup of changes since a previous backup.",
+    "concept": 104,
+    "variant": 1
+  },
+  {
+    "lesson": "Backups",
+    "question": "Which backup arrangement is more resilient to ransomware?",
+    "options": [
+      {
+        "text": "Only files in the Downloads folder",
+        "is_correct": false
+      },
+      {
+        "text": "Only one copy on the infected computer",
+        "is_correct": false
+      },
+      {
+        "text": "A protected offline or immutable backup copy",
+        "is_correct": true
+      },
+      {
+        "text": "Only a continuously writable shared folder",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: A protected offline or immutable backup copy.",
+    "concept": 105,
+    "variant": 1
+  },
+  {
+    "lesson": "Personal data",
+    "question": "Which is an example of sensitive personal information?",
+    "options": [
+      {
+        "text": "A bank account number linked to a person",
+        "is_correct": true
+      },
+      {
+        "text": "A generic keyboard model",
+        "is_correct": false
+      },
+      {
+        "text": "A public weather forecast",
+        "is_correct": false
+      },
+      {
+        "text": "A random classroom wall color",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: A bank account number linked to a person.",
+    "concept": 101,
+    "variant": 1
+  },
+  {
+    "lesson": "Personal data",
+    "question": "What should you do before submitting identity details to an online form?",
+    "options": [
+      {
+        "text": "Submit every detail requested by any link",
+        "is_correct": false
+      },
+      {
+        "text": "Ignore the website address",
+        "is_correct": false
+      },
+      {
+        "text": "Post a copy of your ID in a public group",
+        "is_correct": false
+      },
+      {
+        "text": "Verify the service and why the information is required",
+        "is_correct": true
+      }
+    ],
+    "explanation": "Correct answer: Verify the service and why the information is required.",
+    "concept": 102,
+    "variant": 1
+  },
+  {
+    "lesson": "Personal data",
+    "question": "What is a data breach?",
+    "options": [
+      {
+        "text": "Creating a new folder",
+        "is_correct": false
+      },
+      {
+        "text": "Unauthorized access to or disclosure of protected information",
+        "is_correct": true
+      },
+      {
+        "text": "Changing a document font",
+        "is_correct": false
+      },
+      {
+        "text": "Updating a browser",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Unauthorized access to or disclosure of protected information.",
+    "concept": 103,
+    "variant": 1
+  },
+  {
+    "lesson": "Personal data",
+    "question": "Why should personal data not be shared casually in class groups?",
+    "options": [
+      {
+        "text": "Messages can never be forwarded",
+        "is_correct": false
+      },
+      {
+        "text": "Personal information has no security value",
+        "is_correct": false
+      },
+      {
+        "text": "It can be copied, misused or redistributed beyond the group",
+        "is_correct": true
+      },
+      {
+        "text": "Group chats are always permanently private",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: It can be copied, misused or redistributed beyond the group.",
+    "concept": 104,
+    "variant": 1
+  },
+  {
+    "lesson": "Personal data",
+    "question": "A service asks for your exact home address to download a public study note. What is reasonable?",
+    "options": [
+      {
+        "text": "Send an identity document as well",
+        "is_correct": false
+      },
+      {
+        "text": "Publish your address to verify the request",
+        "is_correct": false
+      },
+      {
+        "text": "Question whether the address is necessary before providing it",
+        "is_correct": true
+      },
+      {
+        "text": "Provide the address and all passwords immediately",
+        "is_correct": false
+      }
+    ],
+    "explanation": "Correct answer: Question whether the address is necessary before providing it.",
+    "concept": 105,
+    "variant": 1
+  }
+]

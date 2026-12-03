@@ -1,0 +1,52 @@
+"""Internal approval only; never releases a signed PDF."""
+import hmac
+from django.conf import settings
+from django.contrib.auth import get_user_model
+from django.core.exceptions import ValidationError
+from django.db import transaction
+from learning.models import InstitutionalDocument, InstitutionalDocumentAuthorization, StudentIdentity
+from .institutional_authorization import document_fingerprint
+from .institutional_offers import issue_offer
+from .institutional_confirmations import issue_confirmation
+from .institutional_identity_cards import issue_identity_card
+
+@transaction.atomic
+def approve_document(*, director, reference):
+    if getattr(settings, 'ACADEMY_DOCUMENT_APPROVAL_ENABLED', False) is not True:
+        raise ValidationError('Approval disabled.')
+    ids = getattr(settings, 'ACADEMY_DOCUMENT_DIRECTOR_USER_IDS', ())
+    actor = get_user_model().objects.select_for_update().filter(pk=getattr(director,'pk',None),is_active=True,is_superuser=True).first()
+    if not actor or actor.pk not in ids:
+        raise ValidationError('Director authorization required.')
+    doc = InstitutionalDocument.objects.select_for_update().filter(reference=reference,revoked_at__isnull=True).first()
+    if not doc or doc.kind not in ('OFR','ADM','IDC'):
+        raise ValidationError('Unsupported or unavailable document.')
+    app = doc.academy_application or doc.professional_application
+    division = 'ACADEMY' if doc.academy_application_id else 'PROFESSIONAL'
+    if not app or app.applicant_id != doc.owner_id or actor.pk == doc.owner_id:
+        raise ValidationError('Invalid ownership or self approval.')
+    owner = get_user_model().objects.select_for_update().get(pk=doc.owner_id)
+    s = doc.snapshot
+    if not isinstance(s,dict) or s.get('schema_version') != 1 or s.get('division') != division or s.get('application_reference') != str(app.reference) or s.get('signatory_role') != 'Director' or s.get('applicant_name') != (str(getattr(owner,'full_name','') or '').strip() or owner.get_username()):
+        raise ValidationError('Snapshot mismatch.')
+    if doc.kind in ('OFR','ADM'):
+        title = app.level.name if division == 'ACADEMY' else app.policy.course.title
+        mode = app.learning_mode if division == 'ACADEMY' else None
+        free = app.free_enrollment if division == 'ACADEMY' else False
+        if s.get('programme') != title or s.get('learning_mode') != mode or s.get('free_enrollment') is not free:
+            raise ValidationError('Programme snapshot mismatch.')
+    if doc.kind in ('ADM','IDC'):
+        if division != 'ACADEMY' or not StudentIdentity.objects.filter(user=owner,number=s.get('student_number')).exists():
+            raise ValidationError('Identity mismatch.')
+        if doc.kind == 'ADM' and (not app.enrollment_id or s.get('enrollment_id') != app.enrollment_id or s.get('enrolled_at') != app.enrollment.enrolled_at.isoformat()):
+            raise ValidationError('Enrollment snapshot mismatch.')
+    # Reuse existing eligibility services. Any unexpected new record rolls back.
+    service = {'OFR':issue_offer,'ADM':issue_confirmation,'IDC':issue_identity_card}[doc.kind]
+    eligible = service(user=owner,division=division,reference=app.reference)
+    if eligible.pk != doc.pk:
+        raise ValidationError('Eligibility record mismatch.')
+    digest = document_fingerprint(doc)
+    approval, created = InstitutionalDocumentAuthorization.objects.get_or_create(document=doc,defaults={'approved_by':actor,'fingerprint':digest})
+    if not hmac.compare_digest(approval.fingerprint,digest):
+        raise ValidationError('Approved record changed; institutional review required.')
+    return approval

@@ -1,0 +1,2039 @@
+[
+  {
+    "id": "keyboard_mastery",
+    "component": "KeyboardMasteryLab",
+    "title": "The Keyboard and Correct Typing Posture",
+    "kind": "keyboard",
+    "lesson": 1,
+    "lesson_id": 25,
+    "exercise_id": 26,
+    "description": "Build a practical digital artifact and complete the independent challenge.",
+    "guided": [
+      {
+        "key": "posture",
+        "value": "upright",
+        "label": "Choose upright posture with feet supported"
+      },
+      {
+        "key": "home",
+        "value": "ASDF JKL;",
+        "label": "Type the home row"
+      },
+      {
+        "key": "keys",
+        "value": "Shift",
+        "label": "Identify the capital-letter modifier"
+      },
+      {
+        "key": "shortcut",
+        "value": "Ctrl+C",
+        "label": "Identify the copy shortcut"
+      }
+    ],
+    "challenge": [
+      {
+        "key": "challenge",
+        "value": "The quick brown fox.",
+        "label": "Type the sentence with punctuation"
+      },
+      {
+        "key": "safety",
+        "value": "break",
+        "label": "Choose a regular stretch break"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Home row left hand?",
+        "options": {
+          "a": "ASDF",
+          "b": "QWER",
+          "c": "ZXCV"
+        },
+        "correct": "a",
+        "explanation": "The correct answer is ASDF. The alternatives (QWER, ZXCV) do not describe the requested concept."
+      },
+      {
+        "id": "q2",
+        "question": "Home row right hand?",
+        "options": {
+          "a": "UIOP",
+          "b": "NM,.",
+          "c": "JKL;"
+        },
+        "correct": "c",
+        "explanation": "The correct answer is JKL;. The alternatives (UIOP, NM,.) do not describe the requested concept."
+      },
+      {
+        "id": "q3",
+        "question": "Capital letter modifier?",
+        "options": {
+          "a": "Escape",
+          "b": "Shift",
+          "c": "Tab"
+        },
+        "correct": "b",
+        "explanation": "The correct answer is Shift. The alternatives (Escape, Tab) do not describe the requested concept."
+      },
+      {
+        "id": "q4",
+        "question": "Copy shortcut?",
+        "options": {
+          "a": "Ctrl+C",
+          "b": "Ctrl+V",
+          "c": "Ctrl+X"
+        },
+        "correct": "a",
+        "explanation": "The correct answer is Ctrl+C. The alternatives (Ctrl+V, Ctrl+X) do not describe the requested concept."
+      },
+      {
+        "id": "q5",
+        "question": "Safe posture?",
+        "options": {
+          "a": "Wrists bent sharply",
+          "b": "Screen on floor",
+          "c": "Feet supported"
+        },
+        "correct": "c",
+        "explanation": "The correct answer is Feet supported. The alternatives (Wrists bent sharply, Screen on floor) do not describe the requested concept."
+      },
+      {
+        "id": "q6",
+        "question": "Space between words?",
+        "options": {
+          "a": "Backspace",
+          "b": "Spacebar",
+          "c": "Enter"
+        },
+        "correct": "b",
+        "explanation": "The correct answer is Spacebar. The alternatives (Backspace, Enter) do not describe the requested concept."
+      },
+      {
+        "id": "q7",
+        "question": "Delete previous character?",
+        "options": {
+          "a": "Backspace",
+          "b": "Shift",
+          "c": "Caps Lock"
+        },
+        "correct": "a",
+        "explanation": "The correct answer is Backspace. The alternatives (Shift, Caps Lock) do not describe the requested concept."
+      },
+      {
+        "id": "q8",
+        "question": "New line?",
+        "options": {
+          "a": "Alt",
+          "b": "Ctrl",
+          "c": "Enter"
+        },
+        "correct": "c",
+        "explanation": "The correct answer is Enter. The alternatives (Alt, Ctrl) do not describe the requested concept."
+      },
+      {
+        "id": "q9",
+        "question": "Why take breaks?",
+        "options": {
+          "a": "Delete files",
+          "b": "Reduce strain",
+          "c": "Increase glare"
+        },
+        "correct": "b",
+        "explanation": "The correct answer is Reduce strain. The alternatives (Delete files, Increase glare) do not describe the requested concept."
+      },
+      {
+        "id": "q10",
+        "question": "Number keys enter?",
+        "options": {
+          "a": "Digits",
+          "b": "Folders",
+          "c": "Images"
+        },
+        "correct": "a",
+        "explanation": "The correct answer is Digits. The alternatives (Folders, Images) do not describe the requested concept."
+      }
+    ]
+  },
+  {
+    "id": "typing_accuracy",
+    "component": "TypingAccuracyLab",
+    "title": "Learning to Type Accurately",
+    "kind": "typing",
+    "lesson": 2,
+    "lesson_id": 26,
+    "exercise_id": 27,
+    "description": "Build a practical digital artifact and complete the independent challenge.",
+    "guided": [
+      {
+        "key": "line1",
+        "value": "asdf jkl;",
+        "label": "Type the home-row sequence"
+      },
+      {
+        "key": "line2",
+        "value": "The school has a computer lab.",
+        "label": "Type the sentence accurately"
+      },
+      {
+        "key": "line3",
+        "value": "I can type 123 words.",
+        "label": "Type letters, numbers and punctuation"
+      },
+      {
+        "key": "line4",
+        "value": "Practice makes progress.",
+        "label": "Type the final sentence"
+      }
+    ],
+    "challenge": [
+      {
+        "key": "challenge",
+        "value": "Digital skills help us learn, create and communicate.",
+        "label": "Transcribe the independent passage"
+      },
+      {
+        "key": "safety",
+        "value": "accuracy",
+        "label": "Prioritize accuracy before speed"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Accuracy measures?",
+        "options": {
+          "a": "Correct characters",
+          "b": "Screen size",
+          "c": "File size"
+        },
+        "correct": "a",
+        "explanation": "The correct answer is Correct characters. The alternatives (Screen size, File size) do not describe the requested concept."
+      },
+      {
+        "id": "q2",
+        "question": "WPM estimates?",
+        "options": {
+          "a": "Battery level",
+          "b": "Font size",
+          "c": "Typing speed"
+        },
+        "correct": "c",
+        "explanation": "The correct answer is Typing speed. The alternatives (Battery level, Font size) do not describe the requested concept."
+      },
+      {
+        "id": "q3",
+        "question": "First priority?",
+        "options": {
+          "a": "Loud keys",
+          "b": "Accuracy",
+          "c": "Maximum speed"
+        },
+        "correct": "b",
+        "explanation": "The correct answer is Accuracy. The alternatives (Loud keys, Maximum speed) do not describe the requested concept."
+      },
+      {
+        "id": "q4",
+        "question": "Fix previous character?",
+        "options": {
+          "a": "Backspace",
+          "b": "Tab",
+          "c": "Shift"
+        },
+        "correct": "a",
+        "explanation": "The correct answer is Backspace. The alternatives (Tab, Shift) do not describe the requested concept."
+      },
+      {
+        "id": "q5",
+        "question": "Home row helps?",
+        "options": {
+          "a": "Internet speed",
+          "b": "Printing",
+          "c": "Finger placement"
+        },
+        "correct": "c",
+        "explanation": "The correct answer is Finger placement. The alternatives (Internet speed, Printing) do not describe the requested concept."
+      },
+      {
+        "id": "q6",
+        "question": "Use both hands?",
+        "options": {
+          "a": "Save files",
+          "b": "Distribute typing work",
+          "c": "Disable keyboard"
+        },
+        "correct": "b",
+        "explanation": "The correct answer is Distribute typing work. The alternatives (Save files, Disable keyboard) do not describe the requested concept."
+      },
+      {
+        "id": "q7",
+        "question": "Practice should be?",
+        "options": {
+          "a": "Regular",
+          "b": "Only once",
+          "c": "Never"
+        },
+        "correct": "a",
+        "explanation": "The correct answer is Regular. The alternatives (Only once, Never) do not describe the requested concept."
+      },
+      {
+        "id": "q8",
+        "question": "Capital letter?",
+        "options": {
+          "a": "Space plus letter",
+          "b": "Escape plus letter",
+          "c": "Shift plus letter"
+        },
+        "correct": "c",
+        "explanation": "The correct answer is Shift plus letter. The alternatives (Space plus letter, Escape plus letter) do not describe the requested concept."
+      },
+      {
+        "id": "q9",
+        "question": "Punctuation matters?",
+        "options": {
+          "a": "Only in images",
+          "b": "Yes, for meaning",
+          "c": "Never"
+        },
+        "correct": "b",
+        "explanation": "The correct answer is Yes, for meaning. The alternatives (Only in images, Never) do not describe the requested concept."
+      },
+      {
+        "id": "q10",
+        "question": "When tired?",
+        "options": {
+          "a": "Take a break",
+          "b": "Force speed",
+          "c": "Ignore discomfort"
+        },
+        "correct": "a",
+        "explanation": "The correct answer is Take a break. The alternatives (Force speed, Ignore discomfort) do not describe the requested concept."
+      }
+    ]
+  },
+  {
+    "id": "document_creation",
+    "component": "DocumentCreationLab",
+    "title": "Creating and Saving a Document",
+    "kind": "document",
+    "lesson": 3,
+    "lesson_id": 27,
+    "exercise_id": 28,
+    "description": "Build a practical digital artifact and complete the independent challenge.",
+    "guided": [
+      {
+        "key": "title",
+        "value": "My School",
+        "label": "Enter the document title"
+      },
+      {
+        "key": "body",
+        "value": "My school helps me learn.",
+        "label": "Write the required sentence"
+      },
+      {
+        "key": "filename",
+        "value": "My School.txt",
+        "label": "Name the document"
+      },
+      {
+        "key": "saved",
+        "value": "yes",
+        "label": "Save the document"
+      }
+    ],
+    "challenge": [
+      {
+        "key": "challengeTitle",
+        "value": "Computer Lab",
+        "label": "Create a second document title"
+      },
+      {
+        "key": "challengeBody",
+        "value": "I use computers to learn.",
+        "label": "Write the second document sentence"
+      },
+      {
+        "key": "challengeFile",
+        "value": "Computer Lab.txt",
+        "label": "Save the second document"
+      },
+      {
+        "key": "challengeSaved",
+        "value": "yes",
+        "label": "Save the independent document"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Save means?",
+        "options": {
+          "a": "Store work for later",
+          "b": "Delete work",
+          "c": "Print work"
+        },
+        "correct": "a",
+        "explanation": "The correct answer is Store work for later. The alternatives (Delete work, Print work) do not describe the requested concept."
+      },
+      {
+        "id": "q2",
+        "question": "Text editor creates?",
+        "options": {
+          "a": "Hardware",
+          "b": "Networks",
+          "c": "Text documents"
+        },
+        "correct": "c",
+        "explanation": "The correct answer is Text documents. The alternatives (Hardware, Networks) do not describe the requested concept."
+      },
+      {
+        "id": "q3",
+        "question": "Filename identifies?",
+        "options": {
+          "a": "A monitor",
+          "b": "A file",
+          "c": "A keyboard"
+        },
+        "correct": "b",
+        "explanation": "The correct answer is A file. The alternatives (A monitor, A keyboard) do not describe the requested concept."
+      },
+      {
+        "id": "q4",
+        "question": "Open saved file to?",
+        "options": {
+          "a": "Continue editing",
+          "b": "Erase disk",
+          "c": "Turn off PC"
+        },
+        "correct": "a",
+        "explanation": "The correct answer is Continue editing. The alternatives (Erase disk, Turn off PC) do not describe the requested concept."
+      },
+      {
+        "id": "q5",
+        "question": "Ctrl+S usually?",
+        "options": {
+          "a": "Copy",
+          "b": "Paste",
+          "c": "Save"
+        },
+        "correct": "c",
+        "explanation": "The correct answer is Save. The alternatives (Copy, Paste) do not describe the requested concept."
+      },
+      {
+        "id": "q6",
+        "question": "Save As can?",
+        "options": {
+          "a": "Change internet",
+          "b": "Create another named copy",
+          "c": "Remove keyboard"
+        },
+        "correct": "b",
+        "explanation": "The correct answer is Create another named copy. The alternatives (Change internet, Remove keyboard) do not describe the requested concept."
+      },
+      {
+        "id": "q7",
+        "question": "Plain text extension?",
+        "options": {
+          "a": ".txt",
+          "b": ".jpg",
+          "c": ".mp3"
+        },
+        "correct": "a",
+        "explanation": "The correct answer is .txt. The alternatives (.jpg, .mp3) do not describe the requested concept."
+      },
+      {
+        "id": "q8",
+        "question": "Unsaved changes risk?",
+        "options": {
+          "a": "More storage automatically",
+          "b": "Faster typing",
+          "c": "Loss on closing"
+        },
+        "correct": "c",
+        "explanation": "The correct answer is Loss on closing. The alternatives (More storage automatically, Faster typing) do not describe the requested concept."
+      },
+      {
+        "id": "q9",
+        "question": "Document title should?",
+        "options": {
+          "a": "Always be blank",
+          "b": "Describe topic",
+          "c": "Be a password"
+        },
+        "correct": "b",
+        "explanation": "The correct answer is Describe topic. The alternatives (Always be blank, Be a password) do not describe the requested concept."
+      },
+      {
+        "id": "q10",
+        "question": "Where organize documents?",
+        "options": {
+          "a": "Folders",
+          "b": "CPU registers",
+          "c": "Monitor"
+        },
+        "correct": "a",
+        "explanation": "The correct answer is Folders. The alternatives (CPU registers, Monitor) do not describe the requested concept."
+      }
+    ]
+  },
+  {
+    "id": "document_publishing",
+    "component": "DocumentPublishingLab",
+    "title": "Formatting Text, Tables, Printing and PDF",
+    "kind": "document",
+    "lesson": 4,
+    "lesson_id": 28,
+    "exercise_id": 29,
+    "description": "Build a practical digital artifact and complete the independent challenge.",
+    "guided": [
+      {
+        "key": "title",
+        "value": "School Report",
+        "label": "Enter the report title"
+      },
+      {
+        "key": "body",
+        "value": "Our class uses computers.",
+        "label": "Write the report sentence"
+      },
+      {
+        "key": "bold",
+        "value": "yes",
+        "label": "Make the title bold"
+      },
+      {
+        "key": "align",
+        "value": "center",
+        "label": "Center the title"
+      },
+      {
+        "key": "table",
+        "value": "Item|Quantity\nBooks|5",
+        "label": "Insert the two-row table"
+      },
+      {
+        "key": "saved",
+        "value": "yes",
+        "label": "Save the report"
+      }
+    ],
+    "challenge": [
+      {
+        "key": "challengeTitle",
+        "value": "Lab Timetable",
+        "label": "Create a timetable title"
+      },
+      {
+        "key": "challengeBody",
+        "value": "Monday: Computer Studies.",
+        "label": "Write the timetable sentence"
+      },
+      {
+        "key": "challengeFile",
+        "value": "Lab Timetable.pdf",
+        "label": "Prepare a PDF with the required filename"
+      },
+      {
+        "key": "challengeSaved",
+        "value": "yes",
+        "label": "Save the independent document"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Bold changes?",
+        "options": {
+          "a": "Text weight",
+          "b": "File location",
+          "c": "Paper size"
+        },
+        "correct": "a",
+        "explanation": "The correct answer is Text weight. The alternatives (File location, Paper size) do not describe the requested concept."
+      },
+      {
+        "id": "q2",
+        "question": "Center alignment?",
+        "options": {
+          "a": "Deletes text",
+          "b": "Copies text",
+          "c": "Centers text"
+        },
+        "correct": "c",
+        "explanation": "The correct answer is Centers text. The alternatives (Deletes text, Copies text) do not describe the requested concept."
+      },
+      {
+        "id": "q3",
+        "question": "Table contains?",
+        "options": {
+          "a": "Passwords",
+          "b": "Rows and columns",
+          "c": "Only pictures"
+        },
+        "correct": "b",
+        "explanation": "The correct answer is Rows and columns. The alternatives (Passwords, Only pictures) do not describe the requested concept."
+      },
+      {
+        "id": "q4",
+        "question": "Print preview shows?",
+        "options": {
+          "a": "Expected page layout",
+          "b": "Network password",
+          "c": "CPU temperature"
+        },
+        "correct": "a",
+        "explanation": "The correct answer is Expected page layout. The alternatives (Network password, CPU temperature) do not describe the requested concept."
+      },
+      {
+        "id": "q5",
+        "question": "PDF useful for?",
+        "options": {
+          "a": "Typing speed",
+          "b": "Sound output",
+          "c": "Preserving layout"
+        },
+        "correct": "c",
+        "explanation": "The correct answer is Preserving layout. The alternatives (Typing speed, Sound output) do not describe the requested concept."
+      },
+      {
+        "id": "q6",
+        "question": "Heading helps?",
+        "options": {
+          "a": "Remove files",
+          "b": "Organize content",
+          "c": "Hide all text"
+        },
+        "correct": "b",
+        "explanation": "The correct answer is Organize content. The alternatives (Remove files, Hide all text) do not describe the requested concept."
+      },
+      {
+        "id": "q7",
+        "question": "Margins are?",
+        "options": {
+          "a": "Page edge spaces",
+          "b": "File extensions",
+          "c": "Keyboard keys"
+        },
+        "correct": "a",
+        "explanation": "The correct answer is Page edge spaces. The alternatives (File extensions, Keyboard keys) do not describe the requested concept."
+      },
+      {
+        "id": "q8",
+        "question": "Bullets help?",
+        "options": {
+          "a": "Encrypt files",
+          "b": "Install apps",
+          "c": "List items"
+        },
+        "correct": "c",
+        "explanation": "The correct answer is List items. The alternatives (Encrypt files, Install apps) do not describe the requested concept."
+      },
+      {
+        "id": "q9",
+        "question": "Portrait means?",
+        "options": {
+          "a": "No page",
+          "b": "Tall page",
+          "c": "Wide page"
+        },
+        "correct": "b",
+        "explanation": "The correct answer is Tall page. The alternatives (No page, Wide page) do not describe the requested concept."
+      },
+      {
+        "id": "q10",
+        "question": "Before printing?",
+        "options": {
+          "a": "Check preview",
+          "b": "Delete document",
+          "c": "Disable display"
+        },
+        "correct": "a",
+        "explanation": "The correct answer is Check preview. The alternatives (Delete document, Disable display) do not describe the requested concept."
+      }
+    ]
+  },
+  {
+    "id": "spreadsheet_intro",
+    "component": "SpreadsheetIntroLab",
+    "title": "Introduction to Spreadsheets",
+    "kind": "sheet",
+    "lesson": 5,
+    "lesson_id": 29,
+    "exercise_id": 30,
+    "description": "Build a practical digital artifact and complete the independent challenge.",
+    "guided": [
+      {
+        "key": "A1",
+        "value": "Name",
+        "label": "Enter Name in A1"
+      },
+      {
+        "key": "B1",
+        "value": "Score",
+        "label": "Enter Score in B1"
+      },
+      {
+        "key": "A2",
+        "value": "Amina",
+        "label": "Enter Amina in A2"
+      },
+      {
+        "key": "B2",
+        "value": "75",
+        "label": "Enter 75 in B2"
+      }
+    ],
+    "challenge": [
+      {
+        "key": "D1",
+        "value": "Item",
+        "label": "Enter Item in D1"
+      },
+      {
+        "key": "E1",
+        "value": "Count",
+        "label": "Enter Count in E1"
+      },
+      {
+        "key": "D2",
+        "value": "Pens",
+        "label": "Enter Pens in D2"
+      },
+      {
+        "key": "E2",
+        "value": "12",
+        "label": "Enter 12 in E2"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Cell is?",
+        "options": {
+          "a": "Row-column intersection",
+          "b": "Entire workbook",
+          "c": "Printer"
+        },
+        "correct": "a",
+        "explanation": "The correct answer is Row-column intersection. The alternatives (Entire workbook, Printer) do not describe the requested concept."
+      },
+      {
+        "id": "q2",
+        "question": "A1 means?",
+        "options": {
+          "a": "Row A column 1",
+          "b": "File A1",
+          "c": "Column A row 1"
+        },
+        "correct": "c",
+        "explanation": "The correct answer is Column A row 1. The alternatives (Row A column 1, File A1) do not describe the requested concept."
+      },
+      {
+        "id": "q3",
+        "question": "Rows run?",
+        "options": {
+          "a": "Diagonally",
+          "b": "Horizontally",
+          "c": "Vertically"
+        },
+        "correct": "b",
+        "explanation": "The correct answer is Horizontally. The alternatives (Diagonally, Vertically) do not describe the requested concept."
+      },
+      {
+        "id": "q4",
+        "question": "Columns run?",
+        "options": {
+          "a": "Vertically",
+          "b": "Horizontally",
+          "c": "In circles"
+        },
+        "correct": "a",
+        "explanation": "The correct answer is Vertically. The alternatives (Horizontally, In circles) do not describe the requested concept."
+      },
+      {
+        "id": "q5",
+        "question": "Worksheet is?",
+        "options": {
+          "a": "A keyboard",
+          "b": "A browser",
+          "c": "A grid of cells"
+        },
+        "correct": "c",
+        "explanation": "The correct answer is A grid of cells. The alternatives (A keyboard, A browser) do not describe the requested concept."
+      },
+      {
+        "id": "q6",
+        "question": "Workbook contains?",
+        "options": {
+          "a": "USB ports",
+          "b": "Worksheets",
+          "c": "Only images"
+        },
+        "correct": "b",
+        "explanation": "The correct answer is Worksheets. The alternatives (USB ports, Only images) do not describe the requested concept."
+      },
+      {
+        "id": "q7",
+        "question": "Range A1:B2 has?",
+        "options": {
+          "a": "Four cells",
+          "b": "Two cells",
+          "c": "One cell"
+        },
+        "correct": "a",
+        "explanation": "The correct answer is Four cells. The alternatives (Two cells, One cell) do not describe the requested concept."
+      },
+      {
+        "id": "q8",
+        "question": "Numbers can be?",
+        "options": {
+          "a": "Only printed",
+          "b": "Never edited",
+          "c": "Calculated"
+        },
+        "correct": "c",
+        "explanation": "The correct answer is Calculated. The alternatives (Only printed, Never edited) do not describe the requested concept."
+      },
+      {
+        "id": "q9",
+        "question": "Formula starts with?",
+        "options": {
+          "a": "#",
+          "b": "=",
+          "c": "@"
+        },
+        "correct": "b",
+        "explanation": "The correct answer is =. The alternatives (#, @) do not describe the requested concept."
+      },
+      {
+        "id": "q10",
+        "question": "Active cell is?",
+        "options": {
+          "a": "Selected cell",
+          "b": "All cells",
+          "c": "Deleted cell"
+        },
+        "correct": "a",
+        "explanation": "The correct answer is Selected cell. The alternatives (All cells, Deleted cell) do not describe the requested concept."
+      }
+    ]
+  },
+  {
+    "id": "spreadsheet_data",
+    "component": "SpreadsheetDataLab",
+    "title": "Entering and Organising Spreadsheet Data",
+    "kind": "sheet",
+    "lesson": 6,
+    "lesson_id": 30,
+    "exercise_id": 31,
+    "description": "Build a practical digital artifact and complete the independent challenge.",
+    "guided": [
+      {
+        "key": "A1",
+        "value": "Student",
+        "label": "Enter Student in A1"
+      },
+      {
+        "key": "B1",
+        "value": "Marks",
+        "label": "Enter Marks in B1"
+      },
+      {
+        "key": "A2",
+        "value": "Amina",
+        "label": "Enter Amina in A2"
+      },
+      {
+        "key": "B2",
+        "value": "75",
+        "label": "Enter 75 in B2"
+      },
+      {
+        "key": "A3",
+        "value": "David",
+        "label": "Enter David in A3"
+      },
+      {
+        "key": "B3",
+        "value": "68",
+        "label": "Enter 68 in B3"
+      }
+    ],
+    "challenge": [
+      {
+        "key": "D1",
+        "value": "Item",
+        "label": "Enter Item in D1"
+      },
+      {
+        "key": "E1",
+        "value": "Price",
+        "label": "Enter Price in E1"
+      },
+      {
+        "key": "D2",
+        "value": "Book",
+        "label": "Enter Book in D2"
+      },
+      {
+        "key": "E2",
+        "value": "500",
+        "label": "Enter 500 in E2"
+      },
+      {
+        "key": "D3",
+        "value": "Pen",
+        "label": "Enter Pen in D3"
+      },
+      {
+        "key": "E3",
+        "value": "100",
+        "label": "Enter 100 in E3"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Header row identifies?",
+        "options": {
+          "a": "Data fields",
+          "b": "Passwords",
+          "c": "Screen size"
+        },
+        "correct": "a",
+        "explanation": "The correct answer is Data fields. The alternatives (Passwords, Screen size) do not describe the requested concept."
+      },
+      {
+        "id": "q2",
+        "question": "Sort means?",
+        "options": {
+          "a": "Delete records",
+          "b": "Encrypt records",
+          "c": "Reorder records"
+        },
+        "correct": "c",
+        "explanation": "The correct answer is Reorder records. The alternatives (Delete records, Encrypt records) do not describe the requested concept."
+      },
+      {
+        "id": "q3",
+        "question": "Filter means?",
+        "options": {
+          "a": "Change hardware",
+          "b": "Show matching records",
+          "c": "Erase hidden rows"
+        },
+        "correct": "b",
+        "explanation": "The correct answer is Show matching records. The alternatives (Change hardware, Erase hidden rows) do not describe the requested concept."
+      },
+      {
+        "id": "q4",
+        "question": "Consistent data helps?",
+        "options": {
+          "a": "Accurate analysis",
+          "b": "Increase errors",
+          "c": "Hide values"
+        },
+        "correct": "a",
+        "explanation": "The correct answer is Accurate analysis. The alternatives (Increase errors, Hide values) do not describe the requested concept."
+      },
+      {
+        "id": "q5",
+        "question": "One record usually uses?",
+        "options": {
+          "a": "One workbook per letter",
+          "b": "One keyboard",
+          "c": "One row"
+        },
+        "correct": "c",
+        "explanation": "The correct answer is One row. The alternatives (One workbook per letter, One keyboard) do not describe the requested concept."
+      },
+      {
+        "id": "q6",
+        "question": "Numeric values should be?",
+        "options": {
+          "a": "Images",
+          "b": "Numbers",
+          "c": "Random words"
+        },
+        "correct": "b",
+        "explanation": "The correct answer is Numbers. The alternatives (Images, Random words) do not describe the requested concept."
+      },
+      {
+        "id": "q7",
+        "question": "Column width affects?",
+        "options": {
+          "a": "Visibility",
+          "b": "Actual numeric value",
+          "c": "Password"
+        },
+        "correct": "a",
+        "explanation": "The correct answer is Visibility. The alternatives (Actual numeric value, Password) do not describe the requested concept."
+      },
+      {
+        "id": "q8",
+        "question": "Sort whole table to?",
+        "options": {
+          "a": "Separate names from marks",
+          "b": "Delete headings",
+          "c": "Keep records together"
+        },
+        "correct": "c",
+        "explanation": "The correct answer is Keep records together. The alternatives (Separate names from marks, Delete headings) do not describe the requested concept."
+      },
+      {
+        "id": "q9",
+        "question": "Blank cells mean?",
+        "options": {
+          "a": "Always error",
+          "b": "Missing or empty data",
+          "c": "Always zero"
+        },
+        "correct": "b",
+        "explanation": "The correct answer is Missing or empty data. The alternatives (Always error, Always zero) do not describe the requested concept."
+      },
+      {
+        "id": "q10",
+        "question": "Save spreadsheet to?",
+        "options": {
+          "a": "Preserve data",
+          "b": "Delete formulas",
+          "c": "Close computer"
+        },
+        "correct": "a",
+        "explanation": "The correct answer is Preserve data. The alternatives (Delete formulas, Close computer) do not describe the requested concept."
+      }
+    ]
+  },
+  {
+    "id": "spreadsheet_formulas",
+    "component": "SpreadsheetFormulasLab",
+    "title": "Basic Formulas, Calculations and Charts",
+    "kind": "sheet",
+    "lesson": 7,
+    "lesson_id": 31,
+    "exercise_id": 32,
+    "description": "Build a practical digital artifact and complete the independent challenge.",
+    "guided": [
+      {
+        "key": "A1",
+        "value": "Student",
+        "label": "Enter Student in A1"
+      },
+      {
+        "key": "B1",
+        "value": "Score",
+        "label": "Enter Score in B1"
+      },
+      {
+        "key": "A2",
+        "value": "Amina",
+        "label": "Enter Amina in A2"
+      },
+      {
+        "key": "B2",
+        "value": "75",
+        "label": "Enter 75 in B2"
+      },
+      {
+        "key": "A3",
+        "value": "David",
+        "label": "Enter David in A3"
+      },
+      {
+        "key": "B3",
+        "value": "68",
+        "label": "Enter 68 in B3"
+      },
+      {
+        "key": "B4",
+        "value": "=SUM(B2:B3)",
+        "label": "Calculate total in B4"
+      },
+      {
+        "key": "B5",
+        "value": "=AVERAGE(B2:B3)",
+        "label": "Calculate average in B5"
+      }
+    ],
+    "challenge": [
+      {
+        "key": "D1",
+        "value": "Item",
+        "label": "Enter Item in D1"
+      },
+      {
+        "key": "E1",
+        "value": "Cost",
+        "label": "Enter Cost in E1"
+      },
+      {
+        "key": "D2",
+        "value": "Book",
+        "label": "Enter Book in D2"
+      },
+      {
+        "key": "E2",
+        "value": "500",
+        "label": "Enter 500 in E2"
+      },
+      {
+        "key": "D3",
+        "value": "Pen",
+        "label": "Enter Pen in D3"
+      },
+      {
+        "key": "E3",
+        "value": "100",
+        "label": "Enter 100 in E3"
+      },
+      {
+        "key": "E4",
+        "value": "=SUM(E2:E3)",
+        "label": "Calculate cost total in E4"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "SUM does?",
+        "options": {
+          "a": "Adds numbers",
+          "b": "Finds smallest",
+          "c": "Counts letters"
+        },
+        "correct": "a",
+        "explanation": "The correct answer is Adds numbers. The alternatives (Finds smallest, Counts letters) do not describe the requested concept."
+      },
+      {
+        "id": "q2",
+        "question": "AVERAGE does?",
+        "options": {
+          "a": "Adds text",
+          "b": "Deletes cells",
+          "c": "Finds arithmetic mean"
+        },
+        "correct": "c",
+        "explanation": "The correct answer is Finds arithmetic mean. The alternatives (Adds text, Deletes cells) do not describe the requested concept."
+      },
+      {
+        "id": "q3",
+        "question": "Formula begins?",
+        "options": {
+          "a": "!",
+          "b": "=",
+          "c": "?"
+        },
+        "correct": "b",
+        "explanation": "The correct answer is =. The alternatives (!, ?) do not describe the requested concept."
+      },
+      {
+        "id": "q4",
+        "question": "B2:B3 means?",
+        "options": {
+          "a": "Range of two cells",
+          "b": "Two files",
+          "c": "One worksheet"
+        },
+        "correct": "a",
+        "explanation": "The correct answer is Range of two cells. The alternatives (Two files, One worksheet) do not describe the requested concept."
+      },
+      {
+        "id": "q5",
+        "question": "Division by zero?",
+        "options": {
+          "a": "Always one",
+          "b": "Always zero",
+          "c": "Error"
+        },
+        "correct": "c",
+        "explanation": "The correct answer is Error. The alternatives (Always one, Always zero) do not describe the requested concept."
+      },
+      {
+        "id": "q6",
+        "question": "Chart helps?",
+        "options": {
+          "a": "Rename files",
+          "b": "Visualize data",
+          "c": "Encrypt data"
+        },
+        "correct": "b",
+        "explanation": "The correct answer is Visualize data. The alternatives (Rename files, Encrypt data) do not describe the requested concept."
+      },
+      {
+        "id": "q7",
+        "question": "MAX returns?",
+        "options": {
+          "a": "Largest value",
+          "b": "Smallest value",
+          "c": "Mean"
+        },
+        "correct": "a",
+        "explanation": "The correct answer is Largest value. The alternatives (Smallest value, Mean) do not describe the requested concept."
+      },
+      {
+        "id": "q8",
+        "question": "MIN returns?",
+        "options": {
+          "a": "Largest value",
+          "b": "Total",
+          "c": "Smallest value"
+        },
+        "correct": "c",
+        "explanation": "The correct answer is Smallest value. The alternatives (Largest value, Total) do not describe the requested concept."
+      },
+      {
+        "id": "q9",
+        "question": "COUNT counts?",
+        "options": {
+          "a": "Passwords",
+          "b": "Numeric values",
+          "c": "All images"
+        },
+        "correct": "b",
+        "explanation": "The correct answer is Numeric values. The alternatives (Passwords, All images) do not describe the requested concept."
+      },
+      {
+        "id": "q10",
+        "question": "Cell reference updates when?",
+        "options": {
+          "a": "Referenced value changes",
+          "b": "Monitor turns off",
+          "c": "File renamed"
+        },
+        "correct": "a",
+        "explanation": "The correct answer is Referenced value changes. The alternatives (Monitor turns off, File renamed) do not describe the requested concept."
+      }
+    ]
+  },
+  {
+    "id": "presentation_intro",
+    "component": "PresentationIntroLab",
+    "title": "Introduction to Presentations and Slides",
+    "kind": "slides",
+    "lesson": 8,
+    "lesson_id": 32,
+    "exercise_id": 33,
+    "description": "Build a practical digital artifact and complete the independent challenge.",
+    "guided": [
+      {
+        "key": "s1title",
+        "value": "My School",
+        "label": "Create slide 1 title"
+      },
+      {
+        "key": "s1body",
+        "value": "Welcome to my school.",
+        "label": "Add slide 1 text"
+      },
+      {
+        "key": "s2title",
+        "value": "Our Subjects",
+        "label": "Create slide 2 title"
+      },
+      {
+        "key": "s2body",
+        "value": "English and Mathematics",
+        "label": "Add slide 2 text"
+      }
+    ],
+    "challenge": [
+      {
+        "key": "s3title",
+        "value": "Computer Lab",
+        "label": "Create slide 3 title"
+      },
+      {
+        "key": "s3body",
+        "value": "We learn digital skills.",
+        "label": "Add slide 3 text"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Slide is?",
+        "options": {
+          "a": "One presentation page",
+          "b": "One spreadsheet cell",
+          "c": "One keyboard key"
+        },
+        "correct": "a",
+        "explanation": "The correct answer is One presentation page. The alternatives (One spreadsheet cell, One keyboard key) do not describe the requested concept."
+      },
+      {
+        "id": "q2",
+        "question": "Title slide introduces?",
+        "options": {
+          "a": "Password",
+          "b": "File extension",
+          "c": "Topic"
+        },
+        "correct": "c",
+        "explanation": "The correct answer is Topic. The alternatives (Password, File extension) do not describe the requested concept."
+      },
+      {
+        "id": "q3",
+        "question": "Slide order affects?",
+        "options": {
+          "a": "Disk size",
+          "b": "Story sequence",
+          "c": "CPU speed"
+        },
+        "correct": "b",
+        "explanation": "The correct answer is Story sequence. The alternatives (Disk size, CPU speed) do not describe the requested concept."
+      },
+      {
+        "id": "q4",
+        "question": "Presentation mode shows?",
+        "options": {
+          "a": "Slides to audience",
+          "b": "Only filenames",
+          "c": "System settings"
+        },
+        "correct": "a",
+        "explanation": "The correct answer is Slides to audience. The alternatives (Only filenames, System settings) do not describe the requested concept."
+      },
+      {
+        "id": "q5",
+        "question": "Layout controls?",
+        "options": {
+          "a": "Network access",
+          "b": "File permissions",
+          "c": "Arrangement of content"
+        },
+        "correct": "c",
+        "explanation": "The correct answer is Arrangement of content. The alternatives (Network access, File permissions) do not describe the requested concept."
+      },
+      {
+        "id": "q6",
+        "question": "Good slide text?",
+        "options": {
+          "a": "Unrelated",
+          "b": "Concise",
+          "c": "Very tiny"
+        },
+        "correct": "b",
+        "explanation": "The correct answer is Concise. The alternatives (Unrelated, Very tiny) do not describe the requested concept."
+      },
+      {
+        "id": "q7",
+        "question": "Save presentation to?",
+        "options": {
+          "a": "Keep work",
+          "b": "Erase slides",
+          "c": "Mute sound"
+        },
+        "correct": "a",
+        "explanation": "The correct answer is Keep work. The alternatives (Erase slides, Mute sound) do not describe the requested concept."
+      },
+      {
+        "id": "q8",
+        "question": "Thumbnail is?",
+        "options": {
+          "a": "Full keyboard",
+          "b": "Audio file",
+          "c": "Small slide preview"
+        },
+        "correct": "c",
+        "explanation": "The correct answer is Small slide preview. The alternatives (Full keyboard, Audio file) do not describe the requested concept."
+      },
+      {
+        "id": "q9",
+        "question": "New slide adds?",
+        "options": {
+          "a": "New password",
+          "b": "Another page",
+          "c": "New computer"
+        },
+        "correct": "b",
+        "explanation": "The correct answer is Another page. The alternatives (New password, New computer) do not describe the requested concept."
+      },
+      {
+        "id": "q10",
+        "question": "Conclusion should?",
+        "options": {
+          "a": "Summarize key idea",
+          "b": "Introduce unrelated topic",
+          "c": "Hide message"
+        },
+        "correct": "a",
+        "explanation": "The correct answer is Summarize key idea. The alternatives (Introduce unrelated topic, Hide message) do not describe the requested concept."
+      }
+    ]
+  },
+  {
+    "id": "presentation_design",
+    "component": "PresentationDesignLab",
+    "title": "Designing Slides and Inserting Images",
+    "kind": "slides",
+    "lesson": 9,
+    "lesson_id": 33,
+    "exercise_id": 34,
+    "description": "Build a practical digital artifact and complete the independent challenge.",
+    "guided": [
+      {
+        "key": "s1title",
+        "value": "Healthy Living",
+        "label": "Create title slide"
+      },
+      {
+        "key": "s1body",
+        "value": "Eat well and exercise.",
+        "label": "Add concise slide text"
+      },
+      {
+        "key": "s1theme",
+        "value": "forest",
+        "label": "Apply forest theme"
+      },
+      {
+        "key": "s1image",
+        "value": "tree",
+        "label": "Insert tree illustration"
+      }
+    ],
+    "challenge": [
+      {
+        "key": "s2title",
+        "value": "Clean Water",
+        "label": "Create second slide"
+      },
+      {
+        "key": "s2body",
+        "value": "Drink safe water.",
+        "label": "Add second slide text"
+      },
+      {
+        "key": "s2theme",
+        "value": "ocean",
+        "label": "Apply ocean theme"
+      },
+      {
+        "key": "s2image",
+        "value": "water",
+        "label": "Insert water illustration"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Contrast improves?",
+        "options": {
+          "a": "Readability",
+          "b": "File size always",
+          "c": "Typing speed"
+        },
+        "correct": "a",
+        "explanation": "The correct answer is Readability. The alternatives (File size always, Typing speed) do not describe the requested concept."
+      },
+      {
+        "id": "q2",
+        "question": "Relevant image helps?",
+        "options": {
+          "a": "Hide text",
+          "b": "Delete slide",
+          "c": "Explain message"
+        },
+        "correct": "c",
+        "explanation": "The correct answer is Explain message. The alternatives (Hide text, Delete slide) do not describe the requested concept."
+      },
+      {
+        "id": "q3",
+        "question": "Theme controls?",
+        "options": {
+          "a": "Password",
+          "b": "Visual style",
+          "c": "Internet speed"
+        },
+        "correct": "b",
+        "explanation": "The correct answer is Visual style. The alternatives (Password, Internet speed) do not describe the requested concept."
+      },
+      {
+        "id": "q4",
+        "question": "Text size should?",
+        "options": {
+          "a": "Be readable",
+          "b": "Be tiny",
+          "c": "Be invisible"
+        },
+        "correct": "a",
+        "explanation": "The correct answer is Be readable. The alternatives (Be tiny, Be invisible) do not describe the requested concept."
+      },
+      {
+        "id": "q5",
+        "question": "Alignment helps?",
+        "options": {
+          "a": "Delete images",
+          "b": "Encrypt slides",
+          "c": "Organize elements"
+        },
+        "correct": "c",
+        "explanation": "The correct answer is Organize elements. The alternatives (Delete images, Encrypt slides) do not describe the requested concept."
+      },
+      {
+        "id": "q6",
+        "question": "Too many effects can?",
+        "options": {
+          "a": "Save storage always",
+          "b": "Distract audience",
+          "c": "Improve every slide"
+        },
+        "correct": "b",
+        "explanation": "The correct answer is Distract audience. The alternatives (Save storage always, Improve every slide) do not describe the requested concept."
+      },
+      {
+        "id": "q7",
+        "question": "Image credit matters?",
+        "options": {
+          "a": "Respect creators",
+          "b": "Change resolution",
+          "c": "Disable sound"
+        },
+        "correct": "a",
+        "explanation": "The correct answer is Respect creators. The alternatives (Change resolution, Disable sound) do not describe the requested concept."
+      },
+      {
+        "id": "q8",
+        "question": "Consistent design helps?",
+        "options": {
+          "a": "Randomness",
+          "b": "Data loss",
+          "c": "Coherence"
+        },
+        "correct": "c",
+        "explanation": "The correct answer is Coherence. The alternatives (Randomness, Data loss) do not describe the requested concept."
+      },
+      {
+        "id": "q9",
+        "question": "White space helps?",
+        "options": {
+          "a": "Hide titles",
+          "b": "Separate content",
+          "c": "Remove files"
+        },
+        "correct": "b",
+        "explanation": "The correct answer is Separate content. The alternatives (Hide titles, Remove files) do not describe the requested concept."
+      },
+      {
+        "id": "q10",
+        "question": "Before presenting?",
+        "options": {
+          "a": "Check readability",
+          "b": "Delete slides",
+          "c": "Turn off display"
+        },
+        "correct": "a",
+        "explanation": "The correct answer is Check readability. The alternatives (Delete slides, Turn off display) do not describe the requested concept."
+      }
+    ]
+  },
+  {
+    "id": "presentation_delivery",
+    "component": "PresentationDeliveryLab",
+    "title": "Presenting and Explaining Your Work",
+    "kind": "slides",
+    "lesson": 10,
+    "lesson_id": 34,
+    "exercise_id": 35,
+    "description": "Build a practical digital artifact and complete the independent challenge.",
+    "guided": [
+      {
+        "key": "s1title",
+        "value": "Digital Skills",
+        "label": "Create opening slide"
+      },
+      {
+        "key": "s1body",
+        "value": "Computers help us learn.",
+        "label": "Add opening message"
+      },
+      {
+        "key": "s1notes",
+        "value": "Introduce the topic.",
+        "label": "Write opening speaker notes"
+      },
+      {
+        "key": "s2title",
+        "value": "Conclusion",
+        "label": "Create closing slide"
+      },
+      {
+        "key": "s2body",
+        "value": "Practice every day.",
+        "label": "Add closing message"
+      },
+      {
+        "key": "s2notes",
+        "value": "Invite questions.",
+        "label": "Write closing notes"
+      }
+    ],
+    "challenge": [
+      {
+        "key": "s3title",
+        "value": "Questions",
+        "label": "Create question slide"
+      },
+      {
+        "key": "s3body",
+        "value": "What did you learn?",
+        "label": "Add audience question"
+      },
+      {
+        "key": "s3notes",
+        "value": "Listen to the audience.",
+        "label": "Prepare response notes"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Speaker notes help?",
+        "options": {
+          "a": "Remember key points",
+          "b": "Replace audience",
+          "c": "Delete slides"
+        },
+        "correct": "a",
+        "explanation": "The correct answer is Remember key points. The alternatives (Replace audience, Delete slides) do not describe the requested concept."
+      },
+      {
+        "id": "q2",
+        "question": "Rehearsal helps?",
+        "options": {
+          "a": "Erase content",
+          "b": "Disable keyboard",
+          "c": "Improve delivery"
+        },
+        "correct": "c",
+        "explanation": "The correct answer is Improve delivery. The alternatives (Erase content, Disable keyboard) do not describe the requested concept."
+      },
+      {
+        "id": "q3",
+        "question": "Speak clearly to?",
+        "options": {
+          "a": "Hide information",
+          "b": "Help audience understand",
+          "c": "Increase file size"
+        },
+        "correct": "b",
+        "explanation": "The correct answer is Help audience understand. The alternatives (Hide information, Increase file size) do not describe the requested concept."
+      },
+      {
+        "id": "q4",
+        "question": "Eye contact helps?",
+        "options": {
+          "a": "Engage audience",
+          "b": "Change theme",
+          "c": "Save file"
+        },
+        "correct": "a",
+        "explanation": "The correct answer is Engage audience. The alternatives (Change theme, Save file) do not describe the requested concept."
+      },
+      {
+        "id": "q5",
+        "question": "Conclusion should?",
+        "options": {
+          "a": "Add random facts",
+          "b": "Hide topic",
+          "c": "Summarize"
+        },
+        "correct": "c",
+        "explanation": "The correct answer is Summarize. The alternatives (Add random facts, Hide topic) do not describe the requested concept."
+      },
+      {
+        "id": "q6",
+        "question": "Questions should be?",
+        "options": {
+          "a": "Deleted",
+          "b": "Listened to",
+          "c": "Ignored always"
+        },
+        "correct": "b",
+        "explanation": "The correct answer is Listened to. The alternatives (Deleted, Ignored always) do not describe the requested concept."
+      },
+      {
+        "id": "q7",
+        "question": "Presenter should avoid?",
+        "options": {
+          "a": "Reading every word",
+          "b": "Practicing",
+          "c": "Explaining"
+        },
+        "correct": "a",
+        "explanation": "The correct answer is Reading every word. The alternatives (Practicing, Explaining) do not describe the requested concept."
+      },
+      {
+        "id": "q8",
+        "question": "Timing helps?",
+        "options": {
+          "a": "Change password",
+          "b": "Print slides",
+          "c": "Stay within limit"
+        },
+        "correct": "c",
+        "explanation": "The correct answer is Stay within limit. The alternatives (Change password, Print slides) do not describe the requested concept."
+      },
+      {
+        "id": "q9",
+        "question": "If unsure of answer?",
+        "options": {
+          "a": "Ignore audience",
+          "b": "Acknowledge uncertainty",
+          "c": "Invent answer"
+        },
+        "correct": "b",
+        "explanation": "The correct answer is Acknowledge uncertainty. The alternatives (Ignore audience, Invent answer) do not describe the requested concept."
+      },
+      {
+        "id": "q10",
+        "question": "Slide transitions should?",
+        "options": {
+          "a": "Support flow",
+          "b": "Distract",
+          "c": "Replace explanation"
+        },
+        "correct": "a",
+        "explanation": "The correct answer is Support flow. The alternatives (Distract, Replace explanation) do not describe the requested concept."
+      }
+    ]
+  },
+  {
+    "id": "web_email",
+    "component": "WebEmailLab",
+    "title": "Using a Web Browser, Search and Email",
+    "kind": "web",
+    "lesson": 11,
+    "lesson_id": 35,
+    "exercise_id": 36,
+    "description": "Build a practical digital artifact and complete the independent challenge.",
+    "guided": [
+      {
+        "key": "query",
+        "value": "computer safety",
+        "label": "Search the fictional web for computer safety"
+      },
+      {
+        "key": "source",
+        "value": "school.example",
+        "label": "Select the school source"
+      },
+      {
+        "key": "recipient",
+        "value": "teacher@school.example",
+        "label": "Address the fictional email"
+      },
+      {
+        "key": "subject",
+        "value": "Computer Safety",
+        "label": "Write a subject"
+      },
+      {
+        "key": "message",
+        "value": "I learned to protect my password.",
+        "label": "Write the email message"
+      }
+    ],
+    "challenge": [
+      {
+        "key": "challengeQuery",
+        "value": "digital citizenship",
+        "label": "Search for digital citizenship"
+      },
+      {
+        "key": "challengeSource",
+        "value": "library.example",
+        "label": "Choose the library source"
+      },
+      {
+        "key": "challengeDecision",
+        "value": "report",
+        "label": "Report the suspicious message"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Browser is used to?",
+        "options": {
+          "a": "View websites",
+          "b": "Format disk",
+          "c": "Type only offline"
+        },
+        "correct": "a",
+        "explanation": "The correct answer is View websites. The alternatives (Format disk, Type only offline) do not describe the requested concept."
+      },
+      {
+        "id": "q2",
+        "question": "Search keywords should?",
+        "options": {
+          "a": "Be passwords",
+          "b": "Be random",
+          "c": "Describe topic"
+        },
+        "correct": "c",
+        "explanation": "The correct answer is Describe topic. The alternatives (Be passwords, Be random) do not describe the requested concept."
+      },
+      {
+        "id": "q3",
+        "question": "Reliable source?",
+        "options": {
+          "a": "Trust all ads",
+          "b": "Check author and evidence",
+          "c": "Trust first result always"
+        },
+        "correct": "b",
+        "explanation": "The correct answer is Check author and evidence. The alternatives (Trust all ads, Trust first result always) do not describe the requested concept."
+      },
+      {
+        "id": "q4",
+        "question": "Email subject should?",
+        "options": {
+          "a": "Describe message",
+          "b": "Contain password",
+          "c": "Always blank"
+        },
+        "correct": "a",
+        "explanation": "The correct answer is Describe message. The alternatives (Contain password, Always blank) do not describe the requested concept."
+      },
+      {
+        "id": "q5",
+        "question": "Attachment is?",
+        "options": {
+          "a": "Keyboard shortcut",
+          "b": "Web address only",
+          "c": "File sent with message"
+        },
+        "correct": "c",
+        "explanation": "The correct answer is File sent with message. The alternatives (Keyboard shortcut, Web address only) do not describe the requested concept."
+      },
+      {
+        "id": "q6",
+        "question": "Suspicious email?",
+        "options": {
+          "a": "Send password",
+          "b": "Report without opening",
+          "c": "Run attachment"
+        },
+        "correct": "b",
+        "explanation": "The correct answer is Report without opening. The alternatives (Send password, Run attachment) do not describe the requested concept."
+      },
+      {
+        "id": "q7",
+        "question": "HTTPS indicates?",
+        "options": {
+          "a": "Encrypted connection",
+          "b": "Guaranteed truthful site",
+          "c": "No internet"
+        },
+        "correct": "a",
+        "explanation": "The correct answer is Encrypted connection. The alternatives (Guaranteed truthful site, No internet) do not describe the requested concept."
+      },
+      {
+        "id": "q8",
+        "question": "Recipient field?",
+        "options": {
+          "a": "File size",
+          "b": "Font name",
+          "c": "Email address"
+        },
+        "correct": "c",
+        "explanation": "The correct answer is Email address. The alternatives (File size, Font name) do not describe the requested concept."
+      },
+      {
+        "id": "q9",
+        "question": "Back button?",
+        "options": {
+          "a": "Send email",
+          "b": "Previous page",
+          "c": "Delete browser"
+        },
+        "correct": "b",
+        "explanation": "The correct answer is Previous page. The alternatives (Send email, Delete browser) do not describe the requested concept."
+      },
+      {
+        "id": "q10",
+        "question": "Before sending?",
+        "options": {
+          "a": "Review recipient and content",
+          "b": "Share password",
+          "c": "Ignore errors"
+        },
+        "correct": "a",
+        "explanation": "The correct answer is Review recipient and content. The alternatives (Share password, Ignore errors) do not describe the requested concept."
+      }
+    ]
+  },
+  {
+    "id": "digital_project",
+    "component": "DigitalProjectLab",
+    "title": "Screenshots, Sharing Files and Digital Responsibility",
+    "kind": "project",
+    "lesson": 12,
+    "lesson_id": 36,
+    "exercise_id": 37,
+    "description": "Build a practical digital artifact and complete the independent challenge.",
+    "guided": [
+      {
+        "key": "title",
+        "value": "Digital Skills Project",
+        "label": "Name the project"
+      },
+      {
+        "key": "capture",
+        "value": "window",
+        "label": "Choose window-only capture"
+      },
+      {
+        "key": "privacy",
+        "value": "redacted",
+        "label": "Remove fictional private information"
+      },
+      {
+        "key": "filename",
+        "value": "Project.png",
+        "label": "Name the screenshot"
+      },
+      {
+        "key": "permission",
+        "value": "view",
+        "label": "Choose view-only sharing"
+      }
+    ],
+    "challenge": [
+      {
+        "key": "challengeTitle",
+        "value": "My Portfolio",
+        "label": "Name the portfolio"
+      },
+      {
+        "key": "challengeFile",
+        "value": "Portfolio.pdf",
+        "label": "Name the portfolio file"
+      },
+      {
+        "key": "challengePermission",
+        "value": "restricted",
+        "label": "Choose restricted access"
+      },
+      {
+        "key": "challengeDecision",
+        "value": "credit",
+        "label": "Credit the source"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Screenshot captures?",
+        "options": {
+          "a": "Screen content",
+          "b": "Physical keyboard",
+          "c": "Internet speed"
+        },
+        "correct": "a",
+        "explanation": "The correct answer is Screen content. The alternatives (Physical keyboard, Internet speed) do not describe the requested concept."
+      },
+      {
+        "id": "q2",
+        "question": "Crop helps?",
+        "options": {
+          "a": "Encrypt all data",
+          "b": "Change password",
+          "c": "Remove unnecessary area"
+        },
+        "correct": "c",
+        "explanation": "The correct answer is Remove unnecessary area. The alternatives (Encrypt all data, Change password) do not describe the requested concept."
+      },
+      {
+        "id": "q3",
+        "question": "Private information?",
+        "options": {
+          "a": "Send to strangers",
+          "b": "Remove before sharing",
+          "c": "Publish everywhere"
+        },
+        "correct": "b",
+        "explanation": "The correct answer is Remove before sharing. The alternatives (Send to strangers, Publish everywhere) do not describe the requested concept."
+      },
+      {
+        "id": "q4",
+        "question": "View permission allows?",
+        "options": {
+          "a": "Read without editing",
+          "b": "Edit all files",
+          "c": "Delete account"
+        },
+        "correct": "a",
+        "explanation": "The correct answer is Read without editing. The alternatives (Edit all files, Delete account) do not describe the requested concept."
+      },
+      {
+        "id": "q5",
+        "question": "Restricted sharing?",
+        "options": {
+          "a": "Everyone automatically",
+          "b": "No file exists",
+          "c": "Selected people only"
+        },
+        "correct": "c",
+        "explanation": "The correct answer is Selected people only. The alternatives (Everyone automatically, No file exists) do not describe the requested concept."
+      },
+      {
+        "id": "q6",
+        "question": "Credit sources to?",
+        "options": {
+          "a": "Increase speed",
+          "b": "Respect creators",
+          "c": "Hide ownership"
+        },
+        "correct": "b",
+        "explanation": "The correct answer is Respect creators. The alternatives (Increase speed, Hide ownership) do not describe the requested concept."
+      },
+      {
+        "id": "q7",
+        "question": "Before sharing?",
+        "options": {
+          "a": "Check recipient and permissions",
+          "b": "Ignore privacy",
+          "c": "Share credentials"
+        },
+        "correct": "a",
+        "explanation": "The correct answer is Check recipient and permissions. The alternatives (Ignore privacy, Share credentials) do not describe the requested concept."
+      },
+      {
+        "id": "q8",
+        "question": "Portfolio contains?",
+        "options": {
+          "a": "Passwords",
+          "b": "Malware",
+          "c": "Examples of work"
+        },
+        "correct": "c",
+        "explanation": "The correct answer is Examples of work. The alternatives (Passwords, Malware) do not describe the requested concept."
+      },
+      {
+        "id": "q9",
+        "question": "Digital responsibility includes?",
+        "options": {
+          "a": "Copying without credit",
+          "b": "Respect and safety",
+          "c": "Harassment"
+        },
+        "correct": "b",
+        "explanation": "The correct answer is Respect and safety. The alternatives (Copying without credit, Harassment) do not describe the requested concept."
+      },
+      {
+        "id": "q10",
+        "question": "File name should?",
+        "options": {
+          "a": "Describe content",
+          "b": "Reveal password",
+          "c": "Be misleading"
+        },
+        "correct": "a",
+        "explanation": "The correct answer is Describe content. The alternatives (Reveal password, Be misleading) do not describe the requested concept."
+      }
+    ]
+  }
+]

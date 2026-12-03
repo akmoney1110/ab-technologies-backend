@@ -1,0 +1,60 @@
+import base64
+from html import escape
+from urllib.parse import urlsplit
+from django.conf import settings
+from django.contrib.auth import get_user_model
+from django.core.exceptions import ValidationError
+from django.db import transaction
+from learning.models import AdmissionWelcomeDelivery
+from .institutional_confirmations import issue_confirmation
+from .institutional_approval import approve_document
+from .institutional_official_pdf import render_authorized_pdf
+from .institutional_private_assets import private_assets
+
+
+def process(delivery_id):
+    if not getattr(settings, 'ACADEMY_WELCOME_ENABLED', False):
+        raise ValidationError('Welcome delivery disabled.')
+    director_id = getattr(settings, 'ACADEMY_WELCOME_DIRECTOR_ID', None)
+    if not director_id or director_id not in settings.ACADEMY_DOCUMENT_DIRECTOR_USER_IDS:
+        raise ValidationError('Explicit automatic Director authorization required.')
+    director = get_user_model().objects.get(pk=director_id, is_active=True, is_superuser=True)
+    url = getattr(settings, 'ACADEMY_WELCOME_DASHBOARD_URL', '')
+    parsed = urlsplit(url)
+    if parsed.scheme != 'https' or not parsed.hostname or parsed.username or parsed.password:
+        raise ValidationError('Configure HTTPS dashboard URL.')
+    private_assets('ACADEMY')
+    with transaction.atomic():
+        d = AdmissionWelcomeDelivery.objects.select_for_update().get(pk=delivery_id)
+        if d.state != 'PENDING':
+            return d.state
+        d.state = 'PREPARING'; d.attempts += 1
+        d.save()
+    try:
+        app = d.application; user = app.applicant
+        if not user.is_active or not user.email or not user.is_email_verified:
+            raise ValidationError('Verified student email required.')
+        doc = issue_confirmation(user=user, division='ACADEMY', reference=app.reference)
+        approve_document(director=director, reference=doc.reference)
+        pdf, digest = render_authorized_pdf(director=director, reference=doc.reference)
+        name = doc.snapshot['applicant_name']; programme = doc.snapshot['programme']
+        mode = app.learning_mode.replace('_', ' ').title()
+        html = f"""<div style="max-width:600px;margin:auto;font-family:Arial;color:#10254C;border:1px solid #ddd"><div style="background:#10254C;color:white;padding:28px;border-bottom:4px solid #C4A265"><h2>First Tech Academy</h2>OFFICE OF ADMISSIONS</div><div style="padding:28px"><h2>Welcome to First Tech Academy</h2><p>Dear {escape(name)},</p><p>Congratulations! Your admission is confirmed and your enrollment is active.</p><p><b>Programme:</b> {escape(programme)}<br><b>Learning mode:</b> {escape(mode)}<br><b>Admission reference:</b> {escape(doc.number)}</p><p>Your official admission letter is attached. Academic and financial policies continue to apply.</p><p><a style="background:#10254C;color:white;padding:12px;text-decoration:none" href="{escape(url, quote=True)}">Open Academy Dashboard</a></p><p>Office of the Director<br>First Tech Academy</p></div></div>"""
+        import mailchimp_transactional as Mailchimp
+        client = Mailchimp.Client(settings.MAILCHIMP_API_KEY)
+        message = dict(from_email=settings.MAILCHIMP_FROM_EMAIL, from_name='First Tech Academy', subject='Welcome to First Tech Academy - Admission confirmed', to=[{'email':user.email,'type':'to'}], html=html, text=f'Dear {name}, your admission to {programme} is confirmed. Your official admission letter is attached. Dashboard: {url}', track_opens=False, track_clicks=False, attachments=[{'type':'application/pdf','name':doc.number+'.pdf','content':base64.b64encode(pdf).decode('ascii')}])
+    except Exception as exc:
+        AdmissionWelcomeDelivery.objects.filter(pk=d.pk,state='PREPARING').update(state='FAILED',error=type(exc).__name__)
+        raise
+    # Never automatically resend after an ambiguous provider request.
+    if not AdmissionWelcomeDelivery.objects.filter(pk=d.pk,state='PREPARING').update(state='SENDING'):
+        return 'REVIEW'
+    try:
+        result = client.messages.send({'message':message})
+        row = result[0]
+        state = 'ACCEPTED' if row.get('status') in ('sent','queued','scheduled') else 'REVIEW'
+        AdmissionWelcomeDelivery.objects.filter(pk=d.pk,state='SENDING').update(state=state,provider_id=str(row.get('_id') or '')[:128],error='')
+        return state
+    except Exception:
+        AdmissionWelcomeDelivery.objects.filter(pk=d.pk,state='SENDING').update(state='REVIEW',error='Provider outcome uncertain')
+        raise

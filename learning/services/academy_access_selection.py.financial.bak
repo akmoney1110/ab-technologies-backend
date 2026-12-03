@@ -1,0 +1,24 @@
+from rest_framework.exceptions import PermissionDenied
+from learning.services.academy_access import authorized_enrollment
+
+def require(enrollment, user, purpose):
+    return authorized_enrollment(user=user, enrollment_id=enrollment.pk, organization_id=enrollment.organization_id, level_id=enrollment.level_id, curriculum_id=enrollment.curriculum_id, purpose=purpose)
+
+def allowed(queryset, user, purpose):
+    result = []
+    for enrollment in queryset:
+        try:
+            require(enrollment, user, purpose)
+        except PermissionDenied:
+            continue
+        result.append(enrollment)
+    return result
+
+def first(queryset, user, purpose):
+    for enrollment in queryset:
+        try:
+            require(enrollment, user, purpose)
+        except PermissionDenied:
+            continue
+        return enrollment
+    return None

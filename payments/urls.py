@@ -1,6 +1,7 @@
 # payments/urls.py
 
 from django.urls import path
+from .webhook_router import unified_paystack_webhook
 
 from .views import (
     ClientProposalPaymentsView,
@@ -73,7 +74,7 @@ urlpatterns = [
     ),
     path(
         "webhooks/paystack/",
-        PaystackWebhookView.as_view(),
+        unified_paystack_webhook,
         name="paystack-webhook",
     ),
     

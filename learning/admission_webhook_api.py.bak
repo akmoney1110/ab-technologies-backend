@@ -1,0 +1,39 @@
+import hashlib, hmac, json, os, base64
+from django.http import JsonResponse
+from django.views.decorators.csrf import csrf_exempt
+from django.views.decorators.http import require_POST
+from django.core.exceptions import ValidationError
+from learning.admission_billing_models import AcademyPaymentTransaction as Payment
+from learning.services.admission_gateway import config, verify
+
+@csrf_exempt
+@require_POST
+def payment_webhook(request, provider):
+    if provider not in ('paystack','flutterwave'):
+        return JsonResponse({'error':'Unsupported provider'},status=404)
+    raw=request.body
+    if len(raw)>262144: return JsonResponse({'error':'Too large'},status=413)
+    try:
+        event=json.loads(raw)
+        data=event['data']
+        ref=data['reference' if provider=='paystack' else 'tx_ref']
+        if not isinstance(ref,str): raise ValueError()
+    except (ValueError,TypeError,KeyError):
+        return JsonResponse({'error':'Invalid event'},status=400)
+    p=Payment.objects.select_related('invoice__application__applicant').filter(checkout_reference=ref,provider=provider.upper()).first()
+    if not p: return JsonResponse({'accepted':True})
+    try:
+        if provider=='paystack':
+            expected=hmac.new(config('PAYSTACK',p.environment).encode(),raw,hashlib.sha512).hexdigest()
+            valid=hmac.compare_digest(request.headers.get('X-Paystack-Signature',''),expected)
+        else:
+            secret=os.getenv('FLUTTERWAVE_'+p.environment+'_WEBHOOK_SECRET','')
+            expected=base64.b64encode(hmac.new(secret.encode(),raw,hashlib.sha256).digest()).decode()
+            valid=bool(secret) and hmac.compare_digest(request.headers.get('flutterwave-signature',''),expected)
+        if not valid: return JsonResponse({'error':'Invalid signature'},status=401)
+        if event.get('event') not in ('charge.success','charge.completed'): return JsonResponse({'accepted':True})
+        p=verify(p.invoice.application.applicant,p.reference)
+        if p.status not in ('VERIFIED','REVIEW'): return JsonResponse({'error':'Not confirmed'},status=503)
+    except ValidationError:
+        return JsonResponse({'error':'Reconciliation required'},status=503)
+    return JsonResponse({'accepted':True})

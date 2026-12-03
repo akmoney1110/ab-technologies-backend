@@ -1,0 +1,71 @@
+"""Visual illustration controls for the existing Django lesson-section admin."""
+import json
+from types import MethodType
+from django import forms
+from django.contrib import admin
+from django.utils.html import format_html, format_html_join
+from .models import AcademicLessonSection
+
+class IllustrationConfigurationWidget(forms.Textarea):
+    choices = {
+        'layout': [('top','Above text'),('bottom','Below text'),('left','Left of text'),('right','Right of text')],
+        'image_size': [('small','Small'),('medium','Medium'),('large','Large'),('full','Full width')],
+        'alignment': [('left','Left'),('center','Center'),('right','Right')],
+    }
+    defaults = {'layout':'top','image_size':'medium','alignment':'center'}
+
+    def render(self, name, value, attrs=None, renderer=None):
+        try:
+            config = json.loads(value) if isinstance(value,str) else value
+            config = config if isinstance(config,dict) else {}
+        except (ValueError, TypeError):
+            config = {}
+        raw = super().render(name, value, attrs, renderer)
+        prefix = name + '__illustration_'
+        controls = []
+        for key, options in self.choices.items():
+            widget = forms.Select(choices=options)
+            controls.append((key.replace('_',' ').title(), widget.render(prefix+key, config.get(key,self.defaults[key]), {'id':prefix+key})))
+        for key,label in [('caption','Image caption'),('alt','Image description (accessibility)')]:
+            controls.append((label, forms.TextInput().render(prefix+key,config.get(key,''),{'id':prefix+key,'maxlength':500,'style':'width:min(100%, 36rem)'})))
+        fields = format_html_join('', '<p><label>{}</label><br>{}</p>', controls)
+        checked = 'checked' if 'layout' in config else ''
+        return format_html('<div style="border:1px solid #b6a06c;padding:16px;border-radius:8px;max-width:680px"><h3>Illustrated teaching material</h3><p>Choose IMAGE as section type, upload a file, and enter the accompanying explanation in Content.</p><p><label><input type="checkbox" name="{}" value="1" {}> Apply illustration settings (IMAGE sections only)</label></p>{}<details><summary>Advanced configuration (JSON)</summary>{}</details></div>',prefix+'enabled',checked,fields,raw)
+
+    def value_from_datadict(self,data,files,name):
+        raw = super().value_from_datadict(data,files,name)
+        prefix = name+'__illustration_'
+        # Inline forms use a prefix; the section type shares that prefix.
+        type_name = name[:-len('configuration')]+'section_type'
+        if data.get(type_name) != 'IMAGE' or data.get(prefix+'enabled') != '1':
+            return raw
+        try:
+            config = json.loads(raw or '{}')
+        except (ValueError,TypeError):
+            return raw  # let Django report invalid JSON
+        if not isinstance(config,dict):
+            return raw
+        config['schema_version'] = 1
+        for key, options in self.choices.items():
+            val = data.get(prefix+key,self.defaults[key])
+            config[key] = val if val in dict(options) else self.defaults[key]
+        for key in ('caption','alt'):
+            config[key] = data.get(prefix+key,'').strip()[:500]
+        return json.dumps(config)
+
+
+def install_lesson_studio(site=admin.site):
+    # Preserve the existing registered ModelAdmin, permission checks and actions.
+    model_admin = site._registry.get(AcademicLessonSection)
+    if model_admin is None:
+        raise RuntimeError('AcademicLessonSection is not registered on this admin site.')
+    if getattr(model_admin,'_illustration_studio_installed',False):
+        return
+    original = model_admin.formfield_for_dbfield
+    def formfield(self, db_field, request, **kwargs):
+        field = original(db_field, request, **kwargs)
+        if db_field.name == 'configuration' and isinstance(field,forms.JSONField):
+            field.widget = IllustrationConfigurationWidget()
+        return field
+    model_admin.formfield_for_dbfield = MethodType(formfield,model_admin)
+    model_admin._illustration_studio_installed = True

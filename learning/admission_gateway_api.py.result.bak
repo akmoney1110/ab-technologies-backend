@@ -1,0 +1,24 @@
+from django.conf import settings
+from django.core.exceptions import ValidationError as DjangoValidationError
+from rest_framework.exceptions import ValidationError
+from rest_framework.response import Response
+from rest_framework import serializers
+from learning.admission_api import Base
+from learning.services.admission_gateway import start, verify
+
+class ProviderInput(serializers.Serializer):
+    provider=serializers.ChoiceField(choices=['PAYSTACK','FLUTTERWAVE'])
+
+class Checkout(Base):
+    def post(self,request,reference):
+        s=ProviderInput(data=request.data); s.is_valid(raise_exception=True)
+        try: p,url=start(request.user,reference,s.validated_data['provider'])
+        except DjangoValidationError as e: raise ValidationError(e.messages)
+        return Response({'reference':str(p.reference),'checkout_url':url,'sandbox':p.environment == 'TEST'})
+
+class VerifyPayment(Base):
+    def post(self,request,reference):
+        try: p=verify(request.user,reference)
+        except DjangoValidationError as e: raise ValidationError(e.messages)
+        p.refresh_from_db()
+        return Response({'reference':str(p.reference),'status':p.status,'sandbox':p.environment == 'TEST','enrollment_activated':p.invoice.application.status=='ENROLLED', 'message':'Payment status: '+p.status})
