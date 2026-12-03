@@ -53,6 +53,16 @@ class ProfileSerializer(serializers.ModelSerializer):
             "emergency_phone",
         )
 
+    # FTA_PROTECTED_APPLICANT_IDENTITY_V2
+    def validate(self, attrs):
+        attrs = super().validate(attrs)
+        obj = self.instance
+        if obj and StudentIdentity.objects.filter(user_id=obj.user_id).exists():
+            protected = ('date_of_birth', 'address_line', 'city', 'state_province', 'postal_code', 'country', 'nationality')
+            if any(k in attrs and attrs[k] != getattr(obj, k) for k in protected):
+                raise serializers.ValidationError('Registered identity and residential address can only be corrected by Academy Administration.')
+        return attrs
+
     def validate_date_of_birth(self, value):
         if value and value >= timezone.localdate():
             raise serializers.ValidationError(

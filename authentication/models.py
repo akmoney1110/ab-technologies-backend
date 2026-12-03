@@ -253,3 +253,5 @@ from .academy_security_models import AcademySecurity, AcademyTrustedDevice, Acad
 
 # FTA_ACADEMY_SESSION_MODEL_V1
 from .academy_session_models import AcademySession
+
+from .account_models import AccountPreferences, AccountChallenge, AccountAudit

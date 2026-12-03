@@ -93,6 +93,7 @@ class SessionStatus(SessionBase):
             "last_activity_at": session.last_activity_at.isoformat(),
             "session_expires_at": session.expires_at.isoformat(),
             "server_time": timezone.now().isoformat(),
+            "idle_seconds": account_idle_seconds(request.user),
         })
 
 
@@ -245,3 +246,5 @@ class SessionLogout(SessionBase):
                 )
 
         return reply({"ok": True})
+
+from authentication.services.academy_session import account_idle_seconds

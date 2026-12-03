@@ -96,7 +96,7 @@ def validate_session(user, token, *, allow_locked=False):
 
     if session.state == AcademySession.State.ACTIVE:
         cutoff = now - timedelta(
-            seconds=settings.ACADEMY_IDLE_LOCK_SECONDS
+            seconds=account_idle_seconds(user)
         )
 
         if session.last_activity_at <= cutoff:
@@ -125,3 +125,8 @@ def validate_session(user, token, *, allow_locked=False):
         raise SessionRejected("ACADEMY_SESSION_LOCKED")
 
     return session
+
+def account_idle_seconds(user):
+    from authentication.account_models import AccountPreferences
+    value = AccountPreferences.objects.filter(user=user).values_list("idle_seconds", flat=True).first()
+    return value if value in (60, 300, 600, 900, 1800) else settings.ACADEMY_IDLE_LOCK_SECONDS

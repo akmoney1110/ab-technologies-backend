@@ -125,3 +125,6 @@ urlpatterns += [
         session_api.SessionLogout.as_view(),
     ),
 ]
+
+from . import account_api
+urlpatterns += [path("academy/account/", account_api.Profile.as_view()), path("academy/account/photo/", account_api.Photo.as_view()), path("academy/account/verify/start/", account_api.Start.as_view()), path("academy/account/verify/finish/", account_api.Finish.as_view()), path("academy/account/sessions/", account_api.Sessions.as_view()), path("academy/account/history/", account_api.History.as_view())]

@@ -50,6 +50,7 @@ class AcademyJWTAuthentication(JWTAuthentication):
         protected = (
             path.startswith("/api/learning/")
             or path.startswith("/api/auth/academy/documents/")
+            or path.startswith("/api/auth/academy/account/")
         )
 
         enrollment_allowed = (
