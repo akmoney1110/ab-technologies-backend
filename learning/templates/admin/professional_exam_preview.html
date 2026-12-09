@@ -1,0 +1,228 @@
+{% extends "admin/base_site.html" %}
+
+{% block content %}
+
+<style>
+.fta-preview {
+    max-width: 1000px;
+    margin: 20px auto;
+    font-family: inherit;
+}
+
+.fta-preview-header {
+    background: #10254c;
+    color: #ffffff;
+    padding: 32px;
+    border-radius: 12px;
+    border-bottom: 5px solid #c5a059;
+    margin-bottom: 28px;
+}
+
+.fta-preview-brand {
+    color: #d8bd85;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.fta-preview-header h1 {
+    color: #ffffff;
+    font-size: 26px;
+    margin: 16px 0;
+}
+
+.fta-preview-header p {
+    color: #dce4ef;
+}
+
+.fta-preview-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 24px;
+}
+
+.fta-preview-stat {
+    background: rgba(255,255,255,.08);
+    padding: 18px;
+    border-radius: 8px;
+}
+
+.fta-preview-stat strong {
+    display: block;
+    font-size: 25px;
+    margin-bottom: 8px;
+    color: #ffffff;
+}
+
+.fta-preview-stat span {
+    font-size: 12px;
+    color: #dce4ef;
+}
+
+.fta-preview-notice {
+    background: #f8f5ed;
+    border: 1px solid #e5d8bb;
+    color: #705b30;
+    padding: 16px;
+    border-radius: 8px;
+    margin-bottom: 24px;
+}
+
+.fta-preview-question {
+    background: #ffffff;
+    border: 1px solid #dce3ec;
+    border-radius: 10px;
+    padding: 24px;
+    margin-bottom: 18px;
+    color: #10254c;
+}
+
+.fta-preview-meta {
+    color: #65748a;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.fta-preview-question h3 {
+    color: #10254c;
+    font-size: 17px;
+    line-height: 1.6;
+    margin: 16px 0;
+}
+
+.fta-preview-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #f5f7fa;
+    color: #10254c;
+    border: 1px solid #e0e6ee;
+    border-radius: 7px;
+    padding: 14px;
+    margin: 10px 0;
+}
+
+.fta-preview-letter {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid #ccd5e1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.fta-preview-return {
+    display: inline-block;
+    background: #10254c;
+    color: #ffffff !important;
+    padding: 14px 24px;
+    border-radius: 7px;
+    text-decoration: none;
+    margin: 20px 0;
+}
+
+@media (max-width: 600px) {
+    .fta-preview-stats {
+        grid-template-columns: 1fr;
+    }
+    .fta-preview-header,
+    .fta-preview-question {
+        padding: 18px;
+    }
+}
+</style>
+
+<div class="fta-preview">
+
+    <div class="fta-preview-header">
+
+        <div class="fta-preview-brand">
+            FIRST TECH ACADEMY
+        </div>
+
+        <h1>{{ exam.title }}</h1>
+
+        <p>
+            {{ exam.course.title }}
+            &middot; Version {{ exam.version }}
+        </p>
+
+        <div class="fta-preview-stats">
+
+            <div class="fta-preview-stat">
+                <strong>{{ exam.duration_minutes }}</strong>
+                <span>Minutes</span>
+            </div>
+
+            <div class="fta-preview-stat">
+                <strong>{{ questions|length }}</strong>
+                <span>Questions</span>
+            </div>
+
+            <div class="fta-preview-stat">
+                <strong>{{ total_points }}</strong>
+                <span>Raw examination points</span>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="fta-preview-notice">
+        <strong>Administrative preview</strong>
+        <p>
+            This is a randomized sample examination.
+            No student attempt has been created.
+            Correct answers are intentionally hidden.
+        </p>
+    </div>
+
+    {% for question in questions %}
+
+        <div class="fta-preview-question">
+
+            <div class="fta-preview-meta">
+                Question {{ forloop.counter }}
+                &middot; {{ question.type }}
+                &middot; {{ question.points }}
+                point{{ question.points|pluralize }}
+            </div>
+
+            <h3>{{ question.prompt }}</h3>
+
+            {% for option in question.options %}
+
+                <div class="fta-preview-option">
+
+                    <span class="fta-preview-letter">
+                        {{ forloop.counter }}
+                    </span>
+
+                    <span>{{ option.text }}</span>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% empty %}
+
+        <div class="fta-preview-notice">
+            No examination questions are available.
+        </div>
+
+    {% endfor %}
+
+    <a class="fta-preview-return"
+       href="{% url 'admin:learning_professionalassessment_changelist' %}">
+        Return to examination management
+    </a>
+
+</div>
+
+{% endblock %}

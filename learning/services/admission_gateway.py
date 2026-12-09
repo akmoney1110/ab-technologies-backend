@@ -517,6 +517,42 @@ def verify(user, reference):
 
         record_settlement(payment=p, response=r)
 
+        # FTA_CAPTURE_PAYMENT_TERM_APPOINTMENTS_V1
+
+        from academy_finance.commission_config import (
+            COMMISSION_EFFECTIVE_AT,
+        )
+
+        from academy_finance.services.term_payment_snapshots import (
+            capture_term_payment_snapshot,
+        )
+
+        if (
+            p.environment == "LIVE"
+            and p.verified_at
+            and p.verified_at >= COMMISSION_EFFECTIVE_AT
+        ):
+            capture_term_payment_snapshot(payment=p)
+
+
+
+        # FTA_FINANCIAL_CAPTURE_HOOK_V1
+        try:
+            from academy_finance.services.settlement_hooks import (
+                schedule_financial_capture,
+            )
+
+            schedule_financial_capture(
+                payment=p,
+                response=r,
+            )
+
+        except Exception:
+            logger.exception(
+                "Unable to schedule academic financial capture: %s",
+                p.pk,
+            )
+
         from .receipt_recovery import recover_payment_receipt
 
         transaction.on_commit(

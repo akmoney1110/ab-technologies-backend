@@ -16,7 +16,7 @@ from .academy_session import password_stamp
 def session_valid(session, user, now):
     return (
         user.is_active
-        and user.role == "STUDENT"
+        and user.role in ("STUDENT", "REFERRAL_PARTNER")
         and session.state != AcademySession.State.REVOKED
         and session.expires_at > now
         and session.password_stamp == password_stamp(user)

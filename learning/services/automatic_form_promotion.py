@@ -260,6 +260,10 @@ class AutomaticFormPromotionService:
             destination_level,
         )
 
+        # FTA_CLASS_FULFILLMENT_V1
+        from .enrollment_class_fulfillment import schedule_class_placement
+        schedule_class_placement(enrollment=destination)
+
         return destination
 
     @classmethod

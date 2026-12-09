@@ -12,8 +12,24 @@ def authorized_enrollments(user):
     qs = Enrollment.objects.none()
     if not user.is_authenticated or not user.is_active or not getattr(settings, 'ACADEMY_PROFESSIONAL_LEARNING_ENABLED', False):
         return qs
-    # Until production settlement exists, only explicit development fixtures are supported.
-    if not (settings.DEBUG and getattr(settings, 'ACADEMY_PROFESSIONAL_FIXTURE_TEST_ENABLED', False)):
+    # FTA_OFFICIAL_PROFESSIONAL_ACCESS_V1
+
+    live = getattr(
+        settings,
+        "ACADEMY_PROFESSIONAL_LIVE_SETTLEMENT_ENABLED",
+        False,
+    ) is True
+
+    fixture = (
+        settings.DEBUG
+        and getattr(
+            settings,
+            "ACADEMY_PROFESSIONAL_FIXTURE_TEST_ENABLED",
+            False,
+        )
+    )
+
+    if live == bool(fixture):
         return qs
     now = timezone.now()
     ids = []
@@ -28,7 +44,37 @@ def authorized_enrollments(user):
         i = ProfessionalInvoice.objects.filter(application=a,status='PAID').select_related('quote__price').first()
         if not i or i.amount <= 0 or i.quote.application_id != a.pk or i.quote.price.policy_id != a.policy_id or (i.amount,i.currency)!=(i.quote.amount,i.quote.currency):
             continue
-        if not ProfessionalPaymentTransaction.objects.filter(invoice=i,status='VERIFIED',amount=i.amount,currency=i.currency,verified_at__lte=now,provider_reference__startswith='fixture-',provider__in=['PAYSTACK','FLUTTERWAVE']).exists():
+        payments = ProfessionalPaymentTransaction.objects.filter(
+            invoice=i,
+            status="VERIFIED",
+            amount=i.amount,
+            currency=i.currency,
+            verified_at__lte=now,
+            provider__in=["PAYSTACK", "FLUTTERWAVE"],
+        )
+
+        if live:
+
+            from .professional_live_gateway import verify_settlement
+            from django.core.exceptions import ValidationError
+
+            payment = payments.filter(
+                environment="LIVE"
+            ).first()
+
+            if payment is None:
+                continue
+
+            try:
+                verify_settlement(payment)
+            except ValidationError:
+                continue
+
+        elif not payments.filter(
+            environment__in=["LEGACY", "TEST"],
+            provider_reference__startswith="fixture-",
+        ).exists():
             continue
+
         ids.append(e.pk)
     return Enrollment.objects.filter(pk__in=ids,user=user,status__in=['ENROLLED','IN_PROGRESS','COMPLETED'],course__status='PUBLISHED').filter(Q(expires_at__isnull=True)|Q(expires_at__gt=now))

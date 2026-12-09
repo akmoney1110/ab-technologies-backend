@@ -578,7 +578,7 @@ class StudentSelfEnrollmentSerializer(serializers.ModelSerializer):
             is_published=True,
         ).count()
 
-        return AcademicEnrollment.objects.create(
+        enrollment = AcademicEnrollment.objects.create(
             organization=organization,
             student=student,
             total_lessons=total_lessons,
@@ -587,6 +587,11 @@ class StudentSelfEnrollmentSerializer(serializers.ModelSerializer):
             total_learning_minutes=0,
             **validated_data,
         )
+
+        # FTA_CLASS_FULFILLMENT_V1
+        from learning.services.enrollment_class_fulfillment import schedule_class_placement
+        schedule_class_placement(enrollment=enrollment)
+        return enrollment
 
 
 
@@ -1158,9 +1163,12 @@ class AcademicLiveSessionCreateSerializer(serializers.ModelSerializer):
             })
 
         # Ensure the selected teacher has an active teaching assignment.
-        assigned = AcademicTeachingAssignment.objects.filter(
-            academic_class=academic_class,
-            subject=subject,
+        from learning.models import AcademicTermAppointment
+        assigned = AcademicTermAppointment.objects.filter(
+            level_id=academic_class.level_id,
+            term_number=subject.term.term_number,
+            teacher__is_active=True,
+            teacher__role="TEACHER",
             teacher=user,
             is_active=True,
         ).exists()
@@ -1179,7 +1187,7 @@ class AcademicLiveSessionCreateSerializer(serializers.ModelSerializer):
         if not assigned and not is_school_admin:
             raise serializers.ValidationError({
                 "academic_class": (
-                    "You are not assigned to teach this subject "
+                    "You are not appointed to teach this term "
                     "in the selected class."
                 )
             })

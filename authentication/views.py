@@ -72,8 +72,14 @@ from learning.models import SchoolMembership, SchoolProfile
 from .serializers import StudentRegistrationSerializer
 
 
+# FTA_REFERRAL_REGISTRATION_V1
+from academy_finance.registration import (
+    ReferralStudentRegistrationSerializer,
+)
+
+
 class StudentRegistrationAPIView(generics.CreateAPIView):
-    serializer_class = StudentRegistrationSerializer
+    serializer_class = ReferralStudentRegistrationSerializer
     permission_classes = [AllowAny]
 
     @transaction.atomic

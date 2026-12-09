@@ -1,43 +1,196 @@
-from decimal import Decimal
-from django.conf import settings
-from django.db import transaction
-from django.utils import timezone
+"""First Tech Academy — Professional graduation API."""
+
 from rest_framework.views import APIView
 from rest_framework.permissions import IsAuthenticated
-from rest_framework.exceptions import NotFound, PermissionDenied, ValidationError
+from rest_framework.exceptions import NotFound, PermissionDenied
 from rest_framework.response import Response
-from learning.models import Enrollment, Lesson, LessonProgress
-from learning.services.professional_access import authorized_enrollments
-from .professional_completion_models import ProfessionalCompletionPolicy as Policy, ProfessionalCompletionResult as Result
-from .professional_assessment_models import ProfessionalAssessmentAttempt as Attempt
+
+from learning.models import Enrollment
+
+from learning.professional_completion_models import (
+    ProfessionalCompletionResult as Result,
+)
+
+from learning.services.professional_assessment_environment import (
+    require_preview_environment,
+)
+
+from learning.services.professional_graduation_evidence import (
+    verify_graduation_evidence,
+)
+
+from learning.services.professional_graduation_records import (
+    award_graduation,
+    graduation_payload,
+)
+
 
 class Completion(APIView):
+
     permission_classes = [IsAuthenticated]
-    @transaction.atomic
+
+    def get(self, request, enrollment_id):
+
+        require_preview_environment(True)
+
+        enrollment = Enrollment.objects.filter(
+            pk=enrollment_id,
+            user=request.user,
+        ).first()
+
+        if enrollment is None:
+            raise NotFound()
+
+        record = Result.objects.filter(
+            enrollment=enrollment,
+            environment=Result.Environment.PREVIEW,
+        ).first()
+
+        if record:
+
+            return Response({
+                "qualification": graduation_payload(record),
+                "preview": True,
+                "official_graduation_enabled": False,
+            })
+
+        evidence = verify_graduation_evidence(
+            enrollment,
+            preview=True,
+        )
+
+        academic = evidence["academic"]
+
+        return Response({
+            "qualification": None,
+            "programme": evidence["programme"],
+            "preview": True,
+            "academic_requirements_met":
+                evidence["academic_requirements_met"],
+            "required_lessons":
+                academic["required_lessons"],
+            "completed_lessons":
+                academic["academic_lessons_completed"],
+            "required_modules":
+                academic["required_modules"],
+            "completed_modules":
+                academic["completed_modules"],
+            "ca_marks": evidence["ca_marks"],
+            "final_marks": evidence["final_marks"],
+            "overall_score": evidence["overall_score"],
+            "project_required": True,
+            "project_status": evidence["project_status"],
+            "project_approved": evidence["project_approved"],
+            "project_score": evidence["project_score"],
+            "project_revision": evidence["project_revision"],
+            "preview_graduation_eligible":
+                evidence["preview_graduation_eligible"],
+            "graduation_awarded": False,
+            "official_graduation_enabled": False,
+            "certificate_available": False,
+            "transcript_available": False,
+            "reasons": evidence["reasons"],
+        })
+
     def post(self, request, enrollment_id):
-        if not getattr(settings,'ACADEMY_PROFESSIONAL_COMPLETION_ENABLED',False):
-            raise PermissionDenied('Completion disabled.')
-        e=Enrollment.objects.select_for_update().filter(pk=enrollment_id,user=request.user).first()
-        if not e or not authorized_enrollments(request.user).filter(pk=e.pk).exists(): raise NotFound()
-        existing=Result.objects.filter(enrollment=e).first()
-        if existing:
-            if e.status!='COMPLETED': raise ValidationError('Inconsistent completion record.')
-            return Response({'score':str(existing.score),'status':'COMPLETED'})
-        if e.status not in ('ENROLLED','IN_PROGRESS'): raise ValidationError('Invalid enrollment status.')
-        p=Policy.objects.select_for_update().filter(course_id=e.course_id,is_active=True).first()
-        if not p: raise ValidationError('No approved completion policy.')
-        ca=list(p.continuous.all()); exams=ca+[p.final]
-        if not ca or p.final_id in [x.pk for x in ca] or any(x.course_id!=e.course_id or not x.is_published for x in exams) or not 1<=p.continuous_weight<=99 or not 1<=p.passing_score<=100 or not 1<=p.final_minimum<=100: raise ValidationError('Invalid completion policy.')
-        lessons=list(Lesson.objects.filter(module__course_id=e.course_id,module__is_published=True,is_published=True).values_list('pk',flat=True))
-        if not lessons or LessonProgress.objects.filter(enrollment=e,lesson_id__in=lessons,completed=True).values('lesson_id').distinct().count()!=len(lessons): raise ValidationError('Required lessons not academically completed.')
-        evidence=[]
-        for exam in exams:
-            a=Attempt.objects.filter(enrollment=e,assessment=exam,status='PASSED',finished_at__isnull=False,score__gte=exam.passing_score,score__lte=100).order_by('-score','pk').first()
-            if not a or a.score<a.snapshot.get('passing_score',101): raise ValidationError('Required assessment not passed.')
-            evidence.append({'assessment':exam.pk,'attempt':str(a.reference),'score':a.score})
-        final=evidence[-1]['score']; weight=p.continuous_weight
-        score=(Decimal(sum(x['score'] for x in evidence[:-1]))/len(ca)*weight+Decimal(final)*(100-weight))/100
-        if final<p.final_minimum or score<p.passing_score: raise ValidationError('Qualification threshold not met.')
-        r=Result.objects.create(enrollment=e,score=score.quantize(Decimal('0.01')),evidence={'attempts':evidence,'lessons':lessons,'continuous_weight':weight,'passing_score':p.passing_score,'final_minimum':p.final_minimum})
-        e.status='COMPLETED'; e.completed_at=timezone.now(); e.progress_percentage=100; e.save(update_fields=['status','completed_at','progress_percentage'])
-        return Response({'score':str(r.score),'status':'COMPLETED'})
+
+        require_preview_environment(True)
+
+        if not (
+            request.user.is_active
+            and request.user.is_staff
+            and request.user.is_superuser
+        ):
+            raise PermissionDenied(
+                "Graduation requires an authorized officer."
+            )
+
+        enrollment = Enrollment.objects.filter(
+            pk=enrollment_id,
+        ).first()
+
+        if enrollment is None:
+            raise NotFound()
+
+        record = award_graduation(
+            enrollment,
+            request.user,
+            preview=True,
+        )
+
+        return Response({
+            "qualification": graduation_payload(record),
+            "preview": True,
+            "official_graduation_enabled": False,
+        })
+
+
+class PreviewGraduation(Completion):
+
+    def get(self, request):
+
+        require_preview_environment(True)
+
+        from learning.professional_project_api import (
+            preview_enrollment,
+        )
+
+        enrollment = preview_enrollment(request)
+
+        return super().get(request, enrollment.pk)
+
+    def post(self, request):
+
+        raise PermissionDenied(
+            "Graduation requires authorized officer approval."
+        )
+
+
+class PreviewGraduationDocument(APIView):
+
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request, reference, document_type):
+
+        require_preview_environment(True)
+
+        from django.http import HttpResponse
+
+        from learning.services.professional_documents import (
+            render_certificate,
+            render_transcript,
+        )
+
+        record = Result.objects.filter(
+            reference=reference,
+            enrollment__user=request.user,
+            environment=Result.Environment.PREVIEW,
+            status=Result.Status.ACTIVE,
+        ).first()
+
+        if record is None:
+            raise NotFound("Qualification unavailable.")
+
+        renderers = {
+            "certificate": render_certificate,
+            "transcript": render_transcript,
+        }
+
+        renderer = renderers.get(document_type)
+
+        if renderer is None:
+            raise NotFound("Unknown academic document.")
+
+        response = HttpResponse(
+            renderer(record),
+            content_type="application/pdf",
+        )
+
+        response["Content-Disposition"] = (
+            f'attachment; filename="FTA-preview-{document_type}.pdf"'
+        )
+
+        response["Cache-Control"] = "private, no-store"
+        response["X-Content-Type-Options"] = "nosniff"
+
+        return response

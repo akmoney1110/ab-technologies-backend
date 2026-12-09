@@ -1,0 +1,411 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block extrahead %}
+{{ block.super }}
+<link rel="stylesheet"
+      href="{% static 'learning/professional_project_examiner.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="fta-evaluation">
+
+    <a href="{{ back_url }}" class="fta-back">
+        &larr; All project submissions
+    </a>
+
+    <header class="fta-header">
+
+        <span>FIRST TECH ACADEMY</span>
+
+        <h1>Professional Project Evaluation</h1>
+
+        <p>
+            {{ submission.project.course.title }}
+            &middot; Revision {{ submission.revision_number }}
+        </p>
+
+    </header>
+
+    <div class="fta-summary">
+
+        <div>
+            <small>Student</small>
+            <strong>{{ submission.enrollment.user }}</strong>
+        </div>
+
+        <div>
+            <small>Submission status</small>
+            <strong>{{ submission.get_status_display }}</strong>
+        </div>
+
+        <div>
+            <small>Academic result</small>
+            <strong>
+                {{ submission.examination_attempt.overall_score }}%
+            </strong>
+        </div>
+
+        <div>
+            <small>Project passing score</small>
+            <strong>{{ snapshot.passing_score }}%</strong>
+        </div>
+
+    </div>
+
+    {% for error in errors %}
+        <div class="fta-error">{{ error }}</div>
+    {% endfor %}
+
+    <section class="fta-panel">
+
+        <h2>Submitted project</h2>
+
+        <h3>{{ submission.title }}</h3>
+
+        <small>Project reference</small>
+        <p>{{ submission.reference }}</p>
+
+        <h3>Project summary</h3>
+
+        <div class="fta-prose">{{ submission.summary }}</div>
+
+        <h3>Implementation and methodology</h3>
+
+        <div class="fta-prose">
+            {{ submission.implementation_notes }}
+        </div>
+
+        {% if submission.repository_url %}
+            <h3>Source repository</h3>
+            <p class="fta-break">{{ submission.repository_url }}</p>
+        {% endif %}
+
+        {% if submission.demonstration_url %}
+            <h3>Demonstration address</h3>
+            <p class="fta-break">{{ submission.demonstration_url }}</p>
+        {% endif %}
+
+        <p>
+            Originality declared:
+            <strong>
+                {{ submission.originality_declared|yesno:"Yes,No" }}
+            </strong>
+        </p>
+
+    </section>
+
+    <section class="fta-panel">
+
+        <h2>Frozen project requirements</h2>
+
+        <h3>{{ snapshot.title }}</h3>
+
+        <div class="fta-prose">{{ snapshot.description }}</div>
+
+        <h3>Instructions</h3>
+
+        <div class="fta-prose">{{ snapshot.instructions }}</div>
+
+        <h3>Learning objectives</h3>
+
+        <ul>
+            {% for objective in snapshot.objectives %}
+                <li>{{ objective }}</li>
+            {% endfor %}
+        </ul>
+
+        <h3>Required deliverables</h3>
+
+        <ul>
+            {% for deliverable in snapshot.deliverables %}
+                <li>{{ deliverable }}</li>
+            {% endfor %}
+        </ul>
+
+    </section>
+
+    <section class="fta-panel">
+
+        <h2>Submitted evidence</h2>
+
+        <p class="fta-muted">
+            Student files are untrusted.
+            Inspect them in an isolated environment.
+            Do not execute downloaded source code directly.
+        </p>
+
+        {% for attachment in attachments %}
+
+            <div class="fta-attachment">
+
+                <div>
+                    <strong>{{ attachment.name }}</strong>
+                    <small>
+                        {{ attachment.category }}
+                        &middot; {{ attachment.size|filesizeformat }}
+                    </small>
+                </div>
+
+                <a href="{{ attachment.url }}"
+                   class="fta-outline">
+                    Download
+                </a>
+
+            </div>
+
+        {% empty %}
+
+            <p>No attachments available.</p>
+
+        {% endfor %}
+
+    </section>
+
+    {% if can_begin %}
+
+        <section class="fta-panel">
+
+            <h2>Begin examination</h2>
+
+            <p>
+                The submitted evidence will be verified
+                before the project enters evaluation.
+            </p>
+
+            <form method="post" action="{{ begin_url }}">
+
+                {% csrf_token %}
+
+                <button type="submit" class="fta-primary">
+                    Begin Project Evaluation
+                </button>
+
+            </form>
+
+        </section>
+
+    {% endif %}
+
+    {% if can_grade %}
+
+        <form method="post" class="fta-grading-form">
+
+            {% csrf_token %}
+
+            <input type="hidden"
+                   name="updated_at"
+                   value="{{ updated_at }}">
+
+            <section class="fta-panel">
+
+                <h2>Evaluation rubric</h2>
+
+                <p class="fta-muted">
+                    Grade every criterion against its
+                    frozen academic requirements.
+                </p>
+
+                {% for criterion in criteria %}
+
+                    <article class="fta-criterion">
+
+                        <div class="fta-criterion-heading">
+
+                            <h3>{{ criterion.title }}</h3>
+
+                            <strong>
+                                {{ criterion.maximum_marks }} marks
+                            </strong>
+
+                        </div>
+
+                        {% if criterion.is_mandatory %}
+                            <span class="fta-mandatory">
+                                Mandatory criterion
+                            </span>
+                        {% endif %}
+
+                        <div class="fta-prose">
+                            {{ criterion.description }}
+                        </div>
+
+                        <label for="marks_{{ criterion.id }}">
+                            Awarded marks
+                        </label>
+
+                        <input type="number"
+                               id="marks_{{ criterion.id }}"
+                               name="marks_{{ criterion.id }}"
+                               min="0"
+                               max="{{ criterion.maximum_marks }}"
+                               step="0.01"
+                               required
+                               value="{{ criterion.entered_marks }}">
+
+                        <label class="fta-checkbox">
+
+                            <input type="checkbox"
+                                   name="satisfied_{{ criterion.id }}"
+                                   {% if criterion.entered_satisfied %}
+                                   checked
+                                   {% endif %}>
+
+                            Requirements satisfied
+
+                        </label>
+
+                        <label for="feedback_{{ criterion.id }}">
+                            Criterion feedback
+                        </label>
+
+                        <textarea
+                            id="feedback_{{ criterion.id }}"
+                            name="feedback_{{ criterion.id }}"
+                            rows="3"
+                            maxlength="10000"
+                        >{{ criterion.entered_feedback }}</textarea>
+
+                    </article>
+
+                {% endfor %}
+
+            </section>
+
+            <section class="fta-panel">
+
+                <h2>Overall examiner feedback</h2>
+
+                <textarea name="overall_feedback"
+                          rows="6"
+                          maxlength="20000"
+                          placeholder="Explain the student's strengths and required corrections."
+                >{{ feedback }}</textarea>
+
+                {% if grade %}
+
+                    <div class="fta-result">
+
+                        <small>Calculated project score</small>
+
+                        <strong>{{ grade.score }}/100</strong>
+
+                        <p>{{ grade.decision }}</p>
+
+                        <p>
+                            Mandatory criteria satisfied:
+                            {{ grade.mandatory_criteria_met|yesno:"Yes,No" }}
+                        </p>
+
+                    </div>
+
+                {% endif %}
+
+                <p class="fta-muted">
+                    Calculating a score does not save an
+                    official review.
+                </p>
+
+                <label class="fta-checkbox">
+
+                    <input type="checkbox" name="confirm">
+
+                    I confirm that I have inspected the
+                    evidence and completed this evaluation.
+
+                </label>
+
+                <div class="fta-actions">
+
+                    <button type="submit"
+                            name="action"
+                            value="calculate"
+                            class="fta-outline">
+                        Calculate Result
+                    </button>
+
+                    <button type="submit"
+                            name="action"
+                            value="finalize"
+                            class="fta-primary">
+                        Finalize Evaluation
+                    </button>
+
+                </div>
+
+            </section>
+
+        </form>
+
+    {% endif %}
+
+    {% if review %}
+
+        <section class="fta-panel">
+
+            <h2>Finalized evaluation</h2>
+
+            <div class="fta-result">
+
+                <small>Final project score</small>
+
+                <strong>{{ review.score }}/100</strong>
+
+                <p>{{ review.get_decision_display }}</p>
+
+            </div>
+
+            <p>
+                Evaluated by:
+                <strong>{{ review.reviewer }}</strong>
+            </p>
+
+            <p>Reviewed: {{ review.reviewed_at }}</p>
+
+            {% for criterion in review.criterion_results %}
+
+                <article class="fta-criterion">
+
+                    <h3>{{ criterion.title }}</h3>
+
+                    <strong>
+                        {{ criterion.marks }}
+                        / {{ criterion.maximum_marks }}
+                    </strong>
+
+                    <p>
+                        Satisfied:
+                        {{ criterion.satisfied|yesno:"Yes,No" }}
+                    </p>
+
+                    <div class="fta-prose">
+                        {{ criterion.feedback }}
+                    </div>
+
+                </article>
+
+            {% endfor %}
+
+            <h3>Overall feedback</h3>
+
+            <div class="fta-prose">{{ review.feedback }}</div>
+
+            <p class="fta-muted">
+                This evaluation is finalized and read-only.
+            </p>
+
+        </section>
+
+    {% endif %}
+
+    <footer class="fta-footer">
+
+        DEVELOPMENT PREVIEW &middot;
+        No official graduation or certificate is awarded.
+
+    </footer>
+
+</div>
+
+{% endblock %}

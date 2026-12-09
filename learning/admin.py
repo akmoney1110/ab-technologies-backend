@@ -3206,3 +3206,422 @@ _fta_section_admin.has_delete_permission = _fta_MethodType(
     _fta_section_delete_permission,
     _fta_section_admin,
 )
+
+
+# PROFESSIONAL_TEACHING_ADMIN_V1
+
+from .models import (
+    ProfessionalLessonObjective,
+    ProfessionalLessonSection,
+    ProfessionalLessonResource,
+)
+
+
+class ProfessionalObjectiveInline(admin.TabularInline):
+    model = ProfessionalLessonObjective
+    extra = 0
+    fields = ("title", "description", "order", "is_active")
+
+
+class ProfessionalSectionInline(admin.StackedInline):
+    model = ProfessionalLessonSection
+    extra = 0
+    show_change_link = True
+    fields = (
+        "title",
+        "section_type",
+        "content",
+        "configuration",
+        "file",
+        "external_url",
+        "order",
+        "is_published",
+    )
+
+
+class ProfessionalResourceInline(admin.TabularInline):
+    model = ProfessionalLessonResource
+    extra = 0
+    fields = (
+        "title",
+        "description",
+        "resource_type",
+        "file",
+        "external_url",
+        "order",
+        "is_downloadable",
+        "is_published",
+    )
+
+
+LessonAdmin.inlines = [
+    *LessonAdmin.inlines,
+    ProfessionalObjectiveInline,
+    ProfessionalSectionInline,
+    ProfessionalResourceInline,
+]
+
+
+
+# Replace automatic audit registration with teaching-specific admin.
+for professional_model in (
+    ProfessionalLessonObjective,
+    ProfessionalLessonSection,
+    ProfessionalLessonResource,
+):
+    if admin.site.is_registered(professional_model):
+        admin.site.unregister(professional_model)
+
+@admin.register(ProfessionalLessonObjective)
+class ProfessionalLessonObjectiveAdmin(admin.ModelAdmin):
+    list_display = ("title", "lesson", "order", "is_active")
+    search_fields = ("title", "lesson__title")
+    autocomplete_fields = ("lesson",)
+
+
+@admin.register(ProfessionalLessonSection)
+class ProfessionalLessonSectionAdmin(admin.ModelAdmin):
+    list_display = (
+        "title", "lesson", "section_type",
+        "order", "is_published",
+    )
+    list_filter = (
+        "section_type", "is_published",
+        "lesson__module__course",
+    )
+    search_fields = ("title", "lesson__title", "content")
+    autocomplete_fields = ("lesson",)
+
+
+@admin.register(ProfessionalLessonResource)
+class ProfessionalLessonResourceAdmin(admin.ModelAdmin):
+    list_display = (
+        "title", "lesson", "resource_type",
+        "order", "is_published",
+    )
+    list_filter = ("resource_type", "is_published")
+    search_fields = ("title", "lesson__title")
+    autocomplete_fields = ("lesson",)
+
+
+# FTA_PROFESSIONAL_LESSON_STUDIO_V1
+from .professional_lesson_studio import install_professional_lesson_studio
+from .professional_curriculum_navigator import install_professional_curriculum_navigator
+
+install_professional_lesson_studio()
+install_professional_curriculum_navigator()
+
+# Preserve the Forms studio's superuser-only deletion policy.
+_professional_section_admin = admin.site._registry[ProfessionalLessonSection]
+
+_professional_section_admin.has_delete_permission = _fta_MethodType(
+    _fta_section_delete_permission,
+    _professional_section_admin,
+)
+
+def _professional_inline_delete_permission(self, request, obj=None):
+    return bool(
+        request.user.is_authenticated
+        and request.user.is_active
+        and request.user.is_staff
+        and request.user.is_superuser
+        and self.has_change_permission(request, obj)
+    )
+
+ProfessionalSectionInline.has_delete_permission = _professional_inline_delete_permission
+
+
+# FTA_PROFESSIONAL_EXAM_ADMIN_V1
+
+from .professional_exam_admin import (
+    install_professional_exam_admin,
+)
+
+install_professional_exam_admin()
+
+
+# FTA_PROFESSIONAL_PROJECT_ADMIN_V1
+from .professional_project_admin import install_project_admin
+
+install_project_admin()
+
+
+from . import professional_graduation_admin
+
+from . import professional_community_admin
+
+
+from . import professional_activity_admin
+
+
+from . import professional_faculty_admin
+
+
+# FTA_TERM_APPOINTMENT_ADMIN_V1
+
+from django import forms
+from django.contrib import messages
+from django.db import transaction
+from django.utils import timezone
+from django.core.exceptions import PermissionDenied
+
+from learning.models import (
+    AcademicTermAppointment,
+    AcademicTeachingAssignment,
+    AcademicLevel,
+)
+
+
+# Official programme IDs.
+# Alternative Form records are excluded from new appointments.
+
+FTA_OFFICIAL_FORM_IDS = (
+    1, 3, 14,
+    5, 6, 7,
+    8, 9, 10,
+    11, 12, 13,
+)
+
+
+class AcademicTermAppointmentForm(forms.ModelForm):
+
+    class Meta:
+        model = AcademicTermAppointment
+        fields = (
+            "level",
+            "term_number",
+            "teacher",
+        )
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        if "level" in self.fields:
+            self.fields["level"].queryset = (
+                AcademicLevel.objects.filter(
+                    pk__in=FTA_OFFICIAL_FORM_IDS
+                ).order_by("order")
+            )
+
+        if "teacher" in self.fields:
+            self.fields["teacher"].queryset = (
+                self.fields["teacher"].queryset.filter(
+                    role="TEACHER",
+                    is_active=True,
+                )
+            )
+
+    def clean(self):
+        cleaned = super().clean()
+
+        level = cleaned.get("level")
+        term = cleaned.get("term_number")
+
+        if level and term:
+
+            existing = (
+                AcademicTermAppointment.objects.filter(
+                    level=level,
+                    term_number=term,
+                    is_active=True,
+                ).exclude(pk=self.instance.pk)
+                .first()
+            )
+
+            if existing:
+                raise forms.ValidationError(
+                    f"{level.name}, Term {term} already has "
+                    f"an active teacher: {existing.teacher}. "
+                    "End the existing appointment first."
+                )
+
+        return cleaned
+
+
+# FTA_TERM_APPOINTMENT_REGISTRATION_FIX
+if admin.site.is_registered(AcademicTermAppointment):
+    admin.site.unregister(AcademicTermAppointment)
+
+
+@admin.register(AcademicTermAppointment)
+class AcademicTermAppointmentAdmin(admin.ModelAdmin):
+
+    form = AcademicTermAppointmentForm
+
+    list_display = (
+        "form_name",
+        "term_name",
+        "teacher",
+        "is_active",
+        "assigned_by",
+        "assigned_at",
+        "ended_at",
+    )
+
+    list_filter = (
+        "level",
+        "term_number",
+        "is_active",
+    )
+
+    search_fields = (
+        "level__name",
+        "teacher__first_name",
+        "teacher__last_name",
+        "teacher__email",
+    )
+
+    list_select_related = (
+        "level",
+        "teacher",
+        "assigned_by",
+    )
+
+    list_per_page = 50
+
+    actions = ["end_appointments"]
+
+    @admin.display(
+        description="Form",
+        ordering="level__order",
+    )
+    def form_name(self, obj):
+        return obj.level.name
+
+    @admin.display(
+        description="Term",
+        ordering="term_number",
+    )
+    def term_name(self, obj):
+        return f"Term {obj.term_number}"
+
+    def has_module_permission(self, request):
+        return self.has_view_permission(request)
+
+    def has_view_permission(self, request, obj=None):
+        return bool(
+            request.user.is_active
+            and request.user.is_staff
+            and request.user.is_superuser
+        )
+
+    def has_add_permission(self, request):
+        return self.has_view_permission(request)
+
+    def has_change_permission(self, request, obj=None):
+        return self.has_view_permission(request)
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+    def get_fields(self, request, obj=None):
+
+        if obj is None:
+            return (
+                "level",
+                "term_number",
+                "teacher",
+            )
+
+        return (
+            "level",
+            "term_number",
+            "teacher",
+            "is_active",
+            "assigned_by",
+            "assigned_at",
+            "ended_at",
+        )
+
+    def get_readonly_fields(self, request, obj=None):
+
+        if obj is not None:
+            return self.get_fields(request, obj)
+
+        return (
+            "assigned_by",
+            "assigned_at",
+            "ended_at",
+            "is_active",
+        )
+
+    def save_model(self, request, obj, form, change):
+
+        if change:
+            raise PermissionDenied(
+                "Existing appointments cannot be rewritten."
+            )
+
+        obj.assigned_by = request.user
+        obj.is_active = True
+        obj.ended_at = None
+
+        obj.full_clean()
+        obj.save()
+
+    @admin.action(
+        description="End selected teacher appointments",
+        permissions=["change"],
+    )
+    def end_appointments(self, request, queryset):
+
+        if not self.has_change_permission(request):
+            raise PermissionDenied
+
+        with transaction.atomic():
+
+            appointments = list(
+                queryset.select_for_update()
+                .filter(is_active=True)
+            )
+
+            for appointment in appointments:
+                appointment.is_active = False
+                appointment.ended_at = timezone.now()
+
+                appointment.save(
+                    update_fields=[
+                        "is_active",
+                        "ended_at",
+                    ]
+                )
+
+        self.message_user(
+            request,
+            f"{len(appointments)} appointment(s) ended.",
+            messages.SUCCESS,
+        )
+
+
+# Preserve legacy appointments but prevent new
+# subject-based appointments through Django Admin.
+
+class LegacyAcademicTeachingAssignmentAdmin(
+    AcademicTeachingAssignmentAdmin
+):
+
+    actions = None
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+    def get_readonly_fields(self, request, obj=None):
+        return tuple(
+            field.name
+            for field in self.model._meta.concrete_fields
+        )
+
+
+admin.site.unregister(AcademicTeachingAssignment)
+
+admin.site.register(
+    AcademicTeachingAssignment,
+    LegacyAcademicTeachingAssignmentAdmin,
+)
+

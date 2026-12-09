@@ -1,0 +1,108 @@
+body.app-learning.model-professionalproject {
+    --fta-navy: #10254c;
+    --fta-gold: #b59450;
+}
+
+.model-professionalproject #content h1 {
+    font-size: 27px;
+    font-weight: 700;
+    letter-spacing: -0.6px;
+    margin-bottom: 24px;
+}
+
+.model-professionalproject fieldset.module {
+    border: 1px solid var(--hairline-color);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 24px;
+}
+
+.model-professionalproject fieldset.module h2,
+.model-professionalproject .inline-group h2 {
+    background: var(--fta-navy);
+    color: #fff;
+    padding: 16px 20px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.model-professionalproject .form-row {
+    padding: 18px 20px;
+}
+
+.model-professionalproject input[type="text"],
+.model-professionalproject input[type="number"],
+.model-professionalproject textarea,
+.model-professionalproject select {
+    border-radius: 7px;
+    padding: 10px 12px;
+    box-sizing: border-box;
+}
+
+.model-professionalproject textarea {
+    line-height: 1.7;
+    max-width: 100%;
+}
+
+.model-professionalproject .help {
+    font-size: 12px;
+    line-height: 1.6;
+    margin-top: 7px;
+}
+
+.model-professionalproject .inline-group {
+    border: 1px solid var(--hairline-color);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 24px;
+}
+
+.model-professionalproject .inline-group td {
+    padding: 12px 8px;
+}
+
+.model-professionalproject .inline-group textarea {
+    min-width: 180px;
+    height: 90px;
+}
+
+.model-professionalproject .submit-row {
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.model-professionalproject .submit-row input.default {
+    background: var(--fta-navy);
+    color: #fff;
+    border-radius: 7px;
+    font-weight: 600;
+    padding: 12px 24px;
+}
+
+.model-professionalproject .submit-row input.default:hover {
+    background: #1b3967;
+}
+
+.model-professionalproject .object-tools a {
+    background: var(--fta-navy);
+    border-radius: 6px;
+}
+
+.model-professionalproject .add-row a {
+    font-weight: 600;
+}
+
+.model-professionalproject .inline-group input[type="number"] {
+    width: 75px;
+}
+
+@media (max-width: 767px) {
+    .model-professionalproject .inline-group {
+        overflow-x: auto;
+    }
+
+    .model-professionalproject .form-row {
+        padding: 14px;
+    }
+}

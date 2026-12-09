@@ -1,3 +1,4 @@
+# FTA_FINAL_ENGINE_ISOLATION_V1
 from datetime import timedelta
 from django.conf import settings
 from django.db import transaction
@@ -42,16 +43,16 @@ class Catalog(APIView):
     permission_classes=[IsAuthenticated]
     def get(self,request,enrollment_id):
         e=access(request,enrollment_id)
-        return Response(list(Assessment.objects.filter(course_id=e.course_id,is_published=True).values('id','title','version','duration_minutes','passing_score')))
+        return Response(list(Assessment.objects.filter(course_id=e.course_id,is_published=True,scope='LEGACY',engine='legacy_objective').values('id','title','version','duration_minutes','passing_score')))
 
 class Start(APIView):
     permission_classes=[IsAuthenticated]
     @transaction.atomic
     def post(self,request,enrollment_id,assessment_id):
         e=access(request,enrollment_id,True)
-        exam=Assessment.objects.select_for_update().filter(pk=assessment_id,course_id=e.course_id,is_published=True).first()
+        exam=Assessment.objects.select_for_update().filter(pk=assessment_id,course_id=e.course_id,is_published=True,scope='LEGACY',engine='legacy_objective').first()
         if not exam: raise NotFound()
-        now=timezone.now(); qs=Attempt.objects.filter(enrollment=e,assessment=exam)
+        now=timezone.now(); qs=Attempt.objects.filter(enrollment=e,assessment=exam,is_preview=False)
         active=qs.filter(status='ACTIVE').first()
         if active:
             if active.expires_at>now: return Response(payload(active))
@@ -68,7 +69,7 @@ class Submit(APIView):
     @transaction.atomic
     def post(self,request,enrollment_id,reference):
         e=access(request,enrollment_id,True)
-        a=Attempt.objects.select_for_update().filter(reference=reference,enrollment=e,assessment__course_id=e.course_id).first()
+        a=Attempt.objects.select_for_update().filter(reference=reference,enrollment=e,assessment__course_id=e.course_id,assessment__scope='LEGACY',assessment__engine='legacy_objective',is_preview=False).first()
         if not a: raise NotFound()
         if a.status!='ACTIVE': return Response(payload(a))
         now=timezone.now()

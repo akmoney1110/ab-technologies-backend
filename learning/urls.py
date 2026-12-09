@@ -439,3 +439,390 @@ urlpatterns += [
     path('documents/<uuid:reference>/download/', institutional_download_api.DocumentDownload.as_view()),
     path('documents/invoices/<str:division>/<uuid:reference>/download/', institutional_download_api.InvoiceDownload.as_view()),
 ]
+
+# FTA_LOCAL_PRO_PREVIEW_V1
+from . import professional_preview_api
+urlpatterns += [
+    path('professional/preview/', professional_preview_api.Workspace.as_view()),
+    path('professional/preview/lessons/<int:lesson_id>/', professional_preview_api.PreviewLesson.as_view()),
+]
+
+
+# FTA_PROFESSIONAL_QUIZ_API_V1
+from . import professional_quiz_api
+
+urlpatterns += [
+    path(
+        'professional/preview/lessons/<int:lesson_id>/assessment/',
+        professional_quiz_api.AssessmentStatus.as_view(),
+        name='professional-preview-quiz-status',
+    ),
+    path(
+        'professional/preview/lessons/<int:lesson_id>/assessment/start/',
+        professional_quiz_api.AssessmentStart.as_view(),
+        name='professional-preview-quiz-start',
+    ),
+    path(
+        'professional/preview/lessons/<int:lesson_id>/assessment/<int:attempt_id>/submit/',
+        professional_quiz_api.AssessmentSubmit.as_view(),
+        name='professional-preview-quiz-submit',
+    ),
+    path(
+        'professional/preview/lessons/<int:lesson_id>/assessment/<int:attempt_id>/result/',
+        professional_quiz_api.AssessmentResult.as_view(),
+        name='professional-preview-quiz-result',
+    ),
+]
+
+
+# FTA_PROFESSIONAL_QUIZ_DRAFT_V1
+from .professional_quiz_draft_api import AssessmentDraft
+
+urlpatterns += [
+    path(
+        'professional/preview/lessons/<int:lesson_id>/assessment/<int:attempt_id>/draft/',
+        AssessmentDraft.as_view(),
+        name='professional-preview-quiz-draft',
+    ),
+]
+
+
+# FTA_PROFESSIONAL_RESULTS_V1
+from learning.professional_results_api import AcademicResults
+
+urlpatterns += [
+    path(
+        "professional/preview/results/",
+        AcademicResults.as_view(),
+        name="professional-preview-results",
+    ),
+]
+
+
+# FTA_PROFESSIONAL_FINAL_API_V1
+from learning import professional_final_api
+
+urlpatterns += [
+    path(
+        "professional/preview/final-examination/",
+        professional_final_api.FinalExaminationStatus.as_view(),
+        name="professional-preview-final-status",
+    ),
+]
+
+
+# FTA_FINAL_SESSION_URLS_V1
+
+urlpatterns += [
+    path(
+        "professional/preview/final-examination/start/",
+        professional_final_api.FinalExaminationStart.as_view(),
+        name="professional-preview-final-start",
+    ),
+    path(
+        "professional/preview/final-examination/<uuid:reference>/resume/",
+        professional_final_api.FinalExaminationResume.as_view(),
+        name="professional-preview-final-resume",
+    ),
+    path(
+        "professional/preview/final-examination/<uuid:reference>/submit/",
+        professional_final_api.FinalExaminationSubmit.as_view(),
+        name="professional-preview-final-submit",
+    ),
+]
+
+
+# FTA_FINAL_DRAFT_URL_V1
+
+urlpatterns += [
+    path(
+        "professional/preview/final-examination/<uuid:reference>/draft/",
+        professional_final_api.FinalExaminationDraft.as_view(),
+        name="professional-preview-final-draft",
+    ),
+]
+
+
+# FTA_PROFESSIONAL_PROJECT_API_V1
+
+from django.urls import path
+from django.db import transaction
+
+from .professional_project_api import (
+    ProjectStatusAPIView,
+    ProjectStartAPIView,
+    ProjectDetailAPIView,
+    ProjectAttachmentAPIView,
+    ProjectAttachmentDetailAPIView,
+    ProjectSubmitAPIView,
+    ProjectRevisionAPIView,
+)
+
+urlpatterns += [
+
+    path(
+        "professional/preview/project/",
+        ProjectStatusAPIView.as_view(),
+        name="professional-preview-project",
+    ),
+
+    path(
+        "professional/preview/project/start/",
+        ProjectStartAPIView.as_view(),
+        name="professional-preview-project-start",
+    ),
+
+    path(
+        "professional/preview/project/revision/",
+        ProjectRevisionAPIView.as_view(),
+        name="professional-preview-project-revision",
+    ),
+
+    path(
+        "professional/preview/project/<uuid:reference>/",
+        ProjectDetailAPIView.as_view(),
+        name="professional-preview-project-detail",
+    ),
+
+    path(
+        "professional/preview/project/"
+        "<uuid:reference>/attachments/",
+        transaction.non_atomic_requests(
+            ProjectAttachmentAPIView.as_view()
+        ),
+        name="professional-preview-project-attachments",
+    ),
+
+    path(
+        "professional/preview/project/"
+        "<uuid:reference>/attachments/"
+        "<uuid:attachment_reference>/",
+        ProjectAttachmentDetailAPIView.as_view(),
+        name="professional-preview-project-attachment",
+    ),
+
+    path(
+        "professional/preview/project/"
+        "<uuid:reference>/submit/",
+        ProjectSubmitAPIView.as_view(),
+        name="professional-preview-project-submit",
+    ),
+
+]
+
+
+# FTA_PROJECT_HISTORY_ROUTE_V1
+
+from .professional_project_api import ProjectHistoryAPIView
+
+urlpatterns += [
+
+    path(
+        "professional/preview/project/history/",
+        ProjectHistoryAPIView.as_view(),
+        name="professional-preview-project-history",
+    ),
+
+]
+
+
+# FTA_GRADUATION_PREVIEW_ROUTE_V1
+urlpatterns += [
+    path(
+        'professional/preview/graduation/',
+        professional_completion_api.PreviewGraduation.as_view(),
+        name='professional-preview-graduation',
+    ),
+]
+
+
+# FTA_PROFESSIONAL_DOCUMENT_ROUTES_V1
+urlpatterns += [
+    path(
+        'professional/preview/graduation/<uuid:reference>/documents/<str:document_type>/',
+        professional_completion_api.PreviewGraduationDocument.as_view(),
+        name='professional-preview-graduation-document',
+    ),
+]
+
+
+# FTA_PROFESSIONAL_NOTES_V1
+from . import professional_notes_api
+
+urlpatterns += [
+    path(
+        "professional/preview/lessons/<int:lesson_id>/notes/",
+        professional_notes_api.Notes.as_view(),
+    ),
+    path(
+        "professional/preview/lessons/<int:lesson_id>/notes/<int:note_id>/",
+        professional_notes_api.NoteDetail.as_view(),
+    ),
+]
+
+
+# FTA_PROFESSIONAL_COMMUNITY_API_V1
+from . import professional_community_api as pro_community
+
+urlpatterns += [
+    path(
+        "professional/preview/lessons/<int:lesson_id>/discussions/",
+        pro_community.Discussions.as_view(),
+    ),
+    path(
+        "professional/preview/lessons/<int:lesson_id>/discussions/<int:discussion_id>/replies/",
+        pro_community.DiscussionReplies.as_view(),
+    ),
+    path(
+        "professional/preview/lessons/<int:lesson_id>/reviews/",
+        pro_community.Reviews.as_view(),
+    ),
+    path(
+        "professional/preview/lessons/<int:lesson_id>/announcements/",
+        pro_community.Announcements.as_view(),
+    ),
+]
+
+
+# FTA_PROFESSIONAL_ACTIVITY_API_V1
+from .professional_activity_api import (
+    ProfessionalLabs,
+    ProfessionalLabWorkspace,
+    ProfessionalClassrooms,
+    ProfessionalClassroomJoin,
+)
+
+urlpatterns += [
+    path(
+        "professional/preview/lessons/<int:lesson_id>/labs/",
+        ProfessionalLabs.as_view(),
+    ),
+    path(
+        "professional/preview/lessons/<int:lesson_id>/labs/<int:exercise_id>/",
+        ProfessionalLabWorkspace.as_view(),
+    ),
+    path(
+        "professional/preview/lessons/<int:lesson_id>/classrooms/",
+        ProfessionalClassrooms.as_view(),
+    ),
+    path(
+        "professional/preview/lessons/<int:lesson_id>/classrooms/<int:session_id>/join/",
+        ProfessionalClassroomJoin.as_view(),
+    ),
+]
+
+
+# FTA_UNIFIED_FACULTY_API_V1
+from .faculty_api import FacultyOverview
+
+urlpatterns += [
+    path(
+        "faculty/overview/",
+        FacultyOverview.as_view(),
+        name="faculty-overview",
+    ),
+]
+
+
+# FTA_PROFESSIONAL_FACULTY_LIVE_V1
+
+from .professional_faculty_live_api import (
+    FacultyProfessionalCourses,
+    FacultyProfessionalLessons,
+    FacultyProfessionalClassrooms,
+    FacultyProfessionalStart,
+    FacultyProfessionalJoin,
+)
+
+urlpatterns += [
+    path(
+        "faculty/professional/courses/",
+        FacultyProfessionalCourses.as_view(),
+        name="faculty-professional-courses",
+    ),
+    path(
+        "faculty/professional/courses/<int:course_id>/lessons/",
+        FacultyProfessionalLessons.as_view(),
+        name="faculty-professional-lessons",
+    ),
+    path(
+        "faculty/professional/classrooms/",
+        FacultyProfessionalClassrooms.as_view(),
+        name="faculty-professional-classrooms",
+    ),
+    path(
+        "faculty/professional/classrooms/<int:session_id>/start/",
+        FacultyProfessionalStart.as_view(),
+        name="faculty-professional-classroom-start",
+    ),
+    path(
+        "faculty/professional/classrooms/<int:session_id>/join/",
+        FacultyProfessionalJoin.as_view(),
+        name="faculty-professional-classroom-join",
+    ),
+]
+
+
+# FTA_PROFESSIONAL_CLASSROOM_END_ROUTE
+
+from .professional_faculty_live_api import (
+    FacultyProfessionalEnd,
+)
+
+urlpatterns += [
+    path(
+        "faculty/professional/classrooms/<int:session_id>/end/",
+        FacultyProfessionalEnd.as_view(),
+        name="faculty-professional-classroom-end",
+    ),
+]
+
+
+# FTA_PROFESSIONAL_CLASSROOM_DASHBOARD_V1
+from .professional_classroom_dashboard_api import (
+    ProfessionalClassroomDashboard,
+)
+
+urlpatterns += [
+    path(
+        "professional/preview/classrooms/",
+        ProfessionalClassroomDashboard.as_view(),
+        name="professional-classroom-dashboard",
+    ),
+]
+
+
+# FTA_PROFESSIONAL_PORTAL_V1
+from .professional_portal_api import ProfessionalPortal
+
+urlpatterns += [
+    path(
+        "professional/portal/",
+        ProfessionalPortal.as_view(),
+        name="professional-portal",
+    ),
+]
+
+
+# FTA_SIGNATURE_DISCOVERY_V1
+from .professional_discovery_api import ProfessionalDiscovery
+
+urlpatterns += [
+    path(
+        "professional/preview/discovery/",
+        ProfessionalDiscovery.as_view(),
+        name="professional-signature-discovery",
+    ),
+]
+
+
+# FTA_PROFESSIONAL_IDENTITY_V1
+from .professional_identity_api import ProfessionalIdentity
+
+urlpatterns += [
+    path(
+        "professional/identity/",
+        ProfessionalIdentity.as_view(),
+        name="professional-identity",
+    ),
+]

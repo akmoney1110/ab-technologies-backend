@@ -18,8 +18,8 @@ from .views import LoginSerializer
 from .academy_security_models import AcademySecurity, AcademyTrustedDevice, AcademyLoginChallenge
 from .services.academy_security_email import send_login_code
 
-ROLES = ('STUDENT','TEACHER','ADMIN','SUPER_ADMIN')
-PIN_ROLES = ('STUDENT','TEACHER')
+ROLES = ('STUDENT','TEACHER','ADMIN','SUPER_ADMIN','REFERRAL_PARTNER')
+PIN_ROLES = ('STUDENT','TEACHER','REFERRAL_PARTNER')
 def digest(value):
     return hmac.new(settings.SECRET_KEY.encode(), value.encode(), hashlib.sha256).hexdigest()
 def stamp(user):
@@ -129,6 +129,15 @@ class AcademyStep(Base):
                         if challenge.attempts>=5: challenge.delete()
                         else: challenge.save(update_fields=['attempts'])
                         return fail('Incorrect or expired code.')
+                    # FTA_REFERRAL_PARTNER_SECURITY_V1
+                    if user.role == "REFERRAL_PARTNER" and not user.is_email_verified:
+                        user.is_email_verified = True
+                        user.email_verified_at = now
+                        user.save(update_fields=[
+                            "is_email_verified",
+                            "email_verified_at",
+                        ])
+
                     # A verified OTP no longer blocks a fresh login.
                     security.last_otp = None
                     security.save(update_fields=["last_otp"])
@@ -147,14 +156,14 @@ class AcademyStep(Base):
                     AcademyTrustedDevice.objects.create(user=user,digest=digest(device),password_stamp=stamp(user),expires_at=now+timedelta(days=30))
                 challenge.delete()
                 refresh=_fta_issue_login_tokens(user)
-                return Response({'access':str(refresh.access_token),'refresh':str(refresh),'device_token':device,'user':{'id':user.pk,'email':user.email,'first_name':user.first_name,'last_name':user.last_name,'full_name':user.full_name,'phone':user.phone,'address':user.address,'role':user.role}})
+                return Response({'access':str(refresh.access_token),'refresh':str(refresh),'device_token':device,'user':{'id':user.pk,'email':user.email,'first_name':user.first_name,'last_name':user.last_name,'full_name':user.full_name,'phone':user.phone,'address':user.address,'role':user.role,'is_email_verified':user.is_email_verified}})
         if not deliver(challenge,user,email_code): return fail('Unable to send login code. Sign in again shortly.',503)
         return Response({'stage':'otp'})
 
 
 # FTA_SECURE_SESSION_LOGIN_V1
 def _fta_issue_login_tokens(user):
-    if user.role != "STUDENT":
+    if user.role not in ("STUDENT", "REFERRAL_PARTNER"):
         return RefreshToken.for_user(user)
 
     from .services.academy_session import create_academy_session

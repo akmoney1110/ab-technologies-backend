@@ -1,0 +1,259 @@
+.fta-evaluation {
+    --navy: #10254c;
+    --gold: #b59450;
+    max-width: 1150px;
+    margin: 0 auto;
+}
+
+.fta-evaluation * {
+    box-sizing: border-box;
+}
+
+.fta-back {
+    display: inline-block;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.fta-header {
+    background: var(--navy);
+    color: white;
+    padding: 35px;
+    border-radius: 14px;
+    border-bottom: 4px solid var(--gold);
+    margin-bottom: 25px;
+}
+
+.fta-header span {
+    color: #dfc38a;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.fta-header h1 {
+    color: white !important;
+    font-size: 30px;
+    font-weight: 700;
+    margin: 12px 0;
+}
+
+.fta-header p {
+    color: #d2dbea;
+    margin: 0;
+}
+
+.fta-summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.fta-summary > div,
+.fta-panel {
+    border: 1px solid var(--hairline-color);
+    background: var(--body-bg);
+    border-radius: 12px;
+    padding: 24px;
+}
+
+.fta-summary small,
+.fta-attachment small {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--body-quiet-color);
+}
+
+.fta-summary strong {
+    font-size: 17px;
+    overflow-wrap: anywhere;
+}
+
+.fta-panel {
+    margin-bottom: 24px;
+}
+
+.fta-panel h2 {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0 0 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--hairline-color);
+}
+
+.fta-panel h3 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-top: 22px;
+}
+
+.fta-prose {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.fta-break {
+    overflow-wrap: anywhere;
+}
+
+.fta-attachment {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    border-bottom: 1px solid var(--hairline-color);
+    padding: 16px 0;
+}
+
+.fta-attachment strong {
+    overflow-wrap: anywhere;
+}
+
+.fta-attachment small {
+    margin-top: 6px;
+}
+
+.fta-criterion {
+    border-bottom: 1px solid var(--hairline-color);
+    padding: 20px 0;
+}
+
+.fta-criterion-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.fta-criterion-heading h3 {
+    margin: 0;
+}
+
+.fta-mandatory {
+    display: inline-block;
+    color: #b59450;
+    font-size: 12px;
+    font-weight: 600;
+    margin: 10px 0;
+}
+
+.fta-evaluation label {
+    display: block;
+    font-weight: 600;
+    margin: 12px 0 8px;
+}
+
+.fta-evaluation input[type="number"] {
+    width: 130px;
+    padding: 12px;
+    border-radius: 7px;
+}
+
+.fta-evaluation textarea {
+    width: 100%;
+    max-width: 100%;
+    border-radius: 8px;
+    padding: 14px;
+    line-height: 1.7;
+}
+
+.fta-evaluation .fta-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 0;
+    font-weight: 400;
+}
+
+.fta-primary,
+.fta-outline {
+    display: inline-block;
+    padding: 12px 20px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.fta-primary {
+    background: var(--navy);
+    border: 1px solid var(--navy);
+    color: white !important;
+}
+
+.fta-outline {
+    background: var(--body-bg);
+    border: 1px solid var(--hairline-color);
+    color: var(--body-fg) !important;
+}
+
+.fta-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.fta-result {
+    border: 1px solid var(--gold);
+    border-radius: 10px;
+    padding: 25px;
+    margin: 20px 0;
+}
+
+.fta-result strong {
+    display: block;
+    font-size: 36px;
+    margin: 12px 0;
+}
+
+.fta-error {
+    border-left: 4px solid #b91c1c;
+    padding: 15px;
+    margin-bottom: 20px;
+    color: var(--error-fg);
+}
+
+.fta-muted {
+    color: var(--body-quiet-color);
+    line-height: 1.7;
+}
+
+.fta-footer {
+    text-align: center;
+    color: var(--body-quiet-color);
+    font-size: 11px;
+    letter-spacing: 1px;
+    padding: 25px;
+}
+
+@media (max-width: 800px) {
+    .fta-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .fta-header {
+        padding: 24px;
+    }
+
+    .fta-panel {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    .fta-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .fta-attachment,
+    .fta-criterion-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

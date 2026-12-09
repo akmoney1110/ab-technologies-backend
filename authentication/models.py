@@ -54,6 +54,7 @@ class User(AbstractBaseUser, PermissionsMixin):
         TEACHER = "TEACHER", "Teacher"
         STAFF = "STAFF", "Staff"
         CLIENT = "CLIENT", "Client"
+        REFERRAL_PARTNER = "REFERRAL_PARTNER", "Referral Partner"
 
     email = models.EmailField(
         unique=True,

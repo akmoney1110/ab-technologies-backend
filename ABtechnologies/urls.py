@@ -58,3 +58,14 @@ if settings.DEBUG:
         settings.MEDIA_URL,
         document_root=settings.MEDIA_ROOT,
     )
+
+
+# FTA_FINANCE_URLS_V1
+from django.urls import path, include
+
+urlpatterns += [
+    path(
+        "api/academy-finance/",
+        include("academy_finance.urls")
+    ),
+]

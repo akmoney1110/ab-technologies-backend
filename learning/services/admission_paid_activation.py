@@ -71,6 +71,9 @@ def _activate_paid(*, user, reference):
     ensure_student_membership(user, app.organization)
     enrollment = AcademicEnrollment.objects.create(academic_year=year, student=user, organization=app.organization, level=app.level, curriculum=app.curriculum, learning_mode=app.learning_mode, status='ENROLLED', total_lessons=AcademicLesson.objects.filter(module__subject__term__level=app.level, module__subject__term__curriculum=app.curriculum).count())
     AcademicFormCycle.objects.create(enrollment=enrollment, number=1, status='ACTIVE', is_current=True)
+    # FTA_CLASS_FULFILLMENT_V1
+    from .enrollment_class_fulfillment import schedule_class_placement
+    schedule_class_placement(enrollment=enrollment)
     if promotion is not None:
         from django.utils import timezone
         promotion.to_enrollment = enrollment

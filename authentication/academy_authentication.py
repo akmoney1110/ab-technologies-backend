@@ -28,7 +28,7 @@ class AcademyJWTAuthentication(JWTAuthentication):
 
         user, token = result
 
-        if user.role != "STUDENT":
+        if user.role not in ("STUDENT", "REFERRAL_PARTNER"):
             return result
 
         path = request.path_info

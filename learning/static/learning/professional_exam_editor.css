@@ -1,0 +1,195 @@
+.fta-exam-studio {
+    max-width: 1050px;
+    margin: 12px 0 20px;
+    font-family: inherit;
+    color: #10254c;
+}
+
+.fta-exam-toolbar {
+    background: #10254c;
+    color: #fff;
+    padding: 20px;
+    border-radius: 10px 10px 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.fta-exam-stats {
+    padding: 14px 20px;
+    background: #f3f5f9;
+    color: #52637b;
+    border: 1px solid #e1e6ee;
+    font-size: 13px;
+}
+
+.fta-exam-card {
+    background: #fff;
+    border: 1px solid #dce3ec;
+    border-left: 4px solid #c5a059;
+    border-radius: 10px;
+    margin: 16px 0;
+    padding: 22px;
+    box-shadow: 0 3px 12px rgba(16,37,76,.04);
+}
+
+.fta-exam-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 16px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid #e7ebf1;
+}
+
+.fta-exam-field {
+    margin-bottom: 16px;
+    min-width: 0;
+}
+
+.fta-exam-studio label {
+    display: block !important;
+    float: none !important;
+    width: auto !important;
+    color: #10254c !important;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.fta-exam-studio .fta-exam-input {
+    box-sizing: border-box;
+    width: 100% !important;
+    max-width: 100%;
+    background: #fff;
+    color: #10254c;
+    border: 1px solid #ccd5e1;
+    border-radius: 7px;
+    padding: 11px 12px;
+    height: auto;
+    font-size: 14px;
+}
+
+.fta-exam-input:focus {
+    outline: 2px solid rgba(197,160,89,.25);
+    border-color: #c5a059 !important;
+}
+
+.fta-exam-settings {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 18px;
+}
+
+.fta-exam-options {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.fta-exam-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    border: 1px solid #e0e6ef;
+    border-radius: 8px;
+    background: #f8fafc;
+}
+
+.fta-exam-option input[type="radio"],
+.fta-exam-option input[type="checkbox"] {
+    accent-color: #10254c;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.fta-exam-option .fta-exam-input {
+    flex: 1;
+    min-width: 0;
+}
+
+.fta-exam-btn {
+    cursor: pointer;
+    border: 1px solid #ccd5e1;
+    border-radius: 7px;
+    padding: 10px 14px;
+    background: #fff;
+    color: #10254c;
+    font-weight: 600;
+}
+
+.fta-exam-btn.primary {
+    background: #c5a059;
+    border-color: #c5a059;
+    color: #10254c;
+}
+
+.fta-exam-btn.danger {
+    color: #a92c35;
+    border-color: #efd4d6;
+}
+
+.fta-exam-json {
+    max-width: 1050px;
+    padding: 16px;
+    border: 1px solid #ccd5e1;
+    border-radius: 8px;
+    margin: 15px 0;
+}
+
+.fta-exam-json summary {
+    cursor: pointer;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.fta-exam-json textarea {
+    width: 100% !important;
+    box-sizing: border-box;
+    font-family: monospace;
+}
+
+.fta-exam-policy {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0,1fr));
+    gap: 12px;
+    max-width: 850px;
+}
+
+.fta-exam-policy > div {
+    padding: 20px;
+    background: #f3f5f9;
+    border: 1px solid #dce3ec;
+    border-radius: 8px;
+    color: #10254c;
+}
+
+.fta-exam-policy strong {
+    display: block;
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.fta-exam-policy span {
+    display: block;
+    font-size: 12px;
+    color: #52637b;
+}
+
+@media (max-width: 767px) {
+    .fta-exam-settings,
+    .fta-exam-policy {
+        grid-template-columns: 1fr;
+    }
+
+    .fta-exam-toolbar {
+        flex-wrap: wrap;
+    }
+
+    .fta-exam-card {
+        padding: 14px;
+    }
+}

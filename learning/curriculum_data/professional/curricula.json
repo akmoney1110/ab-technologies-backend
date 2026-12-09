@@ -1,0 +1,6694 @@
+[
+  {
+    "code": "SW-001",
+    "title": "Software Engineering",
+    "modules": [
+      {
+        "title": "Requirements",
+        "lessons": [
+          "stakeholder interviews",
+          "user stories",
+          "acceptance criteria",
+          "requirements traceability"
+        ]
+      },
+      {
+        "title": "Programming",
+        "lessons": [
+          "types and control flow",
+          "functions and errors",
+          "object orientation",
+          "modularity"
+        ]
+      },
+      {
+        "title": "Algorithms",
+        "lessons": [
+          "complexity",
+          "collections",
+          "trees and graphs",
+          "searching and sorting"
+        ]
+      },
+      {
+        "title": "Engineering workflow",
+        "lessons": [
+          "Git branches",
+          "code review",
+          "build systems",
+          "dependency management"
+        ]
+      },
+      {
+        "title": "Architecture",
+        "lessons": [
+          "layered systems",
+          "design patterns",
+          "domain modeling",
+          "architectural tradeoffs"
+        ]
+      },
+      {
+        "title": "Data and APIs",
+        "lessons": [
+          "relational modeling",
+          "transactions",
+          "HTTP contracts",
+          "integration testing"
+        ]
+      },
+      {
+        "title": "Quality",
+        "lessons": [
+          "unit testing",
+          "integration testing",
+          "static analysis",
+          "performance testing"
+        ]
+      },
+      {
+        "title": "Security",
+        "lessons": [
+          "threat modeling",
+          "authentication",
+          "authorization",
+          "secure dependencies"
+        ]
+      },
+      {
+        "title": "Delivery",
+        "lessons": [
+          "CI/CD",
+          "containers",
+          "observability",
+          "rollback and maintenance"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "requirements specification",
+          "implementation",
+          "test evidence",
+          "deployment and handover"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "SW-002",
+    "title": "Computer Programming",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "variables and types",
+          "expressions",
+          "input and output",
+          "debugging"
+        ]
+      },
+      {
+        "title": "Control flow",
+        "lessons": [
+          "conditions",
+          "loops",
+          "nested iteration",
+          "validation"
+        ]
+      },
+      {
+        "title": "Functions",
+        "lessons": [
+          "parameters",
+          "return values",
+          "scope",
+          "recursion"
+        ]
+      },
+      {
+        "title": "Collections",
+        "lessons": [
+          "lists",
+          "maps",
+          "sets",
+          "tuples"
+        ]
+      },
+      {
+        "title": "Object orientation",
+        "lessons": [
+          "classes",
+          "encapsulation",
+          "inheritance",
+          "composition"
+        ]
+      },
+      {
+        "title": "Algorithms",
+        "lessons": [
+          "complexity",
+          "searching",
+          "sorting",
+          "problem decomposition"
+        ]
+      },
+      {
+        "title": "Persistence",
+        "lessons": [
+          "text files",
+          "JSON",
+          "CSV",
+          "exceptions"
+        ]
+      },
+      {
+        "title": "Professional practice",
+        "lessons": [
+          "Git",
+          "unit tests",
+          "refactoring",
+          "documentation"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "command-line application",
+          "data persistence",
+          "automated tests",
+          "user guide"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "SW-003",
+    "title": "Frontend Web Development",
+    "modules": [
+      {
+        "title": "Web foundations",
+        "lessons": [
+          "HTTP",
+          "semantic HTML",
+          "forms",
+          "browser developer tools"
+        ]
+      },
+      {
+        "title": "CSS",
+        "lessons": [
+          "cascade",
+          "box model",
+          "flexbox",
+          "grid",
+          "responsive layouts"
+        ]
+      },
+      {
+        "title": "JavaScript",
+        "lessons": [
+          "types",
+          "functions",
+          "arrays",
+          "DOM events",
+          "asynchronous requests"
+        ]
+      },
+      {
+        "title": "Accessibility",
+        "lessons": [
+          "keyboard navigation",
+          "semantic landmarks",
+          "accessible forms",
+          "contrast"
+        ]
+      },
+      {
+        "title": "Application development",
+        "lessons": [
+          "components",
+          "state",
+          "routing",
+          "API integration"
+        ]
+      },
+      {
+        "title": "Quality",
+        "lessons": [
+          "browser testing",
+          "component tests",
+          "performance profiling",
+          "cross-browser compatibility"
+        ]
+      },
+      {
+        "title": "Security and delivery",
+        "lessons": [
+          "XSS prevention",
+          "safe token handling",
+          "bundling",
+          "static hosting"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "responsive application",
+          "accessible interactions",
+          "API integration",
+          "deployment"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "SW-004",
+    "title": "Backend Web Development",
+    "modules": [
+      {
+        "title": "Programming",
+        "lessons": [
+          "server-side language",
+          "functions and classes",
+          "exceptions",
+          "dependency management"
+        ]
+      },
+      {
+        "title": "HTTP",
+        "lessons": [
+          "methods",
+          "status codes",
+          "headers",
+          "request lifecycle"
+        ]
+      },
+      {
+        "title": "Server frameworks",
+        "lessons": [
+          "routing",
+          "middleware",
+          "validation",
+          "configuration"
+        ]
+      },
+      {
+        "title": "Databases",
+        "lessons": [
+          "SQL",
+          "relational design",
+          "migrations",
+          "transactions"
+        ]
+      },
+      {
+        "title": "API engineering",
+        "lessons": [
+          "REST",
+          "pagination",
+          "versioning",
+          "documentation"
+        ]
+      },
+      {
+        "title": "Security",
+        "lessons": [
+          "password hashing",
+          "authorization",
+          "injection prevention",
+          "rate limiting"
+        ]
+      },
+      {
+        "title": "Reliability",
+        "lessons": [
+          "caching",
+          "queues",
+          "logging",
+          "concurrency"
+        ]
+      },
+      {
+        "title": "Delivery",
+        "lessons": [
+          "tests",
+          "containers",
+          "deployment",
+          "monitoring"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "authenticated API",
+          "database migrations",
+          "integration tests",
+          "operations guide"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "SW-005",
+    "title": "Full-Stack Web Development",
+    "modules": [
+      {
+        "title": "Web foundations",
+        "lessons": [
+          "semantic HTML",
+          "CSS layouts",
+          "JavaScript",
+          "HTTP"
+        ]
+      },
+      {
+        "title": "Frontend",
+        "lessons": [
+          "components",
+          "state",
+          "routing",
+          "accessible forms"
+        ]
+      },
+      {
+        "title": "Backend",
+        "lessons": [
+          "routing",
+          "middleware",
+          "validation",
+          "error handling"
+        ]
+      },
+      {
+        "title": "Database",
+        "lessons": [
+          "schema design",
+          "SQL",
+          "ORM",
+          "transactions"
+        ]
+      },
+      {
+        "title": "Integration",
+        "lessons": [
+          "REST contracts",
+          "authentication",
+          "authorization",
+          "file handling"
+        ]
+      },
+      {
+        "title": "Quality",
+        "lessons": [
+          "unit tests",
+          "end-to-end tests",
+          "performance",
+          "security review"
+        ]
+      },
+      {
+        "title": "Deployment",
+        "lessons": [
+          "Git workflow",
+          "CI/CD",
+          "containers",
+          "monitoring"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "full-stack product",
+          "database",
+          "test suite",
+          "production deployment"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "SW-006",
+    "title": "Mobile Application Development",
+    "modules": [
+      {
+        "title": "Mobile foundations",
+        "lessons": [
+          "platform architecture",
+          "development environment",
+          "application lifecycle",
+          "device constraints"
+        ]
+      },
+      {
+        "title": "UI",
+        "lessons": [
+          "layouts",
+          "navigation",
+          "gestures",
+          "accessibility"
+        ]
+      },
+      {
+        "title": "Programming",
+        "lessons": [
+          "state",
+          "asynchronous tasks",
+          "architecture",
+          "dependency injection"
+        ]
+      },
+      {
+        "title": "Data",
+        "lessons": [
+          "local persistence",
+          "REST integration",
+          "offline synchronization",
+          "caching"
+        ]
+      },
+      {
+        "title": "Device integration",
+        "lessons": [
+          "permissions",
+          "notifications",
+          "camera and location",
+          "background work"
+        ]
+      },
+      {
+        "title": "Quality",
+        "lessons": [
+          "emulator testing",
+          "device testing",
+          "performance",
+          "privacy"
+        ]
+      },
+      {
+        "title": "Release",
+        "lessons": [
+          "signing",
+          "store requirements",
+          "crash reporting",
+          "updates"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "mobile application",
+          "offline workflow",
+          "tests",
+          "release package"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "SW-007",
+    "title": "Desktop Application Development",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "desktop runtimes",
+          "event loop",
+          "project setup",
+          "packaging choices"
+        ]
+      },
+      {
+        "title": "UI",
+        "lessons": [
+          "windows",
+          "widgets",
+          "menus",
+          "keyboard accessibility"
+        ]
+      },
+      {
+        "title": "Architecture",
+        "lessons": [
+          "MVC or MVVM",
+          "state",
+          "event handling",
+          "threading"
+        ]
+      },
+      {
+        "title": "Data",
+        "lessons": [
+          "local databases",
+          "file formats",
+          "preferences",
+          "import and export"
+        ]
+      },
+      {
+        "title": "System integration",
+        "lessons": [
+          "filesystem permissions",
+          "printing",
+          "IPC",
+          "background tasks"
+        ]
+      },
+      {
+        "title": "Quality",
+        "lessons": [
+          "unit tests",
+          "UI tests",
+          "memory profiling",
+          "secure updates"
+        ]
+      },
+      {
+        "title": "Distribution",
+        "lessons": [
+          "installers",
+          "signing",
+          "platform compatibility",
+          "crash reporting"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "desktop utility",
+          "persistent data",
+          "installer",
+          "documentation"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "SW-008",
+    "title": "Data Analysis",
+    "modules": [
+      {
+        "title": "Data foundations",
+        "lessons": [
+          "analytical questions",
+          "data types",
+          "measurement scales",
+          "data ethics"
+        ]
+      },
+      {
+        "title": "Spreadsheets",
+        "lessons": [
+          "formulas",
+          "lookups",
+          "pivot tables",
+          "validation"
+        ]
+      },
+      {
+        "title": "SQL",
+        "lessons": [
+          "filtering",
+          "joins",
+          "aggregation",
+          "window functions"
+        ]
+      },
+      {
+        "title": "Python analysis",
+        "lessons": [
+          "notebooks",
+          "pandas",
+          "missing values",
+          "transformations"
+        ]
+      },
+      {
+        "title": "Statistics",
+        "lessons": [
+          "descriptive measures",
+          "probability",
+          "sampling",
+          "confidence intervals",
+          "hypothesis tests"
+        ]
+      },
+      {
+        "title": "Visualization",
+        "lessons": [
+          "chart selection",
+          "distributions",
+          "relationships",
+          "misleading graphics"
+        ]
+      },
+      {
+        "title": "Business intelligence",
+        "lessons": [
+          "data models",
+          "measures",
+          "dashboards",
+          "KPI definitions"
+        ]
+      },
+      {
+        "title": "Analysis workflow",
+        "lessons": [
+          "exploratory analysis",
+          "reproducibility",
+          "data quality",
+          "communicating uncertainty"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "clean dataset",
+          "SQL analysis",
+          "dashboard",
+          "decision report"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "SW-009",
+    "title": "Data Science",
+    "modules": [
+      {
+        "title": "Mathematics",
+        "lessons": [
+          "linear algebra",
+          "probability",
+          "calculus",
+          "optimization"
+        ]
+      },
+      {
+        "title": "Programming",
+        "lessons": [
+          "Python",
+          "NumPy",
+          "pandas",
+          "reproducible notebooks"
+        ]
+      },
+      {
+        "title": "Statistics",
+        "lessons": [
+          "sampling",
+          "estimation",
+          "hypothesis testing",
+          "regression"
+        ]
+      },
+      {
+        "title": "Data preparation",
+        "lessons": [
+          "missingness",
+          "encoding",
+          "feature engineering",
+          "leakage"
+        ]
+      },
+      {
+        "title": "Machine learning",
+        "lessons": [
+          "supervised models",
+          "unsupervised models",
+          "cross-validation",
+          "metrics"
+        ]
+      },
+      {
+        "title": "Advanced modeling",
+        "lessons": [
+          "ensembles",
+          "time series",
+          "interpretability",
+          "uncertainty"
+        ]
+      },
+      {
+        "title": "Responsible practice",
+        "lessons": [
+          "bias",
+          "privacy",
+          "experiment design",
+          "reproducibility"
+        ]
+      },
+      {
+        "title": "Deployment",
+        "lessons": [
+          "model packaging",
+          "inference",
+          "monitoring",
+          "drift"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "research question",
+          "validated model",
+          "error analysis",
+          "reproducible report"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "SW-010",
+    "title": "Data Engineering",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "data formats",
+          "SQL",
+          "Python",
+          "Linux"
+        ]
+      },
+      {
+        "title": "Data modeling",
+        "lessons": [
+          "normalization",
+          "dimensional modeling",
+          "keys",
+          "schema evolution"
+        ]
+      },
+      {
+        "title": "Ingestion",
+        "lessons": [
+          "APIs",
+          "batch extraction",
+          "change data capture",
+          "validation"
+        ]
+      },
+      {
+        "title": "Processing",
+        "lessons": [
+          "distributed computing",
+          "partitioning",
+          "transformations",
+          "optimization"
+        ]
+      },
+      {
+        "title": "Storage",
+        "lessons": [
+          "warehouses",
+          "lakes",
+          "lakehouses",
+          "file formats"
+        ]
+      },
+      {
+        "title": "Streaming",
+        "lessons": [
+          "event brokers",
+          "windows",
+          "delivery semantics",
+          "replay"
+        ]
+      },
+      {
+        "title": "Orchestration",
+        "lessons": [
+          "DAGs",
+          "retries",
+          "backfills",
+          "dependencies"
+        ]
+      },
+      {
+        "title": "Governance",
+        "lessons": [
+          "lineage",
+          "access control",
+          "quality checks",
+          "retention"
+        ]
+      },
+      {
+        "title": "Operations",
+        "lessons": [
+          "monitoring",
+          "cost",
+          "recovery",
+          "infrastructure automation"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "ingestion pipeline",
+          "warehouse model",
+          "quality tests",
+          "operational dashboard"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "SW-011",
+    "title": "Artificial Intelligence Engineering",
+    "modules": [
+      {
+        "title": "Mathematics",
+        "lessons": [
+          "vectors and matrices",
+          "probability",
+          "gradients",
+          "optimization"
+        ]
+      },
+      {
+        "title": "Programming",
+        "lessons": [
+          "Python",
+          "numerical computing",
+          "data pipelines",
+          "testing"
+        ]
+      },
+      {
+        "title": "Machine learning",
+        "lessons": [
+          "regression",
+          "classification",
+          "clustering",
+          "evaluation"
+        ]
+      },
+      {
+        "title": "Deep learning",
+        "lessons": [
+          "neural networks",
+          "backpropagation",
+          "regularization",
+          "training"
+        ]
+      },
+      {
+        "title": "AI domains",
+        "lessons": [
+          "computer vision",
+          "natural language processing",
+          "sequence models",
+          "reinforcement learning foundations"
+        ]
+      },
+      {
+        "title": "Generative AI",
+        "lessons": [
+          "transformers",
+          "embeddings",
+          "retrieval",
+          "evaluation"
+        ]
+      },
+      {
+        "title": "Engineering",
+        "lessons": [
+          "inference APIs",
+          "acceleration",
+          "model versioning",
+          "monitoring"
+        ]
+      },
+      {
+        "title": "Responsible AI",
+        "lessons": [
+          "fairness",
+          "privacy",
+          "robustness",
+          "human oversight"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "AI system design",
+          "model evaluation",
+          "deployment",
+          "risk documentation"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "SW-012",
+    "title": "Machine Learning Engineering",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "probability",
+          "linear algebra",
+          "Python",
+          "optimization"
+        ]
+      },
+      {
+        "title": "Data pipelines",
+        "lessons": [
+          "validation",
+          "feature stores",
+          "preprocessing",
+          "leakage prevention"
+        ]
+      },
+      {
+        "title": "Models",
+        "lessons": [
+          "regression",
+          "classification",
+          "ensembles",
+          "clustering"
+        ]
+      },
+      {
+        "title": "Evaluation",
+        "lessons": [
+          "cross-validation",
+          "tuning",
+          "calibration",
+          "error analysis"
+        ]
+      },
+      {
+        "title": "Deep learning",
+        "lessons": [
+          "neural networks",
+          "training loops",
+          "transfer learning",
+          "regularization"
+        ]
+      },
+      {
+        "title": "MLOps",
+        "lessons": [
+          "experiment tracking",
+          "model registry",
+          "CI/CD",
+          "reproducibility"
+        ]
+      },
+      {
+        "title": "Serving",
+        "lessons": [
+          "batch inference",
+          "online inference",
+          "latency",
+          "scaling"
+        ]
+      },
+      {
+        "title": "Monitoring",
+        "lessons": [
+          "drift",
+          "feedback",
+          "retraining",
+          "fairness"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "production ML pipeline",
+          "benchmark",
+          "serving endpoint",
+          "monitoring plan"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "SW-013",
+    "title": "Generative AI and Automation",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "language models",
+          "tokens",
+          "embeddings",
+          "limitations"
+        ]
+      },
+      {
+        "title": "Prompt design",
+        "lessons": [
+          "instructions",
+          "structured outputs",
+          "examples",
+          "evaluation"
+        ]
+      },
+      {
+        "title": "Retrieval",
+        "lessons": [
+          "document ingestion",
+          "chunking",
+          "vector search",
+          "citations"
+        ]
+      },
+      {
+        "title": "Integration",
+        "lessons": [
+          "model APIs",
+          "tool calling",
+          "workflow orchestration",
+          "error handling"
+        ]
+      },
+      {
+        "title": "Automation",
+        "lessons": [
+          "triggers",
+          "approvals",
+          "idempotency",
+          "audit logs"
+        ]
+      },
+      {
+        "title": "Quality",
+        "lessons": [
+          "test datasets",
+          "hallucination measurement",
+          "prompt injection defense",
+          "cost control"
+        ]
+      },
+      {
+        "title": "Governance",
+        "lessons": [
+          "privacy",
+          "copyright",
+          "human review",
+          "access control"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "grounded assistant",
+          "automated workflow",
+          "evaluation suite",
+          "safety controls"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "SW-014",
+    "title": "Database Administration",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "relational architecture",
+          "SQL",
+          "database installation",
+          "configuration"
+        ]
+      },
+      {
+        "title": "Design",
+        "lessons": [
+          "normalization",
+          "constraints",
+          "indexes",
+          "views"
+        ]
+      },
+      {
+        "title": "Transactions",
+        "lessons": [
+          "isolation",
+          "locking",
+          "deadlocks",
+          "recovery logs"
+        ]
+      },
+      {
+        "title": "Administration",
+        "lessons": [
+          "roles",
+          "privileges",
+          "auditing",
+          "encryption"
+        ]
+      },
+      {
+        "title": "Performance",
+        "lessons": [
+          "execution plans",
+          "statistics",
+          "query tuning",
+          "capacity planning"
+        ]
+      },
+      {
+        "title": "Reliability",
+        "lessons": [
+          "backups",
+          "point-in-time recovery",
+          "replication",
+          "failover"
+        ]
+      },
+      {
+        "title": "Operations",
+        "lessons": [
+          "migrations",
+          "upgrades",
+          "monitoring",
+          "incident response"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "database deployment",
+          "restore drill",
+          "performance report",
+          "security audit"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "SW-015",
+    "title": "Cloud Computing",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "service models",
+          "shared responsibility",
+          "regions",
+          "virtualization"
+        ]
+      },
+      {
+        "title": "Identity",
+        "lessons": [
+          "IAM",
+          "roles",
+          "least privilege",
+          "secrets"
+        ]
+      },
+      {
+        "title": "Networking",
+        "lessons": [
+          "virtual networks",
+          "routing",
+          "firewalls",
+          "load balancing"
+        ]
+      },
+      {
+        "title": "Compute",
+        "lessons": [
+          "virtual machines",
+          "containers",
+          "serverless",
+          "autoscaling"
+        ]
+      },
+      {
+        "title": "Storage",
+        "lessons": [
+          "object storage",
+          "block storage",
+          "managed databases",
+          "backups"
+        ]
+      },
+      {
+        "title": "Infrastructure",
+        "lessons": [
+          "declarative provisioning",
+          "state",
+          "configuration",
+          "CI/CD"
+        ]
+      },
+      {
+        "title": "Reliability",
+        "lessons": [
+          "availability zones",
+          "monitoring",
+          "disaster recovery",
+          "service objectives"
+        ]
+      },
+      {
+        "title": "Governance",
+        "lessons": [
+          "cost budgets",
+          "tagging",
+          "compliance",
+          "security posture"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "resilient cloud application",
+          "infrastructure code",
+          "cost estimate",
+          "recovery test"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "SW-016",
+    "title": "DevOps Engineering",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "Linux",
+          "shell scripting",
+          "Git",
+          "networking"
+        ]
+      },
+      {
+        "title": "Build engineering",
+        "lessons": [
+          "dependencies",
+          "artifacts",
+          "reproducible builds",
+          "versioning"
+        ]
+      },
+      {
+        "title": "CI/CD",
+        "lessons": [
+          "pipelines",
+          "automated tests",
+          "approvals",
+          "rollback"
+        ]
+      },
+      {
+        "title": "Containers",
+        "lessons": [
+          "images",
+          "registries",
+          "networking",
+          "volumes"
+        ]
+      },
+      {
+        "title": "Orchestration",
+        "lessons": [
+          "Kubernetes workloads",
+          "services",
+          "configuration",
+          "scaling"
+        ]
+      },
+      {
+        "title": "Infrastructure",
+        "lessons": [
+          "Terraform concepts",
+          "configuration management",
+          "secrets",
+          "environments"
+        ]
+      },
+      {
+        "title": "Observability",
+        "lessons": [
+          "metrics",
+          "logs",
+          "traces",
+          "alerting"
+        ]
+      },
+      {
+        "title": "Reliability and security",
+        "lessons": [
+          "SLOs",
+          "incident response",
+          "supply-chain security",
+          "recovery"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "automated delivery pipeline",
+          "infrastructure",
+          "monitoring",
+          "rollback drill"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "SW-017",
+    "title": "Cybersecurity",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "security principles",
+          "operating systems",
+          "networking",
+          "threat models"
+        ]
+      },
+      {
+        "title": "Application security",
+        "lessons": [
+          "secure coding",
+          "OWASP risks",
+          "dependency security",
+          "input validation"
+        ]
+      },
+      {
+        "title": "Identity",
+        "lessons": [
+          "authentication",
+          "authorization",
+          "cryptography",
+          "secrets"
+        ]
+      },
+      {
+        "title": "Defensive engineering",
+        "lessons": [
+          "hardening",
+          "endpoint controls",
+          "segmentation",
+          "patching"
+        ]
+      },
+      {
+        "title": "Detection",
+        "lessons": [
+          "logs",
+          "SIEM concepts",
+          "alert triage",
+          "incident response"
+        ]
+      },
+      {
+        "title": "Risk",
+        "lessons": [
+          "asset inventory",
+          "vulnerability management",
+          "governance",
+          "privacy"
+        ]
+      },
+      {
+        "title": "Recovery",
+        "lessons": [
+          "backups",
+          "business continuity",
+          "evidence handling",
+          "reporting"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "defensive assessment of a sandbox application",
+          "remediation",
+          "detection tests",
+          "risk report"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "SW-018",
+    "title": "Ethical Hacking and Penetration Testing",
+    "modules": [
+      {
+        "title": "Professional scope",
+        "lessons": [
+          "written authorization",
+          "rules of engagement",
+          "lab isolation",
+          "reporting ethics"
+        ]
+      },
+      {
+        "title": "Foundations",
+        "lessons": [
+          "Linux",
+          "TCP/IP",
+          "HTTP",
+          "application architecture"
+        ]
+      },
+      {
+        "title": "Assessment methodology",
+        "lessons": [
+          "asset inventory",
+          "vulnerability classification",
+          "evidence quality",
+          "risk scoring"
+        ]
+      },
+      {
+        "title": "Web security labs",
+        "lessons": [
+          "access control flaws",
+          "input validation flaws",
+          "session weaknesses",
+          "remediation verification"
+        ]
+      },
+      {
+        "title": "System security labs",
+        "lessons": [
+          "configuration review",
+          "privilege boundaries",
+          "patch validation",
+          "defensive controls"
+        ]
+      },
+      {
+        "title": "Reporting",
+        "lessons": [
+          "reproducibility",
+          "impact analysis",
+          "remediation priorities",
+          "retesting"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "authorized sandbox assessment",
+          "evidence report",
+          "remediation plan",
+          "retest report"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "SW-019",
+    "title": "UI/UX Design",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "human-centered design",
+          "usability principles",
+          "accessibility",
+          "product constraints"
+        ]
+      },
+      {
+        "title": "Research",
+        "lessons": [
+          "interviews",
+          "observation",
+          "surveys",
+          "synthesis"
+        ]
+      },
+      {
+        "title": "Information architecture",
+        "lessons": [
+          "user journeys",
+          "task flows",
+          "navigation",
+          "card sorting"
+        ]
+      },
+      {
+        "title": "Interaction design",
+        "lessons": [
+          "wireframes",
+          "states",
+          "feedback",
+          "error prevention"
+        ]
+      },
+      {
+        "title": "Visual design",
+        "lessons": [
+          "typography",
+          "color",
+          "spacing",
+          "design systems"
+        ]
+      },
+      {
+        "title": "Prototyping",
+        "lessons": [
+          "interactive prototypes",
+          "responsive behavior",
+          "component variants",
+          "handoff"
+        ]
+      },
+      {
+        "title": "Evaluation",
+        "lessons": [
+          "usability tests",
+          "accessibility audits",
+          "metrics",
+          "iteration"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "research portfolio",
+          "prototype",
+          "usability findings",
+          "design specification"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "SW-020",
+    "title": "Graphic Design",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "composition",
+          "visual hierarchy",
+          "typography",
+          "color theory"
+        ]
+      },
+      {
+        "title": "Digital tools",
+        "lessons": [
+          "raster editing",
+          "vector drawing",
+          "layers",
+          "masks"
+        ]
+      },
+      {
+        "title": "Identity",
+        "lessons": [
+          "logo systems",
+          "brand guidelines",
+          "iconography",
+          "visual consistency"
+        ]
+      },
+      {
+        "title": "Editorial",
+        "lessons": [
+          "grids",
+          "typesetting",
+          "layout",
+          "image selection"
+        ]
+      },
+      {
+        "title": "Production",
+        "lessons": [
+          "color spaces",
+          "resolution",
+          "bleed",
+          "export formats"
+        ]
+      },
+      {
+        "title": "Digital design",
+        "lessons": [
+          "social assets",
+          "campaign layouts",
+          "accessibility",
+          "asset optimization"
+        ]
+      },
+      {
+        "title": "Professional practice",
+        "lessons": [
+          "briefs",
+          "licensing",
+          "feedback",
+          "file organization"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "brand identity",
+          "campaign assets",
+          "print-ready files",
+          "portfolio presentation"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "SW-021",
+    "title": "Game Development",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "game loops",
+          "programming",
+          "vectors",
+          "coordinate systems"
+        ]
+      },
+      {
+        "title": "Game engines",
+        "lessons": [
+          "scenes",
+          "entities",
+          "input",
+          "asset pipelines"
+        ]
+      },
+      {
+        "title": "Gameplay",
+        "lessons": [
+          "movement",
+          "collision",
+          "physics",
+          "state machines"
+        ]
+      },
+      {
+        "title": "Design",
+        "lessons": [
+          "mechanics",
+          "levels",
+          "balancing",
+          "player feedback"
+        ]
+      },
+      {
+        "title": "Graphics and audio",
+        "lessons": [
+          "animation",
+          "materials",
+          "lighting",
+          "sound integration"
+        ]
+      },
+      {
+        "title": "Systems",
+        "lessons": [
+          "UI",
+          "save data",
+          "AI behavior",
+          "multiplayer foundations"
+        ]
+      },
+      {
+        "title": "Quality",
+        "lessons": [
+          "profiling",
+          "playtesting",
+          "accessibility",
+          "debugging"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "playable game",
+          "level design",
+          "performance tests",
+          "distribution build"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "SW-022",
+    "title": "Software Testing and Quality Assurance",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "quality models",
+          "test levels",
+          "lifecycle",
+          "risk-based testing"
+        ]
+      },
+      {
+        "title": "Test design",
+        "lessons": [
+          "equivalence classes",
+          "boundary values",
+          "decision tables",
+          "exploratory testing"
+        ]
+      },
+      {
+        "title": "Defect management",
+        "lessons": [
+          "reproduction",
+          "severity",
+          "prioritization",
+          "traceability"
+        ]
+      },
+      {
+        "title": "Automation",
+        "lessons": [
+          "unit tests",
+          "API tests",
+          "browser tests",
+          "test data"
+        ]
+      },
+      {
+        "title": "Nonfunctional testing",
+        "lessons": [
+          "performance",
+          "accessibility",
+          "compatibility",
+          "security testing foundations"
+        ]
+      },
+      {
+        "title": "Delivery",
+        "lessons": [
+          "CI integration",
+          "flaky tests",
+          "coverage",
+          "release gates"
+        ]
+      },
+      {
+        "title": "Quality management",
+        "lessons": [
+          "metrics",
+          "test plans",
+          "regression strategy",
+          "reporting"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "test strategy",
+          "automated suite",
+          "defect reports",
+          "release recommendation"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "SW-023",
+    "title": "Blockchain and Web3 Development",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "distributed ledgers",
+          "hashing",
+          "digital signatures",
+          "consensus"
+        ]
+      },
+      {
+        "title": "Networks",
+        "lessons": [
+          "transactions",
+          "wallets",
+          "nodes",
+          "fees"
+        ]
+      },
+      {
+        "title": "Smart contracts",
+        "lessons": [
+          "contract language",
+          "state",
+          "events",
+          "access control"
+        ]
+      },
+      {
+        "title": "Security",
+        "lessons": [
+          "reentrancy concepts",
+          "arithmetic risks",
+          "key management",
+          "audit methods"
+        ]
+      },
+      {
+        "title": "Applications",
+        "lessons": [
+          "client integration",
+          "wallet UX",
+          "indexing",
+          "decentralized storage"
+        ]
+      },
+      {
+        "title": "Testing",
+        "lessons": [
+          "local chains",
+          "testnets",
+          "unit tests",
+          "invariant testing"
+        ]
+      },
+      {
+        "title": "Governance",
+        "lessons": [
+          "upgrade patterns",
+          "privacy",
+          "regulatory considerations",
+          "economic risks"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "testnet application",
+          "contract tests",
+          "threat model",
+          "user documentation"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "SW-024",
+    "title": "Business Intelligence",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "business questions",
+          "KPIs",
+          "data literacy",
+          "governance"
+        ]
+      },
+      {
+        "title": "SQL",
+        "lessons": [
+          "joins",
+          "aggregations",
+          "windows",
+          "query validation"
+        ]
+      },
+      {
+        "title": "Data modeling",
+        "lessons": [
+          "fact tables",
+          "dimensions",
+          "grain",
+          "relationships"
+        ]
+      },
+      {
+        "title": "ETL",
+        "lessons": [
+          "data cleaning",
+          "transformations",
+          "refresh",
+          "quality checks"
+        ]
+      },
+      {
+        "title": "Analytics",
+        "lessons": [
+          "measures",
+          "time intelligence",
+          "segmentation",
+          "variance analysis"
+        ]
+      },
+      {
+        "title": "Dashboards",
+        "lessons": [
+          "visual hierarchy",
+          "filters",
+          "drilldowns",
+          "accessibility"
+        ]
+      },
+      {
+        "title": "Deployment",
+        "lessons": [
+          "permissions",
+          "scheduled refresh",
+          "performance",
+          "stakeholder adoption"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "semantic model",
+          "executive dashboard",
+          "validation report",
+          "business recommendations"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "SW-025",
+    "title": "Robotics Programming",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "Python or C++",
+          "vectors",
+          "coordinate frames",
+          "Linux"
+        ]
+      },
+      {
+        "title": "Robot software",
+        "lessons": [
+          "middleware",
+          "nodes",
+          "messages",
+          "simulation"
+        ]
+      },
+      {
+        "title": "Sensors",
+        "lessons": [
+          "encoders",
+          "IMU",
+          "range sensors",
+          "filtering"
+        ]
+      },
+      {
+        "title": "Motion",
+        "lessons": [
+          "kinematics",
+          "trajectories",
+          "feedback control",
+          "actuator interfaces"
+        ]
+      },
+      {
+        "title": "Autonomy",
+        "lessons": [
+          "localization",
+          "mapping",
+          "path planning",
+          "obstacle avoidance"
+        ]
+      },
+      {
+        "title": "Perception",
+        "lessons": [
+          "image processing",
+          "object detection",
+          "sensor fusion",
+          "evaluation"
+        ]
+      },
+      {
+        "title": "Safety",
+        "lessons": [
+          "limits",
+          "emergency stop integration",
+          "fault handling",
+          "simulation tests"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "simulated mobile robot",
+          "navigation",
+          "test scenarios",
+          "safety report"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "SW-026",
+    "title": "Embedded Software and IoT Development",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "C",
+          "binary representation",
+          "microcontroller architecture",
+          "toolchains"
+        ]
+      },
+      {
+        "title": "Peripherals",
+        "lessons": [
+          "GPIO",
+          "timers",
+          "interrupts",
+          "ADC"
+        ]
+      },
+      {
+        "title": "Communication",
+        "lessons": [
+          "UART",
+          "SPI",
+          "I2C",
+          "CAN"
+        ]
+      },
+      {
+        "title": "Firmware",
+        "lessons": [
+          "state machines",
+          "memory management",
+          "debugging",
+          "bootloaders"
+        ]
+      },
+      {
+        "title": "Real-time systems",
+        "lessons": [
+          "scheduling",
+          "tasks",
+          "synchronization",
+          "timing analysis"
+        ]
+      },
+      {
+        "title": "IoT",
+        "lessons": [
+          "MQTT",
+          "device provisioning",
+          "telemetry",
+          "offline behavior"
+        ]
+      },
+      {
+        "title": "Security and reliability",
+        "lessons": [
+          "secure updates",
+          "watchdogs",
+          "credentials",
+          "power management"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "connected sensor firmware",
+          "telemetry",
+          "fault tests",
+          "documentation"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "SW-027",
+    "title": "Business Process Automation",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "process mapping",
+          "bottleneck analysis",
+          "requirements",
+          "ROI"
+        ]
+      },
+      {
+        "title": "Data integration",
+        "lessons": [
+          "spreadsheets",
+          "APIs",
+          "databases",
+          "data validation"
+        ]
+      },
+      {
+        "title": "Workflow design",
+        "lessons": [
+          "triggers",
+          "conditions",
+          "approvals",
+          "exception paths"
+        ]
+      },
+      {
+        "title": "Automation tools",
+        "lessons": [
+          "scripting",
+          "low-code workflows",
+          "document processing",
+          "notifications"
+        ]
+      },
+      {
+        "title": "Reliability",
+        "lessons": [
+          "retries",
+          "idempotency",
+          "logging",
+          "reconciliation"
+        ]
+      },
+      {
+        "title": "Governance",
+        "lessons": [
+          "permissions",
+          "privacy",
+          "change control",
+          "human oversight"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "automated business process",
+          "audit trail",
+          "exception handling",
+          "benefits report"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "SW-028",
+    "title": "Software Project Management",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "project lifecycle",
+          "stakeholders",
+          "scope",
+          "success criteria"
+        ]
+      },
+      {
+        "title": "Planning",
+        "lessons": [
+          "work breakdown",
+          "estimation",
+          "scheduling",
+          "dependencies"
+        ]
+      },
+      {
+        "title": "Agile delivery",
+        "lessons": [
+          "backlog",
+          "sprint planning",
+          "Kanban",
+          "retrospectives"
+        ]
+      },
+      {
+        "title": "Risk and quality",
+        "lessons": [
+          "risk register",
+          "quality gates",
+          "change control",
+          "technical debt"
+        ]
+      },
+      {
+        "title": "Resources",
+        "lessons": [
+          "budgeting",
+          "capacity",
+          "procurement",
+          "team coordination"
+        ]
+      },
+      {
+        "title": "Communication",
+        "lessons": [
+          "status reporting",
+          "stakeholder negotiation",
+          "conflict management",
+          "documentation"
+        ]
+      },
+      {
+        "title": "Delivery",
+        "lessons": [
+          "acceptance",
+          "release planning",
+          "handover",
+          "lessons learned"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "project charter",
+          "delivery plan",
+          "risk register",
+          "simulated project review"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "SW-029",
+    "title": "Computer Applications",
+    "modules": [
+      {
+        "title": "Computer basics",
+        "lessons": [
+          "operating system navigation",
+          "files and folders",
+          "input devices",
+          "accessibility"
+        ]
+      },
+      {
+        "title": "Word processing",
+        "lessons": [
+          "formatting",
+          "styles",
+          "tables",
+          "page layout"
+        ]
+      },
+      {
+        "title": "Spreadsheets",
+        "lessons": [
+          "cells",
+          "formulas",
+          "charts",
+          "sorting and filtering"
+        ]
+      },
+      {
+        "title": "Presentations",
+        "lessons": [
+          "slide layouts",
+          "visuals",
+          "speaker notes",
+          "delivery"
+        ]
+      },
+      {
+        "title": "Internet",
+        "lessons": [
+          "browser use",
+          "search evaluation",
+          "email",
+          "online forms"
+        ]
+      },
+      {
+        "title": "Collaboration",
+        "lessons": [
+          "cloud storage",
+          "shared documents",
+          "calendars",
+          "meetings"
+        ]
+      },
+      {
+        "title": "Digital safety",
+        "lessons": [
+          "passwords",
+          "phishing awareness",
+          "backups",
+          "privacy"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "office document",
+          "budget spreadsheet",
+          "presentation",
+          "organized file submission"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "SW-030",
+    "title": "3D Modeling and Animation",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "3D coordinates",
+          "mesh topology",
+          "transformations",
+          "scene organization"
+        ]
+      },
+      {
+        "title": "Modeling",
+        "lessons": [
+          "primitives",
+          "extrusion",
+          "modifiers",
+          "subdivision"
+        ]
+      },
+      {
+        "title": "Materials",
+        "lessons": [
+          "UV mapping",
+          "textures",
+          "shaders",
+          "physically based materials"
+        ]
+      },
+      {
+        "title": "Lighting",
+        "lessons": [
+          "light types",
+          "cameras",
+          "composition",
+          "rendering"
+        ]
+      },
+      {
+        "title": "Rigging",
+        "lessons": [
+          "bones",
+          "skinning",
+          "constraints",
+          "deformation"
+        ]
+      },
+      {
+        "title": "Animation",
+        "lessons": [
+          "keyframes",
+          "timing",
+          "curves",
+          "walk cycles"
+        ]
+      },
+      {
+        "title": "Production",
+        "lessons": [
+          "optimization",
+          "compositing",
+          "file formats",
+          "asset licensing"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "modeled scene",
+          "textured assets",
+          "animated sequence",
+          "rendered portfolio"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "HW-001",
+    "title": "Computer Hardware Engineering",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "binary logic",
+          "computer architecture",
+          "electrical safety",
+          "ESD"
+        ]
+      },
+      {
+        "title": "Components",
+        "lessons": [
+          "CPU",
+          "RAM",
+          "motherboards",
+          "storage",
+          "power supplies"
+        ]
+      },
+      {
+        "title": "Assembly",
+        "lessons": [
+          "compatibility",
+          "cooling",
+          "cable management",
+          "POST"
+        ]
+      },
+      {
+        "title": "Interfaces",
+        "lessons": [
+          "PCIe",
+          "USB",
+          "SATA and NVMe",
+          "display interfaces"
+        ]
+      },
+      {
+        "title": "Diagnostics",
+        "lessons": [
+          "firmware settings",
+          "memory tests",
+          "thermal faults",
+          "storage health"
+        ]
+      },
+      {
+        "title": "Systems",
+        "lessons": [
+          "operating system installation",
+          "drivers",
+          "virtualization support",
+          "benchmarking"
+        ]
+      },
+      {
+        "title": "Maintenance",
+        "lessons": [
+          "preventive care",
+          "repair documentation",
+          "backup",
+          "lifecycle management"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "specify and assemble workstation",
+          "validate performance",
+          "diagnose faults",
+          "handover"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "HW-002",
+    "title": "Computer Repair and Maintenance",
+    "modules": [
+      {
+        "title": "Safety",
+        "lessons": [
+          "ESD",
+          "electrical isolation",
+          "tool selection",
+          "customer data protection"
+        ]
+      },
+      {
+        "title": "Hardware",
+        "lessons": [
+          "component identification",
+          "compatibility",
+          "disassembly",
+          "reassembly"
+        ]
+      },
+      {
+        "title": "Diagnostics",
+        "lessons": [
+          "POST codes",
+          "power faults",
+          "memory faults",
+          "storage faults"
+        ]
+      },
+      {
+        "title": "Software",
+        "lessons": [
+          "OS recovery",
+          "drivers",
+          "malware remediation",
+          "backup"
+        ]
+      },
+      {
+        "title": "Maintenance",
+        "lessons": [
+          "cooling",
+          "cleaning",
+          "firmware updates",
+          "storage health"
+        ]
+      },
+      {
+        "title": "Service",
+        "lessons": [
+          "fault intake",
+          "repair estimates",
+          "testing",
+          "service records"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "diagnose faulty PC",
+          "repair plan",
+          "verification",
+          "service report"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "HW-003",
+    "title": "Advanced Laptop and Motherboard Repair",
+    "modules": [
+      {
+        "title": "Safety",
+        "lessons": [
+          "battery hazards",
+          "ESD",
+          "fume extraction",
+          "isolation"
+        ]
+      },
+      {
+        "title": "Electronics",
+        "lessons": [
+          "voltage and current",
+          "passive components",
+          "semiconductors",
+          "schematics"
+        ]
+      },
+      {
+        "title": "Board architecture",
+        "lessons": [
+          "power rails",
+          "charging circuits",
+          "clock signals",
+          "firmware"
+        ]
+      },
+      {
+        "title": "Diagnostics",
+        "lessons": [
+          "multimeter measurements",
+          "current-limited bench supply",
+          "thermal inspection",
+          "fault isolation"
+        ]
+      },
+      {
+        "title": "Rework",
+        "lessons": [
+          "soldering practice boards",
+          "connector replacement",
+          "surface mount inspection",
+          "pad repair principles"
+        ]
+      },
+      {
+        "title": "Validation",
+        "lessons": [
+          "power sequencing",
+          "functional tests",
+          "thermal tests",
+          "repair records"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "supervised training-board diagnosis",
+          "repair evidence",
+          "functional verification",
+          "report"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "HW-004",
+    "title": "Mobile Phone Repair and Maintenance",
+    "modules": [
+      {
+        "title": "Safety",
+        "lessons": [
+          "lithium battery hazards",
+          "ESD",
+          "adhesives",
+          "customer privacy"
+        ]
+      },
+      {
+        "title": "Architecture",
+        "lessons": [
+          "display",
+          "battery",
+          "charging",
+          "cameras",
+          "radio modules"
+        ]
+      },
+      {
+        "title": "Diagnostics",
+        "lessons": [
+          "power symptoms",
+          "display faults",
+          "charging faults",
+          "audio faults"
+        ]
+      },
+      {
+        "title": "Mechanical repair",
+        "lessons": [
+          "disassembly",
+          "connector handling",
+          "screen replacement",
+          "sealing"
+        ]
+      },
+      {
+        "title": "Software",
+        "lessons": [
+          "authorized recovery",
+          "updates",
+          "backup",
+          "diagnostic utilities"
+        ]
+      },
+      {
+        "title": "Board repair foundations",
+        "lessons": [
+          "schematics",
+          "multimeter",
+          "soldering practice",
+          "inspection"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "supervised device repair",
+          "functional checklist",
+          "data protection",
+          "service report"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "HW-005",
+    "title": "Electrical and Electronics Technology",
+    "modules": [
+      {
+        "title": "Safety",
+        "lessons": [
+          "electrical hazards",
+          "isolation",
+          "PPE",
+          "measurement categories"
+        ]
+      },
+      {
+        "title": "DC circuits",
+        "lessons": [
+          "Ohm law",
+          "Kirchhoff laws",
+          "series and parallel circuits",
+          "power"
+        ]
+      },
+      {
+        "title": "AC circuits",
+        "lessons": [
+          "waveforms",
+          "impedance",
+          "phase",
+          "transformers"
+        ]
+      },
+      {
+        "title": "Components",
+        "lessons": [
+          "diodes",
+          "transistors",
+          "capacitors",
+          "inductors"
+        ]
+      },
+      {
+        "title": "Analog circuits",
+        "lessons": [
+          "rectifiers",
+          "filters",
+          "amplifiers",
+          "regulators"
+        ]
+      },
+      {
+        "title": "Digital circuits",
+        "lessons": [
+          "Boolean logic",
+          "gates",
+          "flip-flops",
+          "counters"
+        ]
+      },
+      {
+        "title": "Measurement",
+        "lessons": [
+          "multimeter",
+          "oscilloscope",
+          "signal generator",
+          "uncertainty"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "low-voltage circuit design",
+          "simulation",
+          "supervised testing",
+          "documentation"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "HW-006",
+    "title": "Electronic Circuit Design",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "circuit laws",
+          "component models",
+          "tolerances",
+          "simulation"
+        ]
+      },
+      {
+        "title": "Analog",
+        "lessons": [
+          "biasing",
+          "transistor amplifiers",
+          "op-amps",
+          "feedback"
+        ]
+      },
+      {
+        "title": "Power",
+        "lessons": [
+          "rectification",
+          "regulation",
+          "filtering",
+          "thermal design"
+        ]
+      },
+      {
+        "title": "Digital",
+        "lessons": [
+          "logic families",
+          "timing",
+          "interfaces",
+          "noise margins"
+        ]
+      },
+      {
+        "title": "Design workflow",
+        "lessons": [
+          "schematics",
+          "SPICE",
+          "component selection",
+          "design reviews"
+        ]
+      },
+      {
+        "title": "Verification",
+        "lessons": [
+          "test points",
+          "measurement uncertainty",
+          "signal integrity",
+          "fault analysis"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "low-voltage circuit specification",
+          "simulation",
+          "prototype",
+          "test report"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "HW-007",
+    "title": "PCB Design and Repair",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "schematics",
+          "footprints",
+          "nets",
+          "component ratings"
+        ]
+      },
+      {
+        "title": "Layout",
+        "lessons": [
+          "stackups",
+          "placement",
+          "routing",
+          "return paths"
+        ]
+      },
+      {
+        "title": "Design integrity",
+        "lessons": [
+          "decoupling",
+          "impedance",
+          "EMC",
+          "thermal relief"
+        ]
+      },
+      {
+        "title": "Manufacturing",
+        "lessons": [
+          "DRC",
+          "Gerber files",
+          "BOM",
+          "assembly drawings"
+        ]
+      },
+      {
+        "title": "Assembly",
+        "lessons": [
+          "ESD",
+          "soldering practice",
+          "inspection",
+          "rework safety"
+        ]
+      },
+      {
+        "title": "Repair",
+        "lessons": [
+          "continuity tests",
+          "fault localization",
+          "connector repair",
+          "validation"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "design low-voltage PCB",
+          "fabrication files",
+          "supervised prototype",
+          "inspection report"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "HW-008",
+    "title": "Consumer Electronics Engineering",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "circuit laws",
+          "analog signals",
+          "digital logic",
+          "safety"
+        ]
+      },
+      {
+        "title": "Product architecture",
+        "lessons": [
+          "power supply",
+          "control boards",
+          "sensors",
+          "user interfaces"
+        ]
+      },
+      {
+        "title": "Audio and display",
+        "lessons": [
+          "amplifiers",
+          "speakers",
+          "display technologies",
+          "signal paths"
+        ]
+      },
+      {
+        "title": "Embedded control",
+        "lessons": [
+          "microcontrollers",
+          "firmware",
+          "communication buses",
+          "diagnostics"
+        ]
+      },
+      {
+        "title": "Reliability",
+        "lessons": [
+          "thermal design",
+          "EMC",
+          "component tolerances",
+          "failure modes"
+        ]
+      },
+      {
+        "title": "Service",
+        "lessons": [
+          "schematics",
+          "safe measurements",
+          "modular replacement",
+          "functional testing"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "low-voltage consumer device prototype",
+          "usability",
+          "reliability tests",
+          "documentation"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "HW-009",
+    "title": "Embedded Systems Engineering",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "digital logic",
+          "C programming",
+          "MCU architecture",
+          "memory"
+        ]
+      },
+      {
+        "title": "Hardware interfaces",
+        "lessons": [
+          "GPIO",
+          "ADC",
+          "timers",
+          "interrupts"
+        ]
+      },
+      {
+        "title": "Communication",
+        "lessons": [
+          "UART",
+          "SPI",
+          "I2C",
+          "CAN"
+        ]
+      },
+      {
+        "title": "Real-time design",
+        "lessons": [
+          "scheduling",
+          "concurrency",
+          "latency",
+          "RTOS"
+        ]
+      },
+      {
+        "title": "Hardware design",
+        "lessons": [
+          "power supply",
+          "clocking",
+          "reset",
+          "PCB interfaces"
+        ]
+      },
+      {
+        "title": "Reliability",
+        "lessons": [
+          "watchdogs",
+          "fault recovery",
+          "secure boot",
+          "power budgets"
+        ]
+      },
+      {
+        "title": "Verification",
+        "lessons": [
+          "debugging probes",
+          "unit tests",
+          "hardware-in-loop",
+          "timing tests"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "embedded controller",
+          "hardware schematic",
+          "firmware",
+          "verification report"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "HW-010",
+    "title": "Microcontroller Engineering",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "binary arithmetic",
+          "C",
+          "MCU registers",
+          "toolchain"
+        ]
+      },
+      {
+        "title": "Peripherals",
+        "lessons": [
+          "GPIO",
+          "timers",
+          "PWM",
+          "ADC"
+        ]
+      },
+      {
+        "title": "Interrupts",
+        "lessons": [
+          "interrupt vectors",
+          "priorities",
+          "debouncing",
+          "timing"
+        ]
+      },
+      {
+        "title": "Interfaces",
+        "lessons": [
+          "UART",
+          "SPI",
+          "I2C",
+          "sensor integration"
+        ]
+      },
+      {
+        "title": "Firmware",
+        "lessons": [
+          "state machines",
+          "memory constraints",
+          "boot process",
+          "debugging"
+        ]
+      },
+      {
+        "title": "Power and reliability",
+        "lessons": [
+          "sleep modes",
+          "watchdogs",
+          "brownout",
+          "fault handling"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "microcontroller instrument",
+          "schematic",
+          "firmware",
+          "measured test results"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "HW-011",
+    "title": "Robotics Engineering",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "mechanics",
+          "electronics",
+          "programming",
+          "safety"
+        ]
+      },
+      {
+        "title": "Mechanical design",
+        "lessons": [
+          "joints",
+          "transmissions",
+          "loads",
+          "CAD"
+        ]
+      },
+      {
+        "title": "Actuation",
+        "lessons": [
+          "motors",
+          "drivers",
+          "encoders",
+          "power budgets"
+        ]
+      },
+      {
+        "title": "Control",
+        "lessons": [
+          "feedback",
+          "PID",
+          "kinematics",
+          "trajectories"
+        ]
+      },
+      {
+        "title": "Sensing",
+        "lessons": [
+          "range sensors",
+          "IMU",
+          "calibration",
+          "sensor fusion"
+        ]
+      },
+      {
+        "title": "Robot systems",
+        "lessons": [
+          "middleware",
+          "simulation",
+          "localization",
+          "planning"
+        ]
+      },
+      {
+        "title": "Integration",
+        "lessons": [
+          "wiring",
+          "emergency stops",
+          "fault handling",
+          "verification"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "supervised low-energy robot",
+          "mechanical design",
+          "controller",
+          "safety tests"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "HW-012",
+    "title": "Mechatronics Engineering",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "mechanics",
+          "circuits",
+          "programming",
+          "measurement"
+        ]
+      },
+      {
+        "title": "Mechanical systems",
+        "lessons": [
+          "statics",
+          "dynamics",
+          "gears",
+          "bearings"
+        ]
+      },
+      {
+        "title": "Electronics",
+        "lessons": [
+          "sensors",
+          "actuators",
+          "signal conditioning",
+          "motor drivers"
+        ]
+      },
+      {
+        "title": "Control",
+        "lessons": [
+          "system models",
+          "feedback",
+          "PID",
+          "stability"
+        ]
+      },
+      {
+        "title": "Automation",
+        "lessons": [
+          "PLC concepts",
+          "sequencing",
+          "HMI",
+          "interlocks"
+        ]
+      },
+      {
+        "title": "Integration",
+        "lessons": [
+          "CAD",
+          "wiring diagrams",
+          "interfaces",
+          "fault diagnosis"
+        ]
+      },
+      {
+        "title": "Safety",
+        "lessons": [
+          "risk assessment",
+          "guarding",
+          "isolation",
+          "validation"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "simulated automated mechanism",
+          "control logic",
+          "test evidence",
+          "design report"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "HW-013",
+    "title": "Industrial Automation",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "industrial processes",
+          "electrical safety",
+          "control diagrams",
+          "instrumentation"
+        ]
+      },
+      {
+        "title": "PLC",
+        "lessons": [
+          "scan cycle",
+          "ladder logic",
+          "function blocks",
+          "timers and counters"
+        ]
+      },
+      {
+        "title": "Instrumentation",
+        "lessons": [
+          "sensors",
+          "analog signals",
+          "calibration",
+          "actuators"
+        ]
+      },
+      {
+        "title": "Control",
+        "lessons": [
+          "PID",
+          "sequencing",
+          "alarms",
+          "interlocks"
+        ]
+      },
+      {
+        "title": "SCADA and HMI",
+        "lessons": [
+          "tags",
+          "visualization",
+          "historians",
+          "alarm management"
+        ]
+      },
+      {
+        "title": "Industrial networks",
+        "lessons": [
+          "fieldbus",
+          "industrial Ethernet",
+          "segmentation",
+          "diagnostics"
+        ]
+      },
+      {
+        "title": "Safety and reliability",
+        "lessons": [
+          "fail-safe design",
+          "change control",
+          "backup",
+          "commissioning plans"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "simulated production cell",
+          "PLC logic",
+          "HMI",
+          "safety validation"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "HW-014",
+    "title": "Internet of Things Engineering",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "sensors",
+          "microcontrollers",
+          "networking",
+          "power"
+        ]
+      },
+      {
+        "title": "Device design",
+        "lessons": [
+          "signal conditioning",
+          "interfaces",
+          "firmware",
+          "enclosure"
+        ]
+      },
+      {
+        "title": "Connectivity",
+        "lessons": [
+          "Wi-Fi",
+          "BLE",
+          "LPWAN concepts",
+          "MQTT"
+        ]
+      },
+      {
+        "title": "Platform",
+        "lessons": [
+          "device registry",
+          "telemetry",
+          "storage",
+          "dashboards"
+        ]
+      },
+      {
+        "title": "Security",
+        "lessons": [
+          "device identity",
+          "encryption",
+          "updates",
+          "access control"
+        ]
+      },
+      {
+        "title": "Reliability",
+        "lessons": [
+          "power budgets",
+          "offline operation",
+          "monitoring",
+          "environmental testing"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "connected sensor node",
+          "telemetry dashboard",
+          "security review",
+          "reliability tests"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "HW-015",
+    "title": "Drone Technology",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "flight principles",
+          "aircraft types",
+          "regulations",
+          "operational safety"
+        ]
+      },
+      {
+        "title": "Hardware",
+        "lessons": [
+          "frames",
+          "motors",
+          "ESCs",
+          "batteries"
+        ]
+      },
+      {
+        "title": "Avionics",
+        "lessons": [
+          "flight controllers",
+          "IMU",
+          "GNSS",
+          "telemetry"
+        ]
+      },
+      {
+        "title": "Control",
+        "lessons": [
+          "stabilization",
+          "flight modes",
+          "simulation",
+          "failsafes"
+        ]
+      },
+      {
+        "title": "Operations",
+        "lessons": [
+          "preflight checks",
+          "weather",
+          "airspace awareness",
+          "maintenance"
+        ]
+      },
+      {
+        "title": "Applications",
+        "lessons": [
+          "mapping principles",
+          "imagery",
+          "data handling",
+          "mission risk assessment"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "simulator flight plan",
+          "inspection checklist",
+          "flight logs",
+          "risk report"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "HW-016",
+    "title": "Solar Energy Technology",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "solar resource",
+          "PV effect",
+          "electrical safety",
+          "energy units"
+        ]
+      },
+      {
+        "title": "System sizing",
+        "lessons": [
+          "load profiles",
+          "irradiance",
+          "panel ratings",
+          "losses"
+        ]
+      },
+      {
+        "title": "Components",
+        "lessons": [
+          "modules",
+          "charge controllers",
+          "batteries",
+          "inverters"
+        ]
+      },
+      {
+        "title": "Design",
+        "lessons": [
+          "array configuration",
+          "cable sizing principles",
+          "protection",
+          "grounding"
+        ]
+      },
+      {
+        "title": "Installation planning",
+        "lessons": [
+          "site assessment",
+          "mounting",
+          "documentation",
+          "commissioning checks"
+        ]
+      },
+      {
+        "title": "Maintenance",
+        "lessons": [
+          "performance monitoring",
+          "shading diagnosis",
+          "battery health",
+          "fault reporting"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "simulated PV system design",
+          "energy estimate",
+          "protection plan",
+          "maintenance schedule"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "HW-017",
+    "title": "Inverter and UPS Technology",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "AC and DC",
+          "power factor",
+          "electrical safety",
+          "battery chemistry"
+        ]
+      },
+      {
+        "title": "Architecture",
+        "lessons": [
+          "rectifiers",
+          "inverters",
+          "transfer switches",
+          "UPS topologies"
+        ]
+      },
+      {
+        "title": "Sizing",
+        "lessons": [
+          "load assessment",
+          "surge demand",
+          "runtime",
+          "efficiency"
+        ]
+      },
+      {
+        "title": "Control",
+        "lessons": [
+          "PWM concepts",
+          "feedback",
+          "charging profiles",
+          "protection"
+        ]
+      },
+      {
+        "title": "Diagnostics",
+        "lessons": [
+          "fault codes",
+          "battery tests",
+          "thermal inspection",
+          "isolation procedures"
+        ]
+      },
+      {
+        "title": "Maintenance",
+        "lessons": [
+          "ventilation",
+          "preventive checks",
+          "replacement planning",
+          "service records"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "UPS sizing study",
+          "low-voltage simulator tests",
+          "fault report",
+          "maintenance plan"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "HW-018",
+    "title": "Power Electronics",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "circuit analysis",
+          "semiconductor switches",
+          "electrical safety",
+          "thermal limits"
+        ]
+      },
+      {
+        "title": "Converters",
+        "lessons": [
+          "rectifiers",
+          "buck",
+          "boost",
+          "buck-boost"
+        ]
+      },
+      {
+        "title": "Inverters",
+        "lessons": [
+          "switching principles",
+          "PWM",
+          "output filters",
+          "harmonics"
+        ]
+      },
+      {
+        "title": "Control",
+        "lessons": [
+          "feedback",
+          "compensation",
+          "stability",
+          "gate-drive concepts"
+        ]
+      },
+      {
+        "title": "Design",
+        "lessons": [
+          "magnetics",
+          "losses",
+          "heat sinking",
+          "protection"
+        ]
+      },
+      {
+        "title": "Verification",
+        "lessons": [
+          "simulation",
+          "safe low-voltage measurements",
+          "efficiency",
+          "EMC principles"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "simulated converter",
+          "component calculations",
+          "low-voltage test plan",
+          "design report"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "HW-019",
+    "title": "CCTV and Surveillance Technology",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "camera types",
+          "imaging",
+          "privacy law",
+          "site safety"
+        ]
+      },
+      {
+        "title": "System design",
+        "lessons": [
+          "coverage",
+          "lens selection",
+          "lighting",
+          "bandwidth"
+        ]
+      },
+      {
+        "title": "Infrastructure",
+        "lessons": [
+          "IP addressing",
+          "PoE",
+          "cabling",
+          "storage sizing"
+        ]
+      },
+      {
+        "title": "Configuration",
+        "lessons": [
+          "recording schedules",
+          "motion events",
+          "user permissions",
+          "time synchronization"
+        ]
+      },
+      {
+        "title": "Security",
+        "lessons": [
+          "credential management",
+          "network isolation",
+          "encryption",
+          "retention"
+        ]
+      },
+      {
+        "title": "Maintenance",
+        "lessons": [
+          "image faults",
+          "connectivity faults",
+          "storage health",
+          "documentation"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "authorized site design",
+          "camera layout",
+          "storage calculation",
+          "privacy and test plan"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "HW-020",
+    "title": "Electronic Security Systems",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "risk assessment",
+          "privacy",
+          "electrical safety",
+          "system architecture"
+        ]
+      },
+      {
+        "title": "Sensors",
+        "lessons": [
+          "contacts",
+          "motion sensors",
+          "environmental sensors",
+          "tamper detection"
+        ]
+      },
+      {
+        "title": "Access control",
+        "lessons": [
+          "credentials",
+          "readers",
+          "controllers",
+          "audit logs"
+        ]
+      },
+      {
+        "title": "Alarm systems",
+        "lessons": [
+          "zones",
+          "signaling",
+          "supervision",
+          "backup power"
+        ]
+      },
+      {
+        "title": "Integration",
+        "lessons": [
+          "CCTV interfaces",
+          "network connectivity",
+          "event management",
+          "permissions"
+        ]
+      },
+      {
+        "title": "Reliability",
+        "lessons": [
+          "false alarm analysis",
+          "maintenance",
+          "emergency egress",
+          "commissioning"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "authorized facility security design",
+          "sensor plan",
+          "access policy",
+          "acceptance tests"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "HW-021",
+    "title": "Smart Home Automation",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "home networks",
+          "sensors",
+          "electrical safety",
+          "interoperability"
+        ]
+      },
+      {
+        "title": "Devices",
+        "lessons": [
+          "lighting controls",
+          "environmental sensors",
+          "smart plugs",
+          "hubs"
+        ]
+      },
+      {
+        "title": "Protocols",
+        "lessons": [
+          "Wi-Fi",
+          "Zigbee",
+          "Thread",
+          "Matter concepts"
+        ]
+      },
+      {
+        "title": "Automation",
+        "lessons": [
+          "triggers",
+          "schedules",
+          "conditions",
+          "manual overrides"
+        ]
+      },
+      {
+        "title": "Security",
+        "lessons": [
+          "device onboarding",
+          "segmentation",
+          "privacy",
+          "updates"
+        ]
+      },
+      {
+        "title": "Reliability",
+        "lessons": [
+          "offline operation",
+          "troubleshooting",
+          "energy monitoring",
+          "documentation"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "low-voltage smart home demo",
+          "automation rules",
+          "security settings",
+          "test report"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "HW-022",
+    "title": "Server Hardware Engineering",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "server architecture",
+          "ESD",
+          "rack safety",
+          "redundancy"
+        ]
+      },
+      {
+        "title": "Components",
+        "lessons": [
+          "CPU sockets",
+          "ECC memory",
+          "storage controllers",
+          "power supplies"
+        ]
+      },
+      {
+        "title": "Storage",
+        "lessons": [
+          "RAID concepts",
+          "NVMe",
+          "hot-swap",
+          "capacity planning"
+        ]
+      },
+      {
+        "title": "Management",
+        "lessons": [
+          "BMC",
+          "firmware",
+          "remote console",
+          "hardware logs"
+        ]
+      },
+      {
+        "title": "Deployment",
+        "lessons": [
+          "rack layout",
+          "cooling",
+          "power budgets",
+          "network interfaces"
+        ]
+      },
+      {
+        "title": "Diagnostics",
+        "lessons": [
+          "memory errors",
+          "disk faults",
+          "thermal alarms",
+          "replacement procedures"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "server specification",
+          "supervised assembly plan",
+          "burn-in tests",
+          "maintenance guide"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "HW-023",
+    "title": "Data Centre Infrastructure",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "facility topology",
+          "availability",
+          "safety",
+          "capacity planning"
+        ]
+      },
+      {
+        "title": "Power",
+        "lessons": [
+          "UPS",
+          "PDUs",
+          "redundancy",
+          "power monitoring"
+        ]
+      },
+      {
+        "title": "Cooling",
+        "lessons": [
+          "airflow",
+          "hot and cold aisles",
+          "environmental monitoring",
+          "efficiency"
+        ]
+      },
+      {
+        "title": "Physical infrastructure",
+        "lessons": [
+          "racks",
+          "structured cabling",
+          "labeling",
+          "access control"
+        ]
+      },
+      {
+        "title": "Operations",
+        "lessons": [
+          "asset inventory",
+          "change management",
+          "maintenance windows",
+          "incident response"
+        ]
+      },
+      {
+        "title": "Resilience",
+        "lessons": [
+          "fire protection concepts",
+          "disaster recovery",
+          "redundancy testing",
+          "documentation"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "data centre layout",
+          "capacity calculations",
+          "resilience plan",
+          "operations checklist"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "HW-024",
+    "title": "Office Equipment Repair and Maintenance",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "electrical safety",
+          "ESD",
+          "service manuals",
+          "customer data"
+        ]
+      },
+      {
+        "title": "Printers",
+        "lessons": [
+          "inkjet mechanisms",
+          "laser printing principles",
+          "paper paths",
+          "consumables"
+        ]
+      },
+      {
+        "title": "Scanners",
+        "lessons": [
+          "optics",
+          "feed mechanisms",
+          "calibration",
+          "connectivity"
+        ]
+      },
+      {
+        "title": "Copiers",
+        "lessons": [
+          "imaging systems",
+          "maintenance counters",
+          "fault codes",
+          "safe servicing"
+        ]
+      },
+      {
+        "title": "Connectivity",
+        "lessons": [
+          "USB",
+          "network printing",
+          "drivers",
+          "print queues"
+        ]
+      },
+      {
+        "title": "Service",
+        "lessons": [
+          "preventive maintenance",
+          "fault isolation",
+          "parts selection",
+          "acceptance tests"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "supervised printer diagnosis",
+          "maintenance procedure",
+          "print quality test",
+          "service report"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "HW-025",
+    "title": "Storage Systems and Data Recovery",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "storage media",
+          "file systems",
+          "data integrity",
+          "authorization"
+        ]
+      },
+      {
+        "title": "Storage architecture",
+        "lessons": [
+          "HDD",
+          "SSD",
+          "RAID",
+          "NAS"
+        ]
+      },
+      {
+        "title": "Diagnostics",
+        "lessons": [
+          "SMART",
+          "read errors",
+          "filesystem symptoms",
+          "write protection"
+        ]
+      },
+      {
+        "title": "Recovery workflow",
+        "lessons": [
+          "imaging",
+          "hashes",
+          "read-only analysis",
+          "file reconstruction concepts"
+        ]
+      },
+      {
+        "title": "Backup",
+        "lessons": [
+          "retention",
+          "versioning",
+          "restore tests",
+          "disaster recovery"
+        ]
+      },
+      {
+        "title": "Professional practice",
+        "lessons": [
+          "chain of custody",
+          "privacy",
+          "escalation to cleanroom specialists",
+          "reporting"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "recover files from a synthetic disk image",
+          "integrity checks",
+          "recovery log",
+          "backup plan"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "HW-026",
+    "title": "3D Printing and Digital Fabrication",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "additive manufacturing",
+          "material properties",
+          "workshop safety",
+          "tolerances"
+        ]
+      },
+      {
+        "title": "CAD",
+        "lessons": [
+          "parametric sketches",
+          "solid modeling",
+          "assemblies",
+          "export"
+        ]
+      },
+      {
+        "title": "Slicing",
+        "lessons": [
+          "layer height",
+          "infill",
+          "supports",
+          "orientation"
+        ]
+      },
+      {
+        "title": "Printing",
+        "lessons": [
+          "FDM principles",
+          "calibration",
+          "adhesion",
+          "supervised operation"
+        ]
+      },
+      {
+        "title": "Quality",
+        "lessons": [
+          "dimensional measurement",
+          "defects",
+          "material selection",
+          "post-processing safety"
+        ]
+      },
+      {
+        "title": "Fabrication",
+        "lessons": [
+          "design for manufacture",
+          "prototyping",
+          "cost estimation",
+          "iteration"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "functional prototype",
+          "CAD files",
+          "print settings",
+          "dimensional test report"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "HW-027",
+    "title": "Semiconductor and Chip Design",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "semiconductor physics",
+          "MOSFETs",
+          "Boolean algebra",
+          "circuit analysis"
+        ]
+      },
+      {
+        "title": "Digital design",
+        "lessons": [
+          "combinational logic",
+          "sequential logic",
+          "FSMs",
+          "timing"
+        ]
+      },
+      {
+        "title": "HDL",
+        "lessons": [
+          "Verilog or VHDL",
+          "simulation",
+          "testbenches",
+          "synthesis"
+        ]
+      },
+      {
+        "title": "CMOS",
+        "lessons": [
+          "inverter characteristics",
+          "logic gates",
+          "power",
+          "delay"
+        ]
+      },
+      {
+        "title": "Physical design",
+        "lessons": [
+          "floorplanning",
+          "placement",
+          "routing",
+          "timing closure"
+        ]
+      },
+      {
+        "title": "Verification",
+        "lessons": [
+          "assertions",
+          "coverage",
+          "formal methods foundations",
+          "equivalence"
+        ]
+      },
+      {
+        "title": "Fabrication concepts",
+        "lessons": [
+          "lithography",
+          "doping",
+          "process variation",
+          "packaging"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "simulated digital IP block",
+          "HDL",
+          "verification suite",
+          "synthesis report"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "HW-028",
+    "title": "Automotive Electronics",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "vehicle electrical architecture",
+          "electrical safety",
+          "schematics",
+          "measurement"
+        ]
+      },
+      {
+        "title": "Power systems",
+        "lessons": [
+          "12V batteries",
+          "charging",
+          "fuses",
+          "relays"
+        ]
+      },
+      {
+        "title": "Sensors and actuators",
+        "lessons": [
+          "temperature",
+          "position",
+          "pressure",
+          "motor control"
+        ]
+      },
+      {
+        "title": "Vehicle networks",
+        "lessons": [
+          "CAN",
+          "LIN",
+          "diagnostic protocols",
+          "network faults"
+        ]
+      },
+      {
+        "title": "Control units",
+        "lessons": [
+          "ECU architecture",
+          "signal conditioning",
+          "fault codes",
+          "diagnostics"
+        ]
+      },
+      {
+        "title": "Safety",
+        "lessons": [
+          "airbag and high-voltage exclusions",
+          "isolation requirements",
+          "service documentation",
+          "supervised testing"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "bench simulator diagnosis",
+          "wiring analysis",
+          "test results",
+          "service report"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "HW-029",
+    "title": "Biomedical Equipment Maintenance",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "clinical equipment categories",
+          "patient safety",
+          "infection control",
+          "electrical safety"
+        ]
+      },
+      {
+        "title": "Instrumentation",
+        "lessons": [
+          "physiological signals",
+          "sensors",
+          "calibration",
+          "measurement uncertainty"
+        ]
+      },
+      {
+        "title": "Equipment",
+        "lessons": [
+          "monitors",
+          "infusion device principles",
+          "diagnostic equipment overview",
+          "power systems"
+        ]
+      },
+      {
+        "title": "Maintenance",
+        "lessons": [
+          "manufacturer manuals",
+          "preventive schedules",
+          "inspection",
+          "asset records"
+        ]
+      },
+      {
+        "title": "Verification",
+        "lessons": [
+          "electrical safety testing concepts",
+          "functional checks",
+          "calibration traceability",
+          "escalation"
+        ]
+      },
+      {
+        "title": "Governance",
+        "lessons": [
+          "medical device risk",
+          "incident reporting",
+          "regulatory requirements",
+          "authorized service limits"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "nonclinical training-device maintenance plan",
+          "simulated checks",
+          "risk report",
+          "service records"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "HW-030",
+    "title": "Hardware Product Design and Development",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "product requirements",
+          "user needs",
+          "feasibility",
+          "safety"
+        ]
+      },
+      {
+        "title": "System design",
+        "lessons": [
+          "architecture",
+          "interfaces",
+          "component selection",
+          "power budgets"
+        ]
+      },
+      {
+        "title": "Mechanical design",
+        "lessons": [
+          "CAD",
+          "enclosure",
+          "tolerances",
+          "thermal design"
+        ]
+      },
+      {
+        "title": "Electronics",
+        "lessons": [
+          "schematics",
+          "PCB layout",
+          "firmware interfaces",
+          "prototyping"
+        ]
+      },
+      {
+        "title": "Manufacturing",
+        "lessons": [
+          "BOM",
+          "DFM",
+          "assembly",
+          "supplier qualification"
+        ]
+      },
+      {
+        "title": "Verification",
+        "lessons": [
+          "test plans",
+          "reliability",
+          "compliance planning",
+          "failure analysis"
+        ]
+      },
+      {
+        "title": "Product lifecycle",
+        "lessons": [
+          "documentation",
+          "cost",
+          "revisions",
+          "maintenance"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "low-voltage product prototype",
+          "design files",
+          "verification",
+          "manufacturing plan"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "NW-001",
+    "title": "Computer Networking",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "OSI and TCP/IP",
+          "Ethernet",
+          "network devices",
+          "topologies"
+        ]
+      },
+      {
+        "title": "Addressing",
+        "lessons": [
+          "IPv4",
+          "subnetting",
+          "IPv6",
+          "ARP and neighbor discovery"
+        ]
+      },
+      {
+        "title": "Switching",
+        "lessons": [
+          "MAC tables",
+          "VLANs",
+          "trunks",
+          "spanning tree"
+        ]
+      },
+      {
+        "title": "Routing",
+        "lessons": [
+          "static routes",
+          "default routes",
+          "dynamic routing concepts",
+          "route tables"
+        ]
+      },
+      {
+        "title": "Services",
+        "lessons": [
+          "DHCP",
+          "DNS",
+          "NAT",
+          "NTP"
+        ]
+      },
+      {
+        "title": "Wireless and security",
+        "lessons": [
+          "Wi-Fi",
+          "authentication",
+          "firewalls",
+          "segmentation"
+        ]
+      },
+      {
+        "title": "Troubleshooting",
+        "lessons": [
+          "ping",
+          "traceroute",
+          "packet analysis",
+          "documentation"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "simulated small office network",
+          "addressing plan",
+          "connectivity tests",
+          "diagram"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "NW-002",
+    "title": "Network Engineering",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "TCP/IP",
+          "subnetting",
+          "Ethernet",
+          "network design requirements"
+        ]
+      },
+      {
+        "title": "Switching",
+        "lessons": [
+          "VLANs",
+          "STP",
+          "link aggregation",
+          "redundancy"
+        ]
+      },
+      {
+        "title": "Routing",
+        "lessons": [
+          "OSPF",
+          "BGP foundations",
+          "route selection",
+          "redistribution concepts"
+        ]
+      },
+      {
+        "title": "WAN",
+        "lessons": [
+          "VPNs",
+          "MPLS concepts",
+          "SD-WAN",
+          "QoS"
+        ]
+      },
+      {
+        "title": "Services",
+        "lessons": [
+          "DHCP",
+          "DNS",
+          "NAT",
+          "IPv6"
+        ]
+      },
+      {
+        "title": "Security",
+        "lessons": [
+          "ACLs",
+          "segmentation",
+          "AAA",
+          "management plane protection"
+        ]
+      },
+      {
+        "title": "Operations",
+        "lessons": [
+          "telemetry",
+          "capacity",
+          "automation",
+          "change control"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "resilient enterprise network simulation",
+          "routing policy",
+          "failover tests",
+          "design report"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "NW-003",
+    "title": "Network Administration",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "network inventory",
+          "TCP/IP",
+          "addressing",
+          "documentation"
+        ]
+      },
+      {
+        "title": "Device administration",
+        "lessons": [
+          "configuration backups",
+          "management access",
+          "firmware",
+          "VLANs"
+        ]
+      },
+      {
+        "title": "Services",
+        "lessons": [
+          "DHCP",
+          "DNS",
+          "NTP",
+          "directory integration"
+        ]
+      },
+      {
+        "title": "Security",
+        "lessons": [
+          "accounts",
+          "ACLs",
+          "patching",
+          "secure management"
+        ]
+      },
+      {
+        "title": "Monitoring",
+        "lessons": [
+          "SNMP",
+          "syslog",
+          "availability",
+          "utilization"
+        ]
+      },
+      {
+        "title": "Support",
+        "lessons": [
+          "incident triage",
+          "troubleshooting",
+          "change records",
+          "recovery"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "administer simulated office network",
+          "backup configs",
+          "monitoring",
+          "incident report"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "NW-004",
+    "title": "Network Architecture and Design",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "requirements",
+          "traffic flows",
+          "constraints",
+          "availability targets"
+        ]
+      },
+      {
+        "title": "Design models",
+        "lessons": [
+          "hierarchical design",
+          "campus",
+          "WAN",
+          "data centre"
+        ]
+      },
+      {
+        "title": "Addressing",
+        "lessons": [
+          "subnet allocation",
+          "IPv6 planning",
+          "summarization",
+          "naming"
+        ]
+      },
+      {
+        "title": "Resilience",
+        "lessons": [
+          "redundancy",
+          "failure domains",
+          "convergence",
+          "disaster recovery"
+        ]
+      },
+      {
+        "title": "Security architecture",
+        "lessons": [
+          "zones",
+          "trust boundaries",
+          "segmentation",
+          "access policy"
+        ]
+      },
+      {
+        "title": "Capacity",
+        "lessons": [
+          "bandwidth estimates",
+          "QoS",
+          "growth",
+          "cost modeling"
+        ]
+      },
+      {
+        "title": "Validation",
+        "lessons": [
+          "design reviews",
+          "simulation",
+          "acceptance criteria",
+          "migration planning"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "enterprise architecture",
+          "logical and physical diagrams",
+          "capacity plan",
+          "validation report"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "NW-005",
+    "title": "Network Installation and Maintenance",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "site surveys",
+          "network devices",
+          "safety",
+          "documentation"
+        ]
+      },
+      {
+        "title": "Physical media",
+        "lessons": [
+          "copper",
+          "fibre",
+          "connectors",
+          "cable testing"
+        ]
+      },
+      {
+        "title": "Installation",
+        "lessons": [
+          "rack planning",
+          "patch panels",
+          "labeling",
+          "cable management"
+        ]
+      },
+      {
+        "title": "Configuration",
+        "lessons": [
+          "addressing",
+          "switches",
+          "routers",
+          "wireless access points"
+        ]
+      },
+      {
+        "title": "Testing",
+        "lessons": [
+          "continuity",
+          "link negotiation",
+          "throughput",
+          "connectivity"
+        ]
+      },
+      {
+        "title": "Maintenance",
+        "lessons": [
+          "backups",
+          "firmware",
+          "fault isolation",
+          "service records"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "training network installation",
+          "cable test results",
+          "configuration",
+          "handover"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "NW-006",
+    "title": "Advanced Routing and Switching",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "IPv4 and IPv6",
+          "routing tables",
+          "switching architecture",
+          "lab setup"
+        ]
+      },
+      {
+        "title": "Switching",
+        "lessons": [
+          "STP variants",
+          "link aggregation",
+          "VLAN design",
+          "first-hop redundancy"
+        ]
+      },
+      {
+        "title": "OSPF",
+        "lessons": [
+          "adjacency",
+          "areas",
+          "metrics",
+          "troubleshooting"
+        ]
+      },
+      {
+        "title": "BGP",
+        "lessons": [
+          "path attributes",
+          "policy",
+          "filtering",
+          "route selection"
+        ]
+      },
+      {
+        "title": "Advanced routing",
+        "lessons": [
+          "redistribution",
+          "summarization",
+          "VRFs",
+          "convergence"
+        ]
+      },
+      {
+        "title": "Traffic engineering",
+        "lessons": [
+          "QoS",
+          "multicast foundations",
+          "WAN overlays",
+          "redundancy"
+        ]
+      },
+      {
+        "title": "Operations",
+        "lessons": [
+          "control plane security",
+          "telemetry",
+          "automation",
+          "failure testing"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "multi-area lab",
+          "routing policies",
+          "failover evidence",
+          "troubleshooting report"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "NW-007",
+    "title": "Wireless Network Engineering",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "RF spectrum",
+          "propagation",
+          "antennas",
+          "regulatory limits"
+        ]
+      },
+      {
+        "title": "Wi-Fi",
+        "lessons": [
+          "802.11 concepts",
+          "channels",
+          "modulation",
+          "roaming"
+        ]
+      },
+      {
+        "title": "Design",
+        "lessons": [
+          "site surveys",
+          "coverage",
+          "capacity",
+          "interference"
+        ]
+      },
+      {
+        "title": "Deployment",
+        "lessons": [
+          "AP placement",
+          "controllers",
+          "VLAN integration",
+          "PoE"
+        ]
+      },
+      {
+        "title": "Security",
+        "lessons": [
+          "WPA3",
+          "enterprise authentication",
+          "guest isolation",
+          "management security"
+        ]
+      },
+      {
+        "title": "Optimization",
+        "lessons": [
+          "channel planning",
+          "signal measurements",
+          "throughput",
+          "roaming tests"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "wireless design for authorized site",
+          "survey",
+          "configuration plan",
+          "validation"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "NW-008",
+    "title": "Enterprise Networking",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "enterprise requirements",
+          "TCP/IP",
+          "campus topology",
+          "addressing"
+        ]
+      },
+      {
+        "title": "Campus",
+        "lessons": [
+          "VLANs",
+          "trunks",
+          "STP",
+          "redundant gateways"
+        ]
+      },
+      {
+        "title": "WAN",
+        "lessons": [
+          "site connectivity",
+          "VPNs",
+          "SD-WAN concepts",
+          "QoS"
+        ]
+      },
+      {
+        "title": "Services",
+        "lessons": [
+          "DNS",
+          "DHCP",
+          "AAA",
+          "directory integration"
+        ]
+      },
+      {
+        "title": "Security",
+        "lessons": [
+          "segmentation",
+          "network access control",
+          "firewalls",
+          "secure management"
+        ]
+      },
+      {
+        "title": "Operations",
+        "lessons": [
+          "monitoring",
+          "configuration management",
+          "change control",
+          "disaster recovery"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "multi-site enterprise simulation",
+          "service integration",
+          "failover tests",
+          "operations guide"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "NW-009",
+    "title": "Network Security Engineering",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "network protocols",
+          "threat modeling",
+          "trust boundaries",
+          "risk"
+        ]
+      },
+      {
+        "title": "Architecture",
+        "lessons": [
+          "segmentation",
+          "DMZs",
+          "zero trust concepts",
+          "secure management"
+        ]
+      },
+      {
+        "title": "Controls",
+        "lessons": [
+          "firewalls",
+          "ACLs",
+          "VPNs",
+          "IDS and IPS concepts"
+        ]
+      },
+      {
+        "title": "Identity",
+        "lessons": [
+          "AAA",
+          "certificates",
+          "network access control",
+          "least privilege"
+        ]
+      },
+      {
+        "title": "Detection",
+        "lessons": [
+          "flow logs",
+          "packet analysis",
+          "SIEM integration",
+          "alert triage"
+        ]
+      },
+      {
+        "title": "Resilience",
+        "lessons": [
+          "DDoS mitigation concepts",
+          "incident containment",
+          "recovery",
+          "validation"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "secure lab network",
+          "policy matrix",
+          "detection tests",
+          "remediation report"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "NW-010",
+    "title": "Cybersecurity",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "TCP/IP",
+          "Linux and Windows",
+          "security principles",
+          "risk"
+        ]
+      },
+      {
+        "title": "Network defense",
+        "lessons": [
+          "segmentation",
+          "firewalls",
+          "secure protocols",
+          "endpoint hardening"
+        ]
+      },
+      {
+        "title": "Identity",
+        "lessons": [
+          "AAA",
+          "MFA",
+          "PKI",
+          "access reviews"
+        ]
+      },
+      {
+        "title": "Detection",
+        "lessons": [
+          "packet analysis",
+          "flow records",
+          "SIEM",
+          "alert triage"
+        ]
+      },
+      {
+        "title": "Incident response",
+        "lessons": [
+          "evidence handling",
+          "containment planning",
+          "recovery",
+          "reporting"
+        ]
+      },
+      {
+        "title": "Governance",
+        "lessons": [
+          "vulnerability management",
+          "asset inventory",
+          "privacy",
+          "continuity"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "defensive network monitoring lab",
+          "incident simulation",
+          "remediation",
+          "risk report"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "NW-011",
+    "title": "Ethical Hacking and Penetration Testing",
+    "modules": [
+      {
+        "title": "Scope",
+        "lessons": [
+          "written authorization",
+          "rules of engagement",
+          "lab isolation",
+          "ethics"
+        ]
+      },
+      {
+        "title": "Foundations",
+        "lessons": [
+          "TCP/IP",
+          "Linux",
+          "routing",
+          "network services"
+        ]
+      },
+      {
+        "title": "Assessment",
+        "lessons": [
+          "asset inventory",
+          "service exposure review",
+          "vulnerability classification",
+          "risk scoring"
+        ]
+      },
+      {
+        "title": "Authorized lab validation",
+        "lessons": [
+          "insecure configurations",
+          "access boundary weaknesses",
+          "segmentation gaps",
+          "remediation checks"
+        ]
+      },
+      {
+        "title": "Wireless and infrastructure review",
+        "lessons": [
+          "authentication configuration",
+          "management interfaces",
+          "patch posture",
+          "evidence collection"
+        ]
+      },
+      {
+        "title": "Reporting",
+        "lessons": [
+          "findings",
+          "impact",
+          "remediation priorities",
+          "retesting"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "authorized isolated network assessment",
+          "evidence report",
+          "mitigation plan",
+          "retest"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "NW-012",
+    "title": "Telecommunications Technology",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "signals",
+          "bandwidth",
+          "modulation",
+          "noise"
+        ]
+      },
+      {
+        "title": "Transmission",
+        "lessons": [
+          "copper",
+          "fibre",
+          "radio links",
+          "multiplexing"
+        ]
+      },
+      {
+        "title": "Digital communications",
+        "lessons": [
+          "sampling",
+          "encoding",
+          "error detection",
+          "link budgets"
+        ]
+      },
+      {
+        "title": "Networks",
+        "lessons": [
+          "switching",
+          "packet transport",
+          "access networks",
+          "core networks"
+        ]
+      },
+      {
+        "title": "Services",
+        "lessons": [
+          "voice",
+          "broadband",
+          "mobile networks",
+          "service quality"
+        ]
+      },
+      {
+        "title": "Operations",
+        "lessons": [
+          "testing",
+          "alarms",
+          "capacity",
+          "regulatory requirements"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "telecom link design",
+          "budget calculation",
+          "service tests",
+          "maintenance plan"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "NW-013",
+    "title": "Fibre Optic Technology",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "light propagation",
+          "single-mode and multimode",
+          "attenuation",
+          "laser safety"
+        ]
+      },
+      {
+        "title": "Components",
+        "lessons": [
+          "connectors",
+          "adapters",
+          "splitters",
+          "transceivers"
+        ]
+      },
+      {
+        "title": "Design",
+        "lessons": [
+          "link budgets",
+          "fibre selection",
+          "routes",
+          "bend radius"
+        ]
+      },
+      {
+        "title": "Installation",
+        "lessons": [
+          "cable handling",
+          "termination principles",
+          "supervised splicing",
+          "labeling"
+        ]
+      },
+      {
+        "title": "Testing",
+        "lessons": [
+          "optical power meters",
+          "loss testing",
+          "OTDR interpretation",
+          "inspection safety"
+        ]
+      },
+      {
+        "title": "Maintenance",
+        "lessons": [
+          "fault localization",
+          "cleaning",
+          "records",
+          "acceptance standards"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "supervised training link",
+          "loss budget",
+          "test records",
+          "installation documentation"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "NW-014",
+    "title": "Structured Cabling Technology",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "cabling standards concepts",
+          "topology",
+          "media categories",
+          "site safety"
+        ]
+      },
+      {
+        "title": "Copper",
+        "lessons": [
+          "twisted pairs",
+          "termination",
+          "patch panels",
+          "PoE considerations"
+        ]
+      },
+      {
+        "title": "Fibre",
+        "lessons": [
+          "cable types",
+          "connectors",
+          "pathways",
+          "optical safety"
+        ]
+      },
+      {
+        "title": "Design",
+        "lessons": [
+          "horizontal cabling",
+          "backbone",
+          "telecommunications rooms",
+          "labeling"
+        ]
+      },
+      {
+        "title": "Installation",
+        "lessons": [
+          "cable routing",
+          "bend limits",
+          "separation",
+          "firestopping awareness"
+        ]
+      },
+      {
+        "title": "Testing",
+        "lessons": [
+          "wiremap",
+          "length",
+          "insertion loss",
+          "certification reports"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "cabling plan",
+          "training rack installation",
+          "test results",
+          "as-built documentation"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "NW-015",
+    "title": "Cloud Network Engineering",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "cloud architecture",
+          "IP addressing",
+          "virtual networks",
+          "shared responsibility"
+        ]
+      },
+      {
+        "title": "Connectivity",
+        "lessons": [
+          "subnets",
+          "route tables",
+          "gateways",
+          "peering"
+        ]
+      },
+      {
+        "title": "Hybrid networks",
+        "lessons": [
+          "VPNs",
+          "dedicated links",
+          "transit routing",
+          "DNS"
+        ]
+      },
+      {
+        "title": "Security",
+        "lessons": [
+          "security groups",
+          "network ACLs",
+          "private endpoints",
+          "identity"
+        ]
+      },
+      {
+        "title": "Delivery",
+        "lessons": [
+          "load balancers",
+          "CDN",
+          "service discovery",
+          "ingress"
+        ]
+      },
+      {
+        "title": "Operations",
+        "lessons": [
+          "flow logs",
+          "monitoring",
+          "infrastructure as code",
+          "cost"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "resilient cloud network lab",
+          "connectivity matrix",
+          "security tests",
+          "deployment code"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "NW-016",
+    "title": "Systems and Server Administration",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "server OS",
+          "virtualization",
+          "TCP/IP",
+          "storage"
+        ]
+      },
+      {
+        "title": "Administration",
+        "lessons": [
+          "users",
+          "permissions",
+          "services",
+          "package management"
+        ]
+      },
+      {
+        "title": "Network services",
+        "lessons": [
+          "DNS",
+          "DHCP",
+          "web servers",
+          "directory services"
+        ]
+      },
+      {
+        "title": "Storage and backup",
+        "lessons": [
+          "filesystems",
+          "shares",
+          "snapshots",
+          "restore tests"
+        ]
+      },
+      {
+        "title": "Security",
+        "lessons": [
+          "hardening",
+          "patching",
+          "authentication",
+          "audit logs"
+        ]
+      },
+      {
+        "title": "Operations",
+        "lessons": [
+          "monitoring",
+          "scripting",
+          "automation",
+          "incident recovery"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "server environment",
+          "identity and services",
+          "backup drill",
+          "operations manual"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "NW-017",
+    "title": "Linux Systems Administration",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "shell",
+          "filesystem hierarchy",
+          "permissions",
+          "processes"
+        ]
+      },
+      {
+        "title": "Administration",
+        "lessons": [
+          "users and groups",
+          "packages",
+          "systemd",
+          "logs"
+        ]
+      },
+      {
+        "title": "Storage",
+        "lessons": [
+          "partitions",
+          "filesystems",
+          "mounts",
+          "LVM"
+        ]
+      },
+      {
+        "title": "Networking",
+        "lessons": [
+          "IP configuration",
+          "DNS",
+          "SSH",
+          "firewalls"
+        ]
+      },
+      {
+        "title": "Automation",
+        "lessons": [
+          "shell scripts",
+          "cron",
+          "configuration management",
+          "error handling"
+        ]
+      },
+      {
+        "title": "Security",
+        "lessons": [
+          "least privilege",
+          "mandatory access control concepts",
+          "patching",
+          "auditing"
+        ]
+      },
+      {
+        "title": "Reliability",
+        "lessons": [
+          "backups",
+          "monitoring",
+          "recovery",
+          "performance diagnosis"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "hardened Linux server",
+          "automated setup",
+          "restore test",
+          "documentation"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "NW-018",
+    "title": "Virtualization Technology",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "hypervisors",
+          "CPU virtualization",
+          "memory",
+          "storage"
+        ]
+      },
+      {
+        "title": "VM administration",
+        "lessons": [
+          "templates",
+          "snapshots",
+          "virtual disks",
+          "guest tools"
+        ]
+      },
+      {
+        "title": "Virtual networking",
+        "lessons": [
+          "bridges",
+          "virtual switches",
+          "VLANs",
+          "isolation"
+        ]
+      },
+      {
+        "title": "Storage",
+        "lessons": [
+          "datastores",
+          "shared storage",
+          "thin provisioning",
+          "backup"
+        ]
+      },
+      {
+        "title": "Availability",
+        "lessons": [
+          "clustering",
+          "live migration concepts",
+          "resource scheduling",
+          "failover"
+        ]
+      },
+      {
+        "title": "Security and operations",
+        "lessons": [
+          "access control",
+          "patching",
+          "monitoring",
+          "capacity"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "virtualized lab cluster",
+          "network design",
+          "recovery drill",
+          "capacity report"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "NW-019",
+    "title": "Internet Service Provider Engineering",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "ISP topology",
+          "access networks",
+          "IP allocation",
+          "service models"
+        ]
+      },
+      {
+        "title": "Routing",
+        "lessons": [
+          "BGP",
+          "autonomous systems",
+          "route filtering",
+          "peering"
+        ]
+      },
+      {
+        "title": "Access",
+        "lessons": [
+          "fibre access concepts",
+          "broadband aggregation",
+          "subscriber authentication",
+          "address assignment"
+        ]
+      },
+      {
+        "title": "Core",
+        "lessons": [
+          "OSPF or IS-IS",
+          "MPLS concepts",
+          "redundancy",
+          "traffic engineering"
+        ]
+      },
+      {
+        "title": "Services",
+        "lessons": [
+          "DNS",
+          "CGNAT concepts",
+          "IPv6",
+          "QoS"
+        ]
+      },
+      {
+        "title": "Operations",
+        "lessons": [
+          "monitoring",
+          "capacity",
+          "abuse handling",
+          "incident management"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "simulated ISP network",
+          "routing policy",
+          "subscriber service tests",
+          "operations plan"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "NW-020",
+    "title": "Data Centre Networking",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "data centre traffic",
+          "Ethernet",
+          "IP fabrics",
+          "availability"
+        ]
+      },
+      {
+        "title": "Fabric design",
+        "lessons": [
+          "leaf-spine",
+          "ECMP",
+          "underlay routing",
+          "redundancy"
+        ]
+      },
+      {
+        "title": "Overlays",
+        "lessons": [
+          "VXLAN",
+          "EVPN concepts",
+          "tenant isolation",
+          "gateways"
+        ]
+      },
+      {
+        "title": "Storage networking",
+        "lessons": [
+          "iSCSI",
+          "Fibre Channel concepts",
+          "loss and latency",
+          "multipathing"
+        ]
+      },
+      {
+        "title": "Security",
+        "lessons": [
+          "segmentation",
+          "management networks",
+          "access control",
+          "telemetry"
+        ]
+      },
+      {
+        "title": "Operations",
+        "lessons": [
+          "automation",
+          "capacity",
+          "failure testing",
+          "change control"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "simulated leaf-spine fabric",
+          "tenant networks",
+          "failover tests",
+          "design documentation"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "NW-021",
+    "title": "Network Automation Engineering",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "Python",
+          "Git",
+          "TCP/IP",
+          "structured data"
+        ]
+      },
+      {
+        "title": "Interfaces",
+        "lessons": [
+          "SSH management",
+          "REST APIs",
+          "NETCONF",
+          "RESTCONF"
+        ]
+      },
+      {
+        "title": "Data models",
+        "lessons": [
+          "JSON",
+          "YAML",
+          "YANG concepts",
+          "inventory"
+        ]
+      },
+      {
+        "title": "Automation",
+        "lessons": [
+          "templates",
+          "configuration generation",
+          "idempotency",
+          "orchestration"
+        ]
+      },
+      {
+        "title": "Validation",
+        "lessons": [
+          "schema checks",
+          "prechecks",
+          "postchecks",
+          "test labs"
+        ]
+      },
+      {
+        "title": "Operations",
+        "lessons": [
+          "CI pipelines",
+          "secrets",
+          "rollback",
+          "audit trails"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "automated lab provisioning",
+          "validation tests",
+          "rollback workflow",
+          "documentation"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "NW-022",
+    "title": "Software-Defined Networking",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "control and data planes",
+          "forwarding",
+          "network virtualization",
+          "APIs"
+        ]
+      },
+      {
+        "title": "Architecture",
+        "lessons": [
+          "controllers",
+          "southbound interfaces",
+          "northbound interfaces",
+          "policy"
+        ]
+      },
+      {
+        "title": "Programmability",
+        "lessons": [
+          "flow rules",
+          "match-action concepts",
+          "telemetry",
+          "abstractions"
+        ]
+      },
+      {
+        "title": "Overlays",
+        "lessons": [
+          "tunnels",
+          "virtual networks",
+          "segmentation",
+          "service chaining"
+        ]
+      },
+      {
+        "title": "Design",
+        "lessons": [
+          "controller resilience",
+          "consistency",
+          "scalability",
+          "security"
+        ]
+      },
+      {
+        "title": "Operations",
+        "lessons": [
+          "simulation",
+          "policy testing",
+          "troubleshooting",
+          "change management"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "simulated SDN fabric",
+          "controller policy",
+          "connectivity tests",
+          "failure analysis"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "NW-023",
+    "title": "Satellite Communication Technology",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "orbital regimes",
+          "electromagnetic waves",
+          "antennas",
+          "spectrum regulation"
+        ]
+      },
+      {
+        "title": "Links",
+        "lessons": [
+          "uplink and downlink",
+          "link budgets",
+          "propagation losses",
+          "rain fade"
+        ]
+      },
+      {
+        "title": "Systems",
+        "lessons": [
+          "transponders",
+          "ground stations",
+          "terminals",
+          "modulation"
+        ]
+      },
+      {
+        "title": "Networking",
+        "lessons": [
+          "latency",
+          "throughput",
+          "routing",
+          "error correction"
+        ]
+      },
+      {
+        "title": "Operations",
+        "lessons": [
+          "authorized terminal installation concepts",
+          "alignment safety",
+          "monitoring",
+          "fault analysis"
+        ]
+      },
+      {
+        "title": "Applications",
+        "lessons": [
+          "broadband",
+          "remote connectivity",
+          "service planning",
+          "resilience"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "simulated satellite link budget",
+          "service design",
+          "availability estimate",
+          "risk report"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "NW-024",
+    "title": "Mobile and 5G Network Technology",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "cellular architecture",
+          "spectrum",
+          "propagation",
+          "mobility"
+        ]
+      },
+      {
+        "title": "Radio access",
+        "lessons": [
+          "cells",
+          "OFDM concepts",
+          "MIMO",
+          "scheduling"
+        ]
+      },
+      {
+        "title": "Core networks",
+        "lessons": [
+          "LTE EPC",
+          "5G core functions",
+          "signaling",
+          "user plane"
+        ]
+      },
+      {
+        "title": "Services",
+        "lessons": [
+          "handover",
+          "QoS",
+          "network slicing concepts",
+          "edge computing"
+        ]
+      },
+      {
+        "title": "Planning",
+        "lessons": [
+          "coverage",
+          "capacity",
+          "interference",
+          "regulatory constraints"
+        ]
+      },
+      {
+        "title": "Operations",
+        "lessons": [
+          "performance indicators",
+          "alarms",
+          "security",
+          "troubleshooting"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "simulated cellular coverage plan",
+          "capacity model",
+          "KPI analysis",
+          "design report"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "NW-025",
+    "title": "Voice over IP and Unified Communications",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "packet voice",
+          "codecs",
+          "latency",
+          "jitter"
+        ]
+      },
+      {
+        "title": "Signaling",
+        "lessons": [
+          "SIP",
+          "SDP",
+          "RTP",
+          "call flows"
+        ]
+      },
+      {
+        "title": "Infrastructure",
+        "lessons": [
+          "IP PBX",
+          "endpoints",
+          "gateways",
+          "numbering plans"
+        ]
+      },
+      {
+        "title": "Quality",
+        "lessons": [
+          "QoS",
+          "jitter buffers",
+          "bandwidth",
+          "packet loss"
+        ]
+      },
+      {
+        "title": "Security",
+        "lessons": [
+          "TLS and SRTP concepts",
+          "authentication",
+          "fraud prevention",
+          "access control"
+        ]
+      },
+      {
+        "title": "Operations",
+        "lessons": [
+          "call diagnostics",
+          "monitoring",
+          "emergency calling requirements",
+          "resilience"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "lab VoIP deployment",
+          "call routing",
+          "quality tests",
+          "security checklist"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "NW-026",
+    "title": "Internet of Things Networking",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "IoT architecture",
+          "addressing",
+          "constrained devices",
+          "traffic patterns"
+        ]
+      },
+      {
+        "title": "Connectivity",
+        "lessons": [
+          "BLE",
+          "Wi-Fi",
+          "Thread",
+          "LPWAN concepts"
+        ]
+      },
+      {
+        "title": "Protocols",
+        "lessons": [
+          "MQTT",
+          "CoAP",
+          "HTTP",
+          "gateways"
+        ]
+      },
+      {
+        "title": "Network design",
+        "lessons": [
+          "segmentation",
+          "provisioning",
+          "coverage",
+          "power constraints"
+        ]
+      },
+      {
+        "title": "Security",
+        "lessons": [
+          "device identity",
+          "encryption",
+          "access policy",
+          "updates"
+        ]
+      },
+      {
+        "title": "Operations",
+        "lessons": [
+          "telemetry",
+          "connectivity diagnostics",
+          "offline behavior",
+          "scaling"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "sensor network lab",
+          "gateway integration",
+          "security tests",
+          "connectivity report"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "NW-027",
+    "title": "Industrial Network Engineering",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "OT architecture",
+          "industrial safety",
+          "real-time constraints",
+          "topology"
+        ]
+      },
+      {
+        "title": "Protocols",
+        "lessons": [
+          "Modbus concepts",
+          "PROFINET concepts",
+          "EtherNet/IP concepts",
+          "OPC UA"
+        ]
+      },
+      {
+        "title": "Infrastructure",
+        "lessons": [
+          "industrial switches",
+          "redundancy",
+          "fibre",
+          "environmental constraints"
+        ]
+      },
+      {
+        "title": "Design",
+        "lessons": [
+          "segmentation",
+          "deterministic traffic concepts",
+          "time synchronization",
+          "availability"
+        ]
+      },
+      {
+        "title": "Security",
+        "lessons": [
+          "zones and conduits",
+          "remote access governance",
+          "asset inventory",
+          "monitoring"
+        ]
+      },
+      {
+        "title": "Operations",
+        "lessons": [
+          "passive diagnostics",
+          "change control",
+          "recovery",
+          "commissioning validation"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "simulated industrial network",
+          "segmentation plan",
+          "timing tests",
+          "safety review"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "NW-028",
+    "title": "Network Operations Centre Management",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "NOC roles",
+          "service objectives",
+          "escalation",
+          "inventory"
+        ]
+      },
+      {
+        "title": "Monitoring",
+        "lessons": [
+          "SNMP",
+          "syslog",
+          "flow data",
+          "dashboards"
+        ]
+      },
+      {
+        "title": "Incident management",
+        "lessons": [
+          "triage",
+          "prioritization",
+          "communication",
+          "escalation"
+        ]
+      },
+      {
+        "title": "Problem management",
+        "lessons": [
+          "root cause analysis",
+          "recurring incidents",
+          "corrective actions",
+          "knowledge base"
+        ]
+      },
+      {
+        "title": "Change management",
+        "lessons": [
+          "approvals",
+          "maintenance windows",
+          "rollback",
+          "records"
+        ]
+      },
+      {
+        "title": "Management",
+        "lessons": [
+          "shift handover",
+          "staffing",
+          "KPI reporting",
+          "capacity planning"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "simulated NOC shift",
+          "incident timeline",
+          "escalation records",
+          "service report"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "NW-029",
+    "title": "Network Performance and Monitoring",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "throughput",
+          "latency",
+          "jitter",
+          "loss"
+        ]
+      },
+      {
+        "title": "Instrumentation",
+        "lessons": [
+          "SNMP",
+          "streaming telemetry",
+          "flow records",
+          "packet capture"
+        ]
+      },
+      {
+        "title": "Baselines",
+        "lessons": [
+          "utilization",
+          "normal behavior",
+          "thresholds",
+          "service objectives"
+        ]
+      },
+      {
+        "title": "Analysis",
+        "lessons": [
+          "congestion",
+          "retransmissions",
+          "DNS latency",
+          "path changes"
+        ]
+      },
+      {
+        "title": "Optimization",
+        "lessons": [
+          "QoS",
+          "capacity planning",
+          "load balancing",
+          "configuration review"
+        ]
+      },
+      {
+        "title": "Operations",
+        "lessons": [
+          "alert design",
+          "dashboards",
+          "incident correlation",
+          "reporting"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "lab performance baseline",
+          "fault simulation",
+          "analysis",
+          "optimization report"
+        ]
+      }
+    ]
+  },
+  {
+    "code": "NW-030",
+    "title": "Network Infrastructure Management",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          "asset lifecycle",
+          "network topology",
+          "service requirements",
+          "governance"
+        ]
+      },
+      {
+        "title": "Inventory",
+        "lessons": [
+          "device records",
+          "IPAM",
+          "configuration inventory",
+          "documentation"
+        ]
+      },
+      {
+        "title": "Configuration",
+        "lessons": [
+          "backups",
+          "standards",
+          "version control",
+          "compliance checks"
+        ]
+      },
+      {
+        "title": "Lifecycle",
+        "lessons": [
+          "procurement",
+          "upgrades",
+          "patching",
+          "end-of-life planning"
+        ]
+      },
+      {
+        "title": "Operations",
+        "lessons": [
+          "monitoring",
+          "incidents",
+          "changes",
+          "vendor coordination"
+        ]
+      },
+      {
+        "title": "Resilience",
+        "lessons": [
+          "risk assessment",
+          "disaster recovery",
+          "capacity planning",
+          "audit"
+        ]
+      },
+      {
+        "title": "Capstone",
+        "lessons": [
+          "infrastructure management plan",
+          "inventory",
+          "change workflow",
+          "recovery exercise"
+        ]
+      }
+    ]
+  }
+]

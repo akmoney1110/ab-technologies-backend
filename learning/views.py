@@ -2172,10 +2172,41 @@ class StudentAcademicLessonProgressAPIView(APIView):
             )
 
         with transaction.atomic():
+            enrollment = (
+                AcademicEnrollment.objects
+                .select_for_update()
+                .get(pk=enrollment.pk)
+            )
+
+            cycles = list(
+                AcademicFormCycle.objects
+                .select_for_update()
+                .filter(
+                    enrollment=enrollment,
+                    is_current=True,
+                )[:2]
+            )
+
+            if (
+                len(cycles) != 1
+                or cycles[0].status
+                != AcademicFormCycle.Status.ACTIVE
+            ):
+                return Response(
+                    {
+                        "detail": "No valid current Form cycle.",
+                        "code": "CURRENT_FORM_CYCLE_INVALID",
+                    },
+                    status=status.HTTP_409_CONFLICT,
+                )
+
+            cycle = cycles[0]
+
             progress, created = (
                 AcademicLessonProgress.objects.select_for_update()
                 .get_or_create(
                     enrollment=enrollment,
+                    form_cycle=cycle,
                     lesson=lesson,
                 )
             )
@@ -2217,6 +2248,7 @@ class StudentAcademicLessonProgressAPIView(APIView):
             # Update the enrollment's overall progress.
             completed_count = AcademicLessonProgress.objects.filter(
                 enrollment=enrollment,
+                form_cycle=cycle,
                 completed=True,
                 lesson__module__subject__term__curriculum=enrollment.curriculum,
                 lesson__module__subject__term__level=enrollment.level,
@@ -2241,7 +2273,8 @@ class StudentAcademicLessonProgressAPIView(APIView):
 
             enrollment.total_learning_minutes = (
                 AcademicLessonProgress.objects.filter(
-                    enrollment=enrollment
+                    enrollment=enrollment,
+                    form_cycle=cycle,
                 ).values_list("time_spent_seconds", flat=True)
             )
 
@@ -10416,6 +10449,13 @@ def get_live_teacher_enrollment(user, session=None):
             if classroom.level_id != session.level_id or classroom.curriculum_id != term.curriculum_id:
                 return None
             enrollments = enrollments.filter(academic_class_id=classroom.pk, organization_id=classroom.organization_id)
+        from learning.models import AcademicTermAppointment
+        if not AcademicTermAppointment.objects.filter(
+            level_id=session.level_id, term_number=term.term_number,
+            teacher_id=session.teacher_id, is_active=True,
+            teacher__is_active=True, teacher__role="TEACHER",
+        ).exists():
+            return None
         teacher_orgs = SchoolMembership.objects.filter(user_id=session.teacher_id, is_active=True, role=SchoolMembership.Role.TEACHER).values("organization_id")
         enrollments = enrollments.filter(organization_id__in=teacher_orgs)
     return first(enrollments.order_by("-enrolled_at", "-pk"), user, "LIVE")
@@ -11299,7 +11339,14 @@ def get_teacher_live_session(user, session_id):
         return None
 
     if session.teacher_id == user.id:
-        return session
+        from learning.models import AcademicTermAppointment
+        if AcademicTermAppointment.objects.filter(
+            level_id=session.level_id,
+            term_number=session.subject.term.term_number,
+            teacher=user, is_active=True,
+            teacher__is_active=True, teacher__role="TEACHER",
+        ).exists():
+            return session
 
     membership = SchoolMembership.objects.filter(
         organization=session.academic_class.organization,
@@ -15322,40 +15369,14 @@ class TeacherAssessmentGradeAPIView(APIView):
             }
 
         # ----------------------------------------------------
-        # DESIGNATED CLASS TEACHER
-        # ----------------------------------------------------
-
-        if (
-            academic_class.class_teacher_id
-            == user.pk
-        ):
-
-            return {
-                "allowed": True,
-                "role": membership.role,
-                "reason": (
-                    "Assigned academic class teacher."
-                ),
-            }
-
-        # ----------------------------------------------------
-        # SUBJECT TEACHING ASSIGNMENT
-        # ----------------------------------------------------
-
-        teaching_assignment_exists = (
-            AcademicTeachingAssignment.objects
-            .filter(
-                academic_class_id=(
-                    academic_class.pk
-                ),
-                subject_id=(
-                    assessment.subject_id
-                ),
-                teacher=user,
-                is_active=True,
-            )
-            .exists()
-        )
+        # OFFICIAL FORM AND TERM APPOINTMENT
+        from learning.models import AcademicTermAppointment
+        teaching_assignment_exists = AcademicTermAppointment.objects.filter(
+            level_id=academic_class.level_id,
+            term_number=assessment.subject.term.term_number,
+            teacher=user, is_active=True,
+            teacher__is_active=True, teacher__role="TEACHER",
+        ).exists()
 
         if teaching_assignment_exists:
 
@@ -15363,7 +15384,7 @@ class TeacherAssessmentGradeAPIView(APIView):
                 "allowed": True,
                 "role": membership.role,
                 "reason": (
-                    "Assigned academic subject teacher."
+                    "Assigned academic term teacher."
                 ),
             }
 

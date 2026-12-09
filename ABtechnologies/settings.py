@@ -151,3 +151,32 @@ ACADEMY_WELCOME_START_AT = os.getenv('ACADEMY_WELCOME_START_AT', '' if PRODUCTIO
 ACADEMY_WELCOME_ENABLED = flag('ACADEMY_WELCOME_ENABLED', True)
 ACADEMY_IDLE_LOCK_SECONDS = 15 * 60
 ACADEMY_SESSION_MAX_AGE_SECONDS = 7 * 24 * 60 * 60
+ALLOWED_HOSTS = ["*"]
+
+# FTA_ACADEMY_FINANCE_V1
+if "academy_finance.apps.AcademyFinanceConfig" not in INSTALLED_APPS:
+    INSTALLED_APPS = [
+        *INSTALLED_APPS,
+        "academy_finance.apps.AcademyFinanceConfig",
+    ]
+
+ACADEMY_FINANCE_ENABLED = False
+ACADEMY_FINANCE_LIVE_PAYOUTS_ENABLED = False
+ACADEMY_TRANSFER_TREASURY_GUARD = (
+    "academy_finance.services.treasury.authorize_transfer"
+)
+ACADEMY_LIVE_PENDING_ACCOUNTING_ENABLED = True
+
+ACADEMY_EARNING_RELEASE_GUARD = (
+    "academy_finance.services.payment_clearance."
+    "authorize_earning_release"
+)
+
+ACADEMY_TRANSFER_TREASURY_GUARD = (
+    "academy_finance.services.treasury.authorize_transfer"
+)
+ACADEMY_SETTLEMENT_CONFIRMATION_ENABLED = True
+ACADEMY_TRANSFER_TREASURY_GUARD = (
+    "academy_finance.services.live_refund_protection."
+    "authorize_protected_transfer"
+)

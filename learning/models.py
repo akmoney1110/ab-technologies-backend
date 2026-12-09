@@ -443,6 +443,14 @@ class Quiz(models.Model):
         return self.title
 
 
+    # Professional assessment configuration
+    questions_per_attempt = models.PositiveIntegerField(default=10)
+    total_marks = models.PositiveIntegerField(default=10)
+    shuffle_questions = models.BooleanField(default=True)
+    shuffle_options = models.BooleanField(default=True)
+
+
+
 class Question(models.Model):
 
     class QuestionType(models.TextChoices):
@@ -562,6 +570,30 @@ class QuizAttempt(models.Model):
         )
 
 
+    # Frozen server-side assessment configuration
+    snapshot = models.JSONField(default=dict, blank=True)
+    expires_at = models.DateTimeField(null=True, blank=True)
+    marks_awarded = models.DecimalField(
+        max_digits=10, decimal_places=2, default=0
+    )
+    total_marks = models.DecimalField(
+        max_digits=10, decimal_places=2, default=0
+    )
+
+    academic_environment = models.CharField(
+        max_length=16,
+        choices=[
+            ("UNCLASSIFIED", "Unclassified"),
+            ("PREVIEW", "Development preview"),
+            ("OFFICIAL", "Official academic attempt"),
+        ],
+        default="UNCLASSIFIED",
+        db_index=True,
+    )
+
+
+
+
 class QuizAnswer(models.Model):
     attempt = models.ForeignKey(
         QuizAttempt,
@@ -604,6 +636,13 @@ class QuizAnswer(models.Model):
                 name="unique_attempt_question_answer",
             )
         ]
+
+
+    # Supports multiple-choice responses
+    selected_option_ids = models.JSONField(
+        default=list, blank=True
+    )
+
 
 
 class LiveSession(models.Model):
@@ -6330,3 +6369,318 @@ from .institutional_authorization_models import InstitutionalDocumentAuthorizati
 from .academy_settlement_models import AcademySettlementEvidence
 
 from .admission_welcome_models import AdmissionWelcomeDelivery
+
+# PROFESSIONAL_TEACHING_MODELS_V1
+
+class ProfessionalLessonObjective(models.Model):
+
+    lesson = models.ForeignKey(
+        Lesson,
+        on_delete=models.CASCADE,
+        related_name="objectives",
+    )
+
+    title = models.CharField(max_length=255)
+
+    description = models.TextField(blank=True)
+
+    order = models.PositiveIntegerField(default=1)
+
+    is_active = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ["order", "id"]
+
+    def __str__(self):
+        return f"{self.lesson.title} - {self.title}"
+
+class ProfessionalLessonSection(models.Model):
+
+    class SectionType(models.TextChoices):
+        TEXT = "TEXT", "Text"
+        IMAGE = "IMAGE", "Image"
+        VIDEO = "VIDEO", "Video"
+        CODE = "CODE", "Code Example"
+        EMBED = "EMBED", "Embedded Content"
+        CALLOUT = "CALLOUT", "Important Note"
+        FILE = "FILE", "File"
+        ANIMATION = "ANIMATION", "Educational Animation"
+        INTERACTIVE = "INTERACTIVE", "Interactive Demonstration"
+        MODEL_3D = "MODEL_3D", "Interactive 3D Model"
+        COMPARISON = "COMPARISON", "Visual Comparison"
+        EXAMPLE = "EXAMPLE", "Worked Example"
+        KNOWLEDGE_CHECK = "KNOWLEDGE_CHECK", "Knowledge Check"
+        SUMMARY = "SUMMARY", "Lesson Summary"
+
+    lesson = models.ForeignKey(
+        Lesson,
+        on_delete=models.CASCADE,
+        related_name="sections",
+    )
+
+    title = models.CharField(max_length=255, blank=True)
+
+    section_type = models.CharField(
+        max_length=20,
+        choices=SectionType.choices,
+        default=SectionType.TEXT,
+    )
+
+    content = models.TextField(blank=True)
+
+    # Additional display configuration, e.g. language for code,
+    # image caption, or embed presentation options.
+    configuration = models.JSONField(default=dict, blank=True)
+
+    file = models.FileField(
+        upload_to="professional/lesson_sections/",
+        null=True,
+        blank=True,
+    )
+
+    external_url = models.URLField(blank=True)
+
+    order = models.PositiveIntegerField(default=1)
+
+    is_published = models.BooleanField(default=True)
+
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["order", "id"]
+
+    def __str__(self):
+        return f"{self.lesson.title} - {self.title or self.get_section_type_display()}"
+    def clean(self):
+        super().clean()
+
+        from learning.services.teaching_validation import (
+        validate_teaching_configuration,
+    )
+
+        validate_teaching_configuration(
+        self.section_type,
+        self.configuration,
+    )
+
+class ProfessionalLessonResource(models.Model):
+    RESOURCE_TYPES = [
+        ("document", "Document"),
+        ("image", "Image"),
+        ("video", "Video"),
+        ("audio", "Audio"),
+        ("link", "External Link"),
+        ("other", "Other"),
+    ]
+
+    lesson = models.ForeignKey(
+        "Lesson",
+        on_delete=models.CASCADE,
+        related_name="resources"
+    )
+
+    title = models.CharField(max_length=255)
+    description = models.TextField(blank=True)
+
+    resource_type = models.CharField(
+        max_length=20,
+        choices=RESOURCE_TYPES,
+        default="document"
+    )
+
+    file = models.FileField(
+        upload_to="professional/lesson_resources/",
+        null=True,
+        blank=True
+    )
+
+    external_url = models.URLField(blank=True)
+
+    order = models.PositiveIntegerField(default=0)
+
+    is_downloadable = models.BooleanField(default=True)
+    is_published = models.BooleanField(default=True)
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["order", "id"]
+
+    def __str__(self):
+        return self.title
+
+
+# FTA_PROFESSIONAL_PROJECT_MODELS_V1
+from .professional_project_models import (
+    ProfessionalProject,
+    ProfessionalProjectCriterion,
+    ProfessionalProjectSubmission,
+    ProfessionalProjectAttachment,
+    ProfessionalProjectReview,
+)
+
+
+# FTA_PROFESSIONAL_READING_MODELS_V1
+
+from .professional_reading_models import (
+    ProfessionalReadingEvidence,
+)
+
+from .professional_note_models import ProfessionalStudentNote
+
+
+# FTA_PROFESSIONAL_COMMUNITY_V1
+from .professional_community_models import (
+    ProfessionalDiscussion,
+    ProfessionalDiscussionReply,
+    ProfessionalLessonReview,
+    ProfessionalAnnouncement,
+)
+
+
+# FTA_PROFESSIONAL_ACTIVITY_MODELS_V1
+from .professional_activity_models import (
+    ProfessionalLabExercise,
+    ProfessionalLabSession,
+    ProfessionalLiveSession,
+    ProfessionalLiveParticipant,
+    ProfessionalLiveChatMessage,
+)
+
+
+# FTA_PROFESSIONAL_FACULTY_V1
+from .professional_faculty_models import (
+    ProfessionalTeachingAssignment,
+)
+
+
+# FTA_OFFICIAL_TERM_APPOINTMENT_V1
+
+class AcademicTermAppointment(models.Model):
+
+    level = models.ForeignKey(
+        AcademicLevel,
+        on_delete=models.PROTECT,
+        related_name="term_teacher_appointments",
+        verbose_name="Form",
+    )
+
+    term_number = models.PositiveSmallIntegerField(
+        choices=[
+            (1, "Term 1"),
+            (2, "Term 2"),
+            (3, "Term 3"),
+        ],
+        verbose_name="Term",
+    )
+
+    teacher = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.PROTECT,
+        related_name="official_term_appointments",
+        limit_choices_to={
+            "role": "TEACHER",
+            "is_active": True,
+        },
+    )
+
+    assigned_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="created_term_appointments",
+    )
+
+    assigned_at = models.DateTimeField(
+        auto_now_add=True,
+    )
+
+    is_active = models.BooleanField(default=True)
+
+    ended_at = models.DateTimeField(
+        null=True,
+        blank=True,
+    )
+
+    class Meta:
+        verbose_name = "Academic term appointment"
+        verbose_name_plural = "Academic term appointments"
+
+        ordering = [
+            "level__order",
+            "term_number",
+            "-assigned_at",
+        ]
+
+        constraints = [
+            models.UniqueConstraint(
+                fields=["level", "term_number"],
+                condition=models.Q(is_active=True),
+                name="fta_one_active_teacher_per_term",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(
+                    term_number__in=[1, 2, 3]
+                ),
+                name="fta_valid_appointment_term",
+            ),
+            models.CheckConstraint(
+                condition=(
+                    models.Q(
+                        is_active=True,
+                        ended_at__isnull=True,
+                    )
+                    | models.Q(
+                        is_active=False,
+                        ended_at__isnull=False,
+                    )
+                ),
+                name="fta_valid_appointment_end",
+            ),
+        ]
+
+    def clean(self):
+        from django.core.exceptions import ValidationError
+
+        super().clean()
+
+        if self.teacher_id and self.is_active:
+            if (
+                self.teacher.role != "TEACHER"
+                or not self.teacher.is_active
+            ):
+                raise ValidationError({
+                    "teacher": "Select an active teacher."
+                })
+
+        if self.level_id and self.term_number:
+            if not AcademicTerm.objects.filter(
+                level_id=self.level_id,
+                term_number=self.term_number,
+            ).exists():
+                raise ValidationError({
+                    "term_number":
+                        "This term does not exist for the selected Form."
+                })
+
+        if self.is_active and self.level_id:
+            conflict = type(self).objects.filter(
+                level_id=self.level_id,
+                term_number=self.term_number,
+                is_active=True,
+            ).exclude(pk=self.pk)
+
+            if conflict.exists():
+                raise ValidationError(
+                    "This Form and Term already has an active teacher."
+                )
+
+    def __str__(self):
+        return (
+            f"{self.level.name} - "
+            f"Term {self.term_number} - "
+            f"{self.teacher}"
+        )
+

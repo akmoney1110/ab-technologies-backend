@@ -31,8 +31,8 @@ def create_academy_session(user):
     if not user.is_active:
         raise ValueError("Inactive account.")
 
-    if user.role != "STUDENT":
-        raise ValueError("Student account required.")
+    if user.role not in ("STUDENT", "REFERRAL_PARTNER"):
+        raise ValueError("Authorized academy account required.")
 
     now = timezone.now()
 
@@ -49,7 +49,10 @@ def create_academy_session(user):
     refresh = RefreshToken.for_user(user)
 
     refresh["academy_sid"] = str(session.pk)
-    refresh["academy_scope"] = "student"
+    refresh["academy_scope"] = (
+        "student" if user.role == "STUDENT"
+        else "referral_partner"
+    )
 
     session.refresh_jti = str(refresh["jti"])
     session.save(update_fields=["refresh_jti"])
@@ -69,7 +72,16 @@ class SessionRejected(Exception):
 def validate_session(user, token, *, allow_locked=False):
     session_id = token.get("academy_sid")
 
-    if not session_id or token.get("academy_scope") != "student":
+    expected_scope = {
+        "STUDENT": "student",
+        "REFERRAL_PARTNER": "referral_partner",
+    }.get(user.role)
+
+    if (
+        not session_id
+        or not expected_scope
+        or token.get("academy_scope") != expected_scope
+    ):
         raise SessionRejected("ACADEMY_SESSION_REQUIRED")
 
     try:
@@ -84,7 +96,7 @@ def validate_session(user, token, *, allow_locked=False):
 
     if (
         not user.is_active
-        or user.role != "STUDENT"
+        or user.role not in ("STUDENT", "REFERRAL_PARTNER")
         or session.state == AcademySession.State.REVOKED
         or session.expires_at <= now
         or not hmac.compare_digest(

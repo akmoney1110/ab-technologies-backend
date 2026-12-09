@@ -1,0 +1,181 @@
+{% extends "admin/base_site.html" %}
+
+{% block content %}
+
+<style>
+    .fta-graduation {
+        max-width: 900px;
+        font-size: 14px;
+    }
+
+    .fta-graduation-header {
+        padding: 30px;
+        background: #102442;
+        color: white;
+        border-radius: 12px;
+        border-bottom: 4px solid #b99a5d;
+        margin-bottom: 25px;
+    }
+
+    .fta-graduation-header h1 {
+        color: white;
+        font-size: 26px;
+    }
+
+    .fta-graduation-header small {
+        color: #d4b77c;
+        letter-spacing: 2px;
+    }
+
+    .fta-graduation-panel {
+        padding: 25px;
+        border: 1px solid var(--hairline-color);
+        border-radius: 10px;
+        margin-bottom: 20px;
+    }
+
+    .fta-graduation-panel table {
+        width: 100%;
+    }
+
+    .fta-graduation-panel td {
+        padding: 13px;
+    }
+
+    .fta-approve {
+        background: #102442 !important;
+        color: white !important;
+        padding: 15px 25px !important;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+</style>
+
+<div class="fta-graduation">
+
+    <div class="fta-graduation-header">
+        <small>FIRST TECH ACADEMY</small>
+        <h1>Professional Graduation Authorization</h1>
+        <p>Academic qualification and institutional approval</p>
+    </div>
+
+    <div class="fta-graduation-panel">
+        <strong>Development preview</strong>
+        <p>
+            This interface creates preview qualifications only.
+            Official graduation and official signatures remain disabled.
+        </p>
+    </div>
+
+    <div class="fta-graduation-panel">
+        <form method="get">
+            <label for="enrollment_id">
+                Student enrollment ID
+            </label>
+
+            <input
+                id="enrollment_id"
+                name="enrollment_id"
+                type="number"
+                min="1"
+                value="{{ enrollment.pk }}"
+                required
+            >
+
+            <input type="submit" value="Review qualification">
+        </form>
+    </div>
+
+    {% if error %}
+        <p class="errornote">{{ error }}</p>
+    {% endif %}
+
+    {% if evidence %}
+
+    <div class="fta-graduation-panel">
+
+        <h2>Qualification review</h2>
+
+        <table>
+            <tr>
+                <td>Student</td>
+                <td>{{ enrollment.user.get_full_name }}</td>
+            </tr>
+            <tr>
+                <td>Programme</td>
+                <td>{{ enrollment.course.title }}</td>
+            </tr>
+            <tr>
+                <td>Continuous assessment</td>
+                <td>{{ evidence.ca_marks }} / 40</td>
+            </tr>
+            <tr>
+                <td>Final examination</td>
+                <td>{{ evidence.final_marks }} / 60</td>
+            </tr>
+            <tr>
+                <td>Overall academic result</td>
+                <td>{{ evidence.overall_score }} / 100</td>
+            </tr>
+            <tr>
+                <td>Final project</td>
+                <td>{{ evidence.project_status }}</td>
+            </tr>
+            <tr>
+                <td>Project score</td>
+                <td>{{ evidence.project_score }} / 100</td>
+            </tr>
+        </table>
+
+        {% if evidence.preview_graduation_eligible %}
+
+            <h3 style="color:#24804c">
+                All graduation requirements satisfied
+            </h3>
+
+            <form method="post">
+                {% csrf_token %}
+
+                <input
+                    type="hidden"
+                    name="enrollment_id"
+                    value="{{ enrollment.pk }}"
+                >
+
+                <input
+                    type="hidden"
+                    name="action"
+                    value="authorize"
+                >
+
+                <label>
+                    <input type="checkbox" required>
+                    I authorize this preview qualification.
+                </label>
+
+                <p>
+                    <button class="fta-approve" type="submit">
+                        Authorize Preview Graduation
+                    </button>
+                </p>
+            </form>
+
+        {% else %}
+
+            <h3>Outstanding requirements</h3>
+
+            <ul>
+                {% for reason in evidence.reasons %}
+                    <li>{{ reason }}</li>
+                {% endfor %}
+            </ul>
+
+        {% endif %}
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}
