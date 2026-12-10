@@ -826,3 +826,8 @@ urlpatterns += [
         name="professional-identity",
     ),
 ]
+
+# FTA_RECRUITMENT_URLS
+from django.urls import path
+from . import recruitment_api
+urlpatterns += [path("recruitment/register/", recruitment_api.Register.as_view()), path("recruitment/track/", recruitment_api.Track.as_view())]
