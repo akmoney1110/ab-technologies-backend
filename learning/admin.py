@@ -2464,41 +2464,49 @@ from django import forms
 from django.core.exceptions import ValidationError
 
 
-class AcademicLiveSessionAdminForm(forms.ModelForm):
 
+# FTA_ACADEMIC_CLASSROOM_ADMIN_V2
+
+class AcademicLiveSessionAdminForm(forms.ModelForm):
     class Meta:
         model = AcademicLiveSession
         fields = "__all__"
 
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        from django.contrib.auth import get_user_model
+        self.fields["teacher"].queryset = get_user_model().objects.filter(role="TEACHER", is_active=True)
+        self.fields["teacher"].required = False
+        self.fields["teacher"].help_text = "Leave blank to use the official term appointment."
+
     def clean(self):
-        cleaned_data = super().clean()
-
-        level = cleaned_data.get("level")
-        subject = cleaned_data.get("subject")
-        lesson = cleaned_data.get("lesson")
-        teacher = cleaned_data.get("teacher")
-
-        if not teacher:
-            self.add_error(
-                "teacher",
-                "Select a teacher for this live session."
-            )
-
+        data = super().clean()
+        from learning.models import AcademicTermAppointment
+        level, subject, lesson, teacher, classroom = (data.get(k) for k in ("level", "subject", "lesson", "teacher", "academic_class"))
+        changed = not self.instance.pk or bool(set(self.changed_data) & {"level", "subject", "teacher", "academic_class"})
         if level and subject:
-            if subject.term.level_id != level.id:
-                self.add_error(
-                    "subject",
-                    "This subject does not belong to the selected level."
-                )
-
-        if lesson and subject:
-            if lesson.module.subject_id != subject.id:
-                self.add_error(
-                    "lesson",
-                    "This lesson does not belong to the selected subject."
-                )
-
-        return cleaned_data
+            if subject.term.level_id != level.pk:
+                self.add_error("subject", "Subject must belong to the selected Form.")
+            elif changed:
+                appointment = AcademicTermAppointment.objects.filter(level=level, term_number=subject.term.term_number, is_active=True, ended_at__isnull=True, teacher__is_active=True, teacher__role="TEACHER").select_related("teacher").first()
+                if not appointment:
+                    self.add_error("teacher", "Appoint an active teacher to this Form and term first.")
+                elif teacher and teacher.pk != appointment.teacher_id:
+                    self.add_error("teacher", "Use the official term teacher or leave this blank.")
+                else:
+                    data["teacher"] = appointment.teacher
+        if classroom and level and classroom.level_id != level.pk:
+            self.add_error("academic_class", "Class must belong to the selected Form.")
+        elif classroom and subject and classroom.curriculum_id != subject.term.curriculum_id:
+            self.add_error("academic_class", "Class and subject must use the same curriculum.")
+        if lesson and subject and lesson.module.subject_id != subject.pk:
+            self.add_error("lesson", "Lesson must belong to the selected subject.")
+        start, end = data.get("scheduled_start"), data.get("scheduled_end")
+        if start and end and end <= start:
+            self.add_error("scheduled_end", "End must be after start.")
+        if data.get("provider") == "EXTERNAL" and not data.get("meeting_url"):
+            self.add_error("meeting_url", "External sessions require a meeting URL.")
+        return data
 
 
 @admin.register(AcademicLiveSession)
@@ -2545,10 +2553,16 @@ class AcademicLiveSessionAdmin(admin.ModelAdmin):
         "subject",
         "lesson",
         "teacher",
-        "created_by",
     )
 
     readonly_fields = (
+        "created_by",
+        "actual_started_at",
+        "actual_ended_at",
+        "recording_status",
+        "recording_url",
+        "is_recorded",
+        "status",
         "room_name",
         "room_sid",
         "created_at",
@@ -2562,6 +2576,7 @@ class AcademicLiveSessionAdmin(admin.ModelAdmin):
         ("Learning Configuration", {
             "fields": (
                 "level",
+                "academic_class",
                 "subject",
                 "lesson",
                 "teacher",
@@ -2595,6 +2610,7 @@ class AcademicLiveSessionAdmin(admin.ModelAdmin):
             )
         }),
         ("Recording", {
+            "classes": ("collapse",),
             "fields": (
                 "recording_enabled",
                 "recording_status",
@@ -2603,9 +2619,11 @@ class AcademicLiveSessionAdmin(admin.ModelAdmin):
             )
         }),
         ("LiveKit Information", {
+            "classes": ("collapse",),
             "fields": ("room_name", "room_sid")
         }),
         ("Administration", {
+            "classes": ("collapse",),
             "fields": (
                 "created_by",
                 "created_at",
@@ -3627,3 +3645,7 @@ admin.site.register(
 
 # FTA_RECRUITMENT_ADMIN
 from . import recruitment_admin
+
+# FTA_ADMIN_NAVIGATION_V1
+from .institutional_admin import install_navigation
+install_navigation(admin.site)

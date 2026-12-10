@@ -179,3 +179,20 @@ ACADEMY_TRANSFER_TREASURY_GUARD = (
     "academy_finance.services.live_refund_protection."
     "authorize_protected_transfer"
 )
+
+
+# FTA_LOCAL_HOST_CONFIGURATION_V2
+# Allow local development without weakening production security.
+if DEBUG:
+    ALLOWED_HOSTS = list(dict.fromkeys([
+        *ALLOWED_HOSTS,
+        "localhost",
+        "127.0.0.1",
+        "[::1]",
+    ]))
+
+# FTA_ADMIN_TEMPLATES_V1
+from pathlib import Path as _FTAPath
+for _fta_engine in TEMPLATES:
+    if _fta_engine["BACKEND"].endswith("DjangoTemplates"):
+        _fta_engine["DIRS"] = [str(_FTAPath(BASE_DIR) / "fta_admin_templates"), *list(_fta_engine.get("DIRS", []))]
