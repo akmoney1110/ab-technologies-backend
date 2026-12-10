@@ -2472,12 +2472,112 @@ class AcademicLiveSessionAdminForm(forms.ModelForm):
         model = AcademicLiveSession
         fields = "__all__"
 
+
+    # FTA_DEPENDENT_CLASSROOM_FIELDS_V2
+
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+
+        import json
+
         from django.contrib.auth import get_user_model
-        self.fields["teacher"].queryset = get_user_model().objects.filter(role="TEACHER", is_active=True)
+        from learning.models import (
+            AcademicSubject,
+            AcademicLesson,
+            AcademicClass,
+            AcademicTermAppointment,
+        )
+
+        teachers = get_user_model().objects.filter(
+            role="TEACHER",
+            is_active=True,
+        )
+
+        self.fields["teacher"].queryset = teachers
         self.fields["teacher"].required = False
-        self.fields["teacher"].help_text = "Leave blank to use the official term appointment."
+
+        self.fields["teacher"].help_text = (
+            "Automatically selected from the official "
+            "academic term appointment."
+        )
+
+        subjects = AcademicSubject.objects.select_related(
+            "term", "term__level"
+        ).order_by(
+            "term__level_id",
+            "term__term_number",
+            "pk",
+        )
+
+        self.fields["subject"].queryset = subjects
+        self.fields["subject"].label = "Term and subject"
+
+        self.fields["subject"].label_from_instance = (
+            lambda obj: (
+                f"Term {obj.term.term_number} - {obj.name}"
+            )
+        )
+
+        appointments = AcademicTermAppointment.objects.filter(
+            is_active=True,
+            ended_at__isnull=True,
+            teacher__is_active=True,
+            teacher__role="TEACHER",
+        )
+
+        appointment_map = {
+            (row.level_id, row.term_number): row.teacher_id
+            for row in appointments
+        }
+
+        subject_map = {
+            str(row.pk): {
+                "level": str(row.term.level_id),
+                "term": row.term.term_number,
+                "curriculum": str(row.term.curriculum_id),
+                "teacher": str(
+                    appointment_map.get(
+                        (row.term.level_id, row.term.term_number),
+                        ""
+                    )
+                ),
+            }
+            for row in subjects
+        }
+
+        lesson_map = {
+            str(pk): str(subject_id)
+            for pk, subject_id in
+            AcademicLesson.objects.values_list(
+                "pk", "module__subject_id"
+            )
+        }
+
+        class_map = {
+            str(pk): {
+                "level": str(level_id),
+                "curriculum": str(curriculum_id),
+            }
+            for pk, level_id, curriculum_id in
+            AcademicClass.objects.values_list(
+                "pk", "level_id", "curriculum_id"
+            )
+        }
+
+        widget = self.fields["level"].widget
+
+        widget.attrs["data-fta-subjects"] = json.dumps(
+            subject_map
+        )
+
+        widget.attrs["data-fta-lessons"] = json.dumps(
+            lesson_map
+        )
+
+        widget.attrs["data-fta-classes"] = json.dumps(
+            class_map
+        )
+
 
     def clean(self):
         data = super().clean()
@@ -2511,6 +2611,7 @@ class AcademicLiveSessionAdminForm(forms.ModelForm):
 
 @admin.register(AcademicLiveSession)
 class AcademicLiveSessionAdmin(admin.ModelAdmin):
+    change_form_template = "admin/learning/academiclivesession/change_form.html"
 
     form = AcademicLiveSessionAdminForm
 
@@ -2548,12 +2649,7 @@ class AcademicLiveSessionAdmin(admin.ModelAdmin):
         "teacher__last_name",
     )
 
-    autocomplete_fields = (
-        "level",
-        "subject",
-        "lesson",
-        "teacher",
-    )
+    autocomplete_fields = ()
 
     readonly_fields = (
         "created_by",
