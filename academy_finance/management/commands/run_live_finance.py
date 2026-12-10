@@ -50,7 +50,7 @@ class Command(BaseCommand):
             earnings = CommissionEarning.objects.filter(wallet__environment='LIVE', wallet__currency='NGN', status='PENDING').filter(Q(wallet__kind='ACADEMY') | Q(wallet__kind='REFERRAL', release_after__lte=timezone.now()))
             run('release', earnings.order_by('pk').values_list('pk', flat=True), lambda pk: release_live_earning(earning_id=pk, director=director))
             run('term', AcademicTermEntitlement.objects.filter(environment='LIVE', currency='NGN', status='FULFILLED').order_by('pk').values_list('pk', flat=True), lambda pk: release_live_term(entitlement_id=pk, director=director))
-            if options['dispatch_approved']:
+            if options['dispatch_approved'] and getattr(settings, 'ACADEMY_PAYSTACK_TRANSFERS_ENABLED', False):
                 if any(k.endswith('_review') for k in counts):
                     self.stderr.write('Dispatch withheld: unresolved financial review.')
                 else:

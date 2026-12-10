@@ -28,7 +28,7 @@ class AcademyJWTAuthentication(JWTAuthentication):
 
         user, token = result
 
-        if user.role not in ("STUDENT", "REFERRAL_PARTNER"):
+        if user.role not in ("STUDENT", "REFERRAL_PARTNER", "TEACHER", "SUPER_ADMIN"):
             return result
 
         path = request.path_info
@@ -48,9 +48,12 @@ class AcademyJWTAuthentication(JWTAuthentication):
         )
 
         protected = (
+            path.startswith("/api/academy-finance/")
+            or (user.role in ("STUDENT", "REFERRAL_PARTNER") and (
             path.startswith("/api/learning/")
             or path.startswith("/api/auth/academy/documents/")
             or path.startswith("/api/auth/academy/account/")
+            ))
         )
 
         enrollment_allowed = (

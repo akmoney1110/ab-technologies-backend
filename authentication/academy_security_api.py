@@ -19,7 +19,7 @@ from .academy_security_models import AcademySecurity, AcademyTrustedDevice, Acad
 from .services.academy_security_email import send_login_code
 
 ROLES = ('STUDENT','TEACHER','ADMIN','SUPER_ADMIN','REFERRAL_PARTNER')
-PIN_ROLES = ('STUDENT','TEACHER','REFERRAL_PARTNER')
+PIN_ROLES = ('STUDENT', 'TEACHER', 'REFERRAL_PARTNER', 'SUPER_ADMIN')
 def digest(value):
     return hmac.new(settings.SECRET_KEY.encode(), value.encode(), hashlib.sha256).hexdigest()
 def stamp(user):
@@ -130,7 +130,7 @@ class AcademyStep(Base):
                         else: challenge.save(update_fields=['attempts'])
                         return fail('Incorrect or expired code.')
                     # FTA_REFERRAL_PARTNER_SECURITY_V1
-                    if user.role == "REFERRAL_PARTNER" and not user.is_email_verified:
+                    if user.role in ("STUDENT", "REFERRAL_PARTNER", "TEACHER", "SUPER_ADMIN") and not user.is_email_verified:
                         user.is_email_verified = True
                         user.email_verified_at = now
                         user.save(update_fields=[
@@ -163,7 +163,7 @@ class AcademyStep(Base):
 
 # FTA_SECURE_SESSION_LOGIN_V1
 def _fta_issue_login_tokens(user):
-    if user.role not in ("STUDENT", "REFERRAL_PARTNER"):
+    if user.role not in ("STUDENT", "REFERRAL_PARTNER", "TEACHER", "SUPER_ADMIN"):
         return RefreshToken.for_user(user)
 
     from .services.academy_session import create_academy_session

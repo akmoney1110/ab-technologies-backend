@@ -68,7 +68,7 @@ def refresh_academy_session(raw_token):
     new_refresh = RefreshToken.for_user(user)
 
     new_refresh["academy_sid"] = str(session.pk)
-    new_refresh["academy_scope"] = "student"
+    new_refresh["academy_scope"] = user.role.lower()
 
     new_refresh.set_exp(
         from_time=now,

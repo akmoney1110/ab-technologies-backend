@@ -145,7 +145,24 @@ def get_wallet(
         environment=environment,
         defaults={
             "is_active": True,
-            "withdrawals_enabled": False,
+            # FTA_AUTOMATIC_WALLET_ELIGIBILITY_V1
+            "withdrawals_enabled": (
+                environment == "LIVE"
+                and currency == "NGN"
+                and (kind == "ACADEMY" or (owner is not None
+                and owner.is_active
+                and getattr(owner, "is_email_verified", False)
+                and (
+                    (
+                        kind == "TEACHER"
+                        and owner.role == "TEACHER"
+                    )
+                    or (
+                        kind == "REFERRAL"
+                        and owner.role == "REFERRAL_PARTNER"
+                    )
+                )))
+            ),
         }
     )
 

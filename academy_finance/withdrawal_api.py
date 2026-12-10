@@ -3,6 +3,8 @@ import re
 from datetime import timedelta
 from django.contrib.auth.hashers import check_password
 from django.db import transaction
+from django.conf import settings
+from collections.abc import Mapping
 from django.utils import timezone
 from django.urls import path
 from rest_framework.views import APIView
@@ -84,6 +86,8 @@ class FinanceEndpoint(APIView):
         try:
             production_guard()
             data = request.data
+            if not isinstance(data, Mapping):
+                raise ValidationError("Invalid request body.")
             self.pin(request)
             if self.action == 'resolve':
                 return Response({'account_name':resolve_account(account_number=data.get('account_number'),bank_code=data.get('bank_code'),environment='LIVE')})
@@ -111,6 +115,8 @@ class DirectorApproval(APIView):
     permission_classes = [IsAuthenticated]
     throttle_classes = [FinanceThrottle]
     def post(self, request, withdrawal_id):
+        if getattr(settings, "ACADEMY_AUTO_WITHDRAWAL_APPROVAL", False):
+            raise PermissionDenied("Individual approval is disabled under automatic payouts.")
         if not request.user.is_active or not request.user.is_superuser:
             raise PermissionDenied()
         if not verify_pin(request.user,request.data.get('pin')):

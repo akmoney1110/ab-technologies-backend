@@ -44,20 +44,81 @@ def require(condition, message):
 
 @transaction.atomic
 def allocate_live_revenue(*, evidence_id, apply=False):
+    return _calculate_live_revenue(
+        evidence_id=evidence_id,
+        apply=apply,
+        estimate=False,
+    )
+
+
+def preview_unsettled_revenue(*, evidence_id):
+    return _calculate_live_revenue(
+        evidence_id=evidence_id,
+        apply=False,
+        estimate=True,
+    )
+
+
+@transaction.atomic
+def _calculate_live_revenue(*, evidence_id, apply=False, estimate=False):
+    require(not (estimate and apply), "Estimates cannot be posted.")
 
     record = PaymentFinancialEvidence.objects.select_for_update().get(
         pk=evidence_id
     )
 
-    payment, fee_data = validate_reconciliation_record(
-        record
-    )
+    if estimate:
+        from .financial_evidence import verify_evidence_signature
+        from .settlement import validate_settlement_identity
 
-    require(
-        record.environment == "LIVE"
-        and record.status == "RECONCILED",
-        "Verified reconciliation required.",
-    )
+        verify_evidence_signature(record)
+
+        payment = record.academic_payment or record.professional_payment
+
+        validate_settlement_identity(payment=payment)
+
+        require(
+            record.environment == "LIVE"
+            and record.status in ("REVIEW", "CAPTURED")
+            and payment.environment == "LIVE"
+            and record.currency == payment.currency
+            and record.provider == payment.provider
+            and record.provider_reference == payment.provider_reference
+            and record.gross_amount == payment.amount
+            and record.reported_fee is not None,
+            "Unverified estimate evidence.",
+        )
+
+        signed = record.evidence
+
+        require(
+            signed.get("payment_id") == payment.pk
+            and signed.get("payment_reference") == str(payment.reference)
+            and signed.get("provider_reference") == record.provider_reference
+            and signed.get("checkout_reference") == payment.checkout_reference
+            and signed.get("currency") == record.currency
+            and signed.get("environment") == "LIVE"
+            and signed.get("provider") == record.provider
+            and money(signed["gross_amount"]) == record.gross_amount
+            and money(signed["fee_data"]["reported_fee"]) == record.reported_fee,
+            "Estimate evidence identity mismatch.",
+        )
+
+        calculation_fee = record.reported_fee
+
+    else:
+        payment, fee_data = validate_reconciliation_record(
+            record
+        )
+
+        require(
+            record.environment == "LIVE"
+            and record.status == "RECONCILED",
+            "Verified reconciliation required.",
+        )
+
+
+        calculation_fee = record.processing_fee
 
     if payment.verified_at < COMMISSION_EFFECTIVE_AT:
 
@@ -66,57 +127,58 @@ def allocate_live_revenue(*, evidence_id, apply=False):
             "payment_id": payment.pk,
         }
 
-    confirmation = SettlementConfirmation.objects.filter(
-        financial_evidence=record
-    ).first()
+    if not estimate:
+        confirmation = SettlementConfirmation.objects.filter(
+            financial_evidence=record
+        ).first()
 
-    require(
-        confirmation is not None,
-        "Settlement confirmation missing.",
-    )
+        require(
+            confirmation is not None,
+            "Settlement confirmation missing.",
+        )
 
-    snapshot = confirmation.evidence
+        snapshot = confirmation.evidence
 
-    require(
-        constant_time_compare(
-            confirmation.evidence_digest,
-            sign_evidence(snapshot),
-        ),
-        "Invalid settlement signature.",
-    )
+        require(
+            constant_time_compare(
+                confirmation.evidence_digest,
+                sign_evidence(snapshot),
+            ),
+            "Invalid settlement signature.",
+        )
 
-    require(
-        snapshot.get("financial_evidence_id") == record.pk
-        and snapshot.get("financial_evidence_digest")
-        == record.evidence_digest
-        and snapshot.get("payment_reference")
-        == str(payment.reference)
-        and snapshot.get("provider_reference")
-        == record.provider_reference
-        and snapshot.get("currency") == record.currency
-        and snapshot.get("environment") == "LIVE"
-        and snapshot.get("provider") == record.provider
-        and snapshot.get("source")
-        == "AUTHENTICATED_PROVIDER_SETTLEMENT",
-        "Settlement identity mismatch.",
-    )
+        require(
+            snapshot.get("financial_evidence_id") == record.pk
+            and snapshot.get("financial_evidence_digest")
+            == record.evidence_digest
+            and snapshot.get("payment_reference")
+            == str(payment.reference)
+            and snapshot.get("provider_reference")
+            == record.provider_reference
+            and snapshot.get("currency") == record.currency
+            and snapshot.get("environment") == "LIVE"
+            and snapshot.get("provider") == record.provider
+            and snapshot.get("source")
+            == "AUTHENTICATED_PROVIDER_SETTLEMENT",
+            "Settlement identity mismatch.",
+        )
 
-    require(
-        confirmation.gross_amount == record.gross_amount
-        and confirmation.net_amount
-        == record.distributable_amount
-        and confirmation.effective_deduction
-        == record.processing_fee
-        and money(snapshot["net_amount"])
-        == record.distributable_amount
-        and money(snapshot["gross_amount"])
-        == record.gross_amount
-        and money(snapshot["effective_deduction"])
-        == record.processing_fee
-        and record.gross_amount
-        == record.processing_fee + record.distributable_amount,
-        "Settlement amount mismatch.",
-    )
+        require(
+            confirmation.gross_amount == record.gross_amount
+            and confirmation.net_amount
+            == record.distributable_amount
+            and confirmation.effective_deduction
+            == record.processing_fee
+            and money(snapshot["net_amount"])
+            == record.distributable_amount
+            and money(snapshot["gross_amount"])
+            == record.gross_amount
+            and money(snapshot["effective_deduction"])
+            == record.processing_fee
+            and record.gross_amount
+            == record.processing_fee + record.distributable_amount,
+            "Settlement amount mismatch.",
+        )
 
     require(
         record.currency == "NGN",
@@ -306,7 +368,7 @@ def allocate_live_revenue(*, evidence_id, apply=False):
 
         result = calculate_academic_term_allocation(
             gross_amount=record.gross_amount,
-            processing_fee=record.processing_fee,
+            processing_fee=calculation_fee,
             referral_percentage=policy.referral_percentage,
             teacher_percentage=policy.teacher_percentage,
             learning_mode=mode,
@@ -318,13 +380,26 @@ def allocate_live_revenue(*, evidence_id, apply=False):
 
         result = calculate_allocation(
             gross_amount=record.gross_amount,
-            processing_fee=record.processing_fee,
+            processing_fee=calculation_fee,
             referral_percentage=policy.referral_percentage,
             teacher_percentage=policy.teacher_percentage,
             learning_mode=mode,
             referral_eligible=attribution is not None,
             teacher_ids=context["teacher_ids"],
         )
+
+    if estimate:
+        return {
+            **result,
+            "status": "ESTIMATED",
+            "payment_id": payment.pk,
+            "referral_owner_id": (
+                attribution.partner.user_id
+                if attribution else None
+            ),
+            "allocation_authorized": False,
+            "withdrawal_authorized": False,
+        }
 
     if apply:
         from .live_pending import post_pending
@@ -342,3 +417,5 @@ def allocate_live_revenue(*, evidence_id, apply=False):
         "allocation_authorized": False,
         **result,
     }
+
+# FTA_ESTIMATED_EARNINGS_V1

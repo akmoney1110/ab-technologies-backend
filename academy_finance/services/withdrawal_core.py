@@ -21,6 +21,7 @@ def production_guard():
 
 def authorize(user, wallet):
     require_active_user(user)
+    require(user.is_email_verified, 'Verified email required.')
     if wallet.kind == 'ACADEMY':
         require_director(user)
     else:
@@ -65,6 +66,19 @@ def request_withdrawal(*, user, wallet_id, recipient_id, amount, request_id):
             'account_name':recipient.account_name, 'account_last_four':recipient.account_last_four,
             'currency':'NGN'})
     movement(row, 'reserve', reserve_withdrawal)
+
+    # FTA_AUTOMATIC_WITHDRAWAL_V1
+    if getattr(settings, 'ACADEMY_AUTO_WITHDRAWAL_APPROVAL', False) is True:
+        row.status = 'APPROVED'
+        row.approved_by = None
+        row.approved_at = timezone.now()
+        row.save(update_fields=[
+            'status',
+            'approved_by',
+            'approved_at',
+            'updated_at',
+        ])
+
     return row, True
 
 
@@ -76,7 +90,7 @@ def cancel_request(*, user, withdrawal_id):
     require(row.wallet.environment == 'LIVE', 'LIVE withdrawal required.')
     if row.status == 'CANCELLED':
         return row
-    require(row.status == 'REQUESTED', 'Only undispatched requests may be cancelled.')
+    require(row.status in ('REQUESTED', 'APPROVED'), 'Only undispatched requests may be cancelled.')
     movement(row, 'cancel', restore_failed_withdrawal)
     row.status = 'CANCELLED'
     row.completed_at = timezone.now()
@@ -117,6 +131,9 @@ def reconcile_verified_transfer(*, withdrawal_id, data):
     status = data.get('status')
     target = {'success':'SUCCESS','failed':'FAILED','reversed':'REVERSED'}.get(status)
     if target is None or row.status == target:
+        if not row.provider_transfer_code:
+            row.provider_transfer_code = code
+            row.save(update_fields=['provider_transfer_code','updated_at'])
         return row
     if row.status == 'PROCESSING':
         movement(row, 'complete' if target == 'SUCCESS' else 'restore', complete_withdrawal if target == 'SUCCESS' else restore_failed_withdrawal)

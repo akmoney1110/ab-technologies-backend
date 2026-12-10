@@ -37,6 +37,11 @@ def wallet_details(wallet):
     data = wallet_summary(wallet)
     data["id"] = wallet.pk
 
+    # FTA_WALLET_ESTIMATES_V1
+    from academy_finance.services.estimated_earnings import wallet_estimates
+    data.update(wallet_estimates(wallet))
+
+
     data["earnings"] = list(
         CommissionEarning.objects.filter(
             wallet=wallet
