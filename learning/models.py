@@ -6684,3 +6684,5 @@ class AcademicTermAppointment(models.Model):
             f"{self.teacher}"
         )
 
+# FTA_RECRUITMENT_MODELS
+from .recruitment_models import TeacherApplication, RecruitmentEvent

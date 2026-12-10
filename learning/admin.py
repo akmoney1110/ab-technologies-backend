@@ -3625,3 +3625,5 @@ admin.site.register(
     LegacyAcademicTeachingAssignmentAdmin,
 )
 
+# FTA_RECRUITMENT_ADMIN
+from . import recruitment_admin
