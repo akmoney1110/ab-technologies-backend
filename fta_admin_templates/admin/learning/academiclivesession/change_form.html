@@ -1,156 +1,240 @@
 {% extends "admin/change_form.html" %}
 
-{% block admin_change_form_document_ready %}
+{% block footer %}
 {{ block.super }}
 
+<style>
+.fta-classroom-select {
+    min-height: 44px;
+    padding: 9px 12px;
+    background: white !important;
+    color: #10254c !important;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+}
+
+.fta-term-control {
+    margin: 14px 0;
+    padding: 14px;
+    background: #f4f6fa;
+    border: 1px solid #dce3eb;
+    border-radius: 8px;
+}
+
+.fta-term-control label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.fta-teacher-message {
+    padding: 12px;
+    margin-top: 10px;
+    border-radius: 6px;
+    font-weight: 600;
+}
+</style>
+
 <script>
-document.addEventListener("DOMContentLoaded", function () {
-    const level = document.getElementById("id_level");
-    const subject = document.getElementById("id_subject");
-    const lesson = document.getElementById("id_lesson");
-    const teacher = document.getElementById("id_teacher");
-    const classroom = document.getElementById("id_academic_class");
+(function () {
+    function initialize() {
+        const level = document.getElementById("id_level");
+        const subject = document.getElementById("id_subject");
+        const lesson = document.getElementById("id_lesson");
+        const teacher = document.getElementById("id_teacher");
 
-    if (!level || !subject || !lesson || !teacher) return;
+        if (!level || !subject || !lesson || !teacher) {
+            console.error("FTA: Classroom fields missing.");
+            return;
+        }
 
-    const subjects = JSON.parse(
-        level.dataset.ftaSubjects || "{}"
-    );
+        if (!level.dataset.classroom) {
+            console.error("FTA: Classroom data missing.");
+            return;
+        }
 
-    const lessons = JSON.parse(
-        level.dataset.ftaLessons || "{}"
-    );
+        if (document.getElementById("fta_term")) return;
 
-    const classes = JSON.parse(
-        level.dataset.ftaClasses || "{}"
-    );
+        const data = JSON.parse(level.dataset.classroom);
 
-    const original = new Map();
+        const initial = {
+            subject: subject.value,
+            lesson: lesson.value,
+            teacher: teacher.value
+        };
 
-    [subject, lesson, teacher, classroom]
-        .filter(Boolean)
-        .forEach(function (field) {
-            original.set(
-                field,
-                Array.from(field.options).map(
-                    option => option.cloneNode(true)
-                )
+        const termContainer = document.createElement("div");
+        termContainer.className = "fta-term-control";
+
+        const label = document.createElement("label");
+        label.htmlFor = "fta_term";
+        label.textContent = "Academic term";
+
+        const term = document.createElement("select");
+        term.id = "fta_term";
+        term.className = "fta-classroom-select";
+        term.style.width = "100%";
+        term.style.maxWidth = "650px";
+
+        termContainer.append(label, term);
+
+        const levelRow = level.closest(".form-row");
+
+        if (levelRow) {
+            levelRow.after(termContainer);
+        } else {
+            level.parentElement.append(termContainer);
+        }
+
+        const message = document.createElement("div");
+        message.className = "fta-teacher-message";
+        teacher.parentElement.append(message);
+
+        function populate(field, rows, placeholder, selected) {
+            field.replaceChildren(
+                new Option(placeholder, "")
             );
-        });
 
-    function filter(field, allowed, placeholder, preserve) {
-        if (!field) return;
+            rows.forEach(function (row) {
+                field.add(new Option(row.name, row.id));
+            });
 
-        const previous = preserve ? field.value : "";
+            field.value = selected || "";
 
-        field.replaceChildren(
-            new Option(placeholder, "")
-        );
-
-        original.get(field).forEach(function (option) {
-            if (option.value && allowed(option.value)) {
-                field.appendChild(option.cloneNode(true));
+            if (!field.value && rows.length === 1) {
+                field.value = rows[0].id;
             }
+        }
+
+        function updateTeacher(preserve) {
+            const subjects = data.subjects.filter(
+                s => s.level === level.value &&
+                     String(s.term) === term.value
+            );
+
+            const teacherId = subjects.length
+                ? subjects[0].teacher
+                : "";
+
+            const teachers = data.teachers.filter(
+                t => t.id === teacherId
+            );
+
+            populate(
+                teacher,
+                teachers,
+                "No appointed teacher",
+                teacherId
+            );
+
+            if (teachers.length) {
+                message.textContent =
+                    "Official teacher automatically assigned.";
+
+                message.style.background = "#eaf7ed";
+                message.style.color = "#166534";
+            } else {
+                message.textContent = term.value
+                    ? "No active teacher appointed to this Form and term."
+                    : "Select the Form and term first.";
+
+                message.style.background = "#fff4d6";
+                message.style.color = "#854d0e";
+            }
+        }
+
+        function updateLessons(preserve) {
+            const rows = data.lessons.filter(
+                l => l.subject === subject.value
+            );
+
+            populate(
+                lesson,
+                rows,
+                "Select lesson (optional)",
+                preserve ? initial.lesson : ""
+            );
+
+            if (!preserve) lesson.value = "";
+        }
+
+        function updateSubjects(preserve) {
+            const rows = data.subjects.filter(
+                s => s.level === level.value &&
+                     String(s.term) === term.value
+            );
+
+            populate(
+                subject,
+                rows,
+                "Select subject",
+                preserve ? initial.subject : ""
+            );
+
+            updateLessons(preserve);
+            updateTeacher(preserve);
+        }
+
+        function updateTerms(preserve) {
+            const subjects = data.subjects.filter(
+                s => s.level === level.value
+            );
+
+            const numbers = [
+                ...new Set(subjects.map(s => s.term))
+            ].sort((a, b) => a - b);
+
+            const rows = numbers.map(n => ({
+                id: String(n),
+                name: "Term " + n
+            }));
+
+            const previous = data.subjects.find(
+                s => s.id === initial.subject
+            );
+
+            populate(
+                term,
+                rows,
+                "Select academic term",
+                preserve && previous
+                    ? String(previous.term)
+                    : ""
+            );
+
+            updateSubjects(preserve);
+        }
+
+        level.addEventListener("change", function () {
+            updateTerms(false);
         });
 
-        if (
-            previous &&
-            Array.from(field.options).some(
-                option => option.value === previous
-            )
-        ) {
-            field.value = previous;
-        } else {
-            field.value = "";
-        }
+        term.addEventListener("change", function () {
+            updateSubjects(false);
+        });
+
+        subject.addEventListener("change", function () {
+            updateLessons(false);
+        });
+
+        updateTerms(true);
+
+        console.info("FTA classroom initialized", {
+            subjects: data.subjects.length,
+            lessons: data.lessons.length,
+            teachers: data.teachers.length
+        });
     }
 
-    const message = document.createElement("div");
-
-    message.style.cssText =
-        "margin:10px 0;padding:12px;" +
-        "border-radius:6px;font-weight:600;" +
-        "background:#edf2f8;color:#10254c;";
-
-    teacher.parentElement.appendChild(message);
-
-    function updateSubject(preserve) {
-        const selected = subjects[subject.value];
-
-        filter(
-            lesson,
-            id => selected && lessons[id] === subject.value,
-            "Select lesson (optional)",
-            preserve
+    if (document.readyState === "loading") {
+        document.addEventListener(
+            "DOMContentLoaded",
+            initialize
         );
-
-        filter(
-            classroom,
-            id => classes[id] &&
-                classes[id].level === level.value &&
-                (!selected ||
-                 classes[id].curriculum === selected.curriculum),
-            "All eligible students",
-            preserve
-        );
-
-        filter(
-            teacher,
-            id => selected && selected.teacher === id,
-            "Official term teacher",
-            preserve
-        );
-
-        if (!selected) {
-            message.textContent =
-                "Select the Form and term subject first.";
-
-        } else if (!selected.teacher) {
-            message.textContent =
-                "No active teacher is appointed to this term. " +
-                "Create a teacher appointment first.";
-
-            message.style.background = "#fff4d6";
-            message.style.color = "#854d0e";
-
-        } else {
-            teacher.value = selected.teacher;
-
-            message.textContent =
-                "Official Term " + selected.term +
-                " teacher automatically selected.";
-
-            message.style.background = "#eaf7ed";
-            message.style.color = "#166534";
-        }
-
-        lesson.disabled = !selected;
+    } else {
+        initialize();
     }
-
-    function updateLevel(preserve) {
-        filter(
-            subject,
-            id => subjects[id] &&
-                subjects[id].level === level.value,
-            "Select term and subject",
-            preserve
-        );
-
-        subject.disabled = !level.value;
-
-        updateSubject(preserve);
-    }
-
-    level.addEventListener("change", function () {
-        updateLevel(false);
-    });
-
-    subject.addEventListener("change", function () {
-        updateSubject(false);
-    });
-
-    updateLevel(true);
-});
+})();
 </script>
 
 {% endblock %}
