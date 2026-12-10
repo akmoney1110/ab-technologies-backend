@@ -54,6 +54,12 @@ def post_pending(*, record, payment, student, policy, attribution, context, resu
         from .term_entitlements import establish_term_entitlements
         from .term_wallets import credit_term
         rows,_=establish_term_entitlements(allocation_id=allocation.pk)
+        # FTA_LATE_APPOINTMENT_V1
+        from .late_term_appointments import attribute_new_pending_term
+
         for row in sorted(rows,key=lambda r:(r.teacher_id or 0,r.pk)):
-            credit_term(row)
+            if row.status == "AWAITING_APPOINTMENT":
+                attribute_new_pending_term(row=row)
+            else:
+                credit_term(row)
     return {"status":"ALLOCATED_PENDING","allocation_id":allocation.pk,"payment_id":payment.pk}

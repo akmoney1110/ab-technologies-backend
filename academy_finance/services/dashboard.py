@@ -131,6 +131,17 @@ def teacher_dashboard(*, user):
             "Teacher account required."
         )
 
+    # FTA_TEACHER_AUTO_WALLET_V1
+    from academy_finance.services.ledger import get_wallet
+
+    for currency in ("NGN", "USD"):
+        get_wallet(
+            owner=user,
+            kind="TEACHER",
+            currency=currency,
+            environment="LIVE",
+        )
+
     wallets = FinanceWallet.objects.filter(
         owner=user,
         kind="TEACHER",

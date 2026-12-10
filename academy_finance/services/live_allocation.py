@@ -301,13 +301,23 @@ def _calculate_live_revenue(*, evidence_id, apply=False, estimate=False):
             "Term appointment snapshot mismatch.",
         )
 
+        # FTA_LATE_APPOINTMENT_V1
+        appointments = snapshot.appointments
+
+        if estimate and mode == "LIVE_TEACHER":
+            from .late_term_appointments import estimated_appointments
+
+            appointments = estimated_appointments(
+                snapshot=snapshot
+            )
+
         context = {
             "learning_mode": mode,
             "teacher_ids": sorted({
                 item["teacher_id"]
-                for item in snapshot.appointments
+                for item in appointments
             }),
-            "term_appointments": snapshot.appointments,
+            "term_appointments": appointments,
         }
 
     else:
