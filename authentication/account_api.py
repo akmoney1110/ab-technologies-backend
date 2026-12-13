@@ -53,7 +53,28 @@ class Base(APIView):
     throttle_classes=[Limit]
     def initial(self, request,*args,**kwargs):
         super().initial(request,*args,**kwargs)
-        if request.user.role!='STUDENT' or not getattr(request,'academy_session',None): raise PermissionDenied('Secure student session required.')
+        user = request.user
+
+        is_academy_member = (
+            user.role in ('STUDENT', 'TEACHER', 'REFERRAL_PARTNER')
+        )
+
+        is_authorized_director = (
+            user.role == 'SUPER_ADMIN'
+            and user.is_superuser
+        )
+
+        if not user.is_active or not (
+            is_academy_member or is_authorized_director
+        ):
+            raise PermissionDenied(
+                'Account settings access denied.'
+            )
+
+        if not getattr(request, 'academy_session', None):
+            raise PermissionDenied(
+                'Secure academy session required.'
+            )
     def finalize_response(self,*args,**kwargs):
         response=super().finalize_response(*args,**kwargs); response['Cache-Control']='no-store, private'; return response
     def locked_user(self, request):
@@ -93,7 +114,29 @@ def academic_identity(user):
 
 def profile(user):
     p,_=AccountPreferences.objects.get_or_create(user=user)
-    return dict(first_name=user.first_name,last_name=user.last_name,email=user.email,verified=user.is_email_verified,phone=user.phone,**academic_identity(user),idle_seconds=p.idle_seconds,preferences=p.preferences,has_photo=bool(p.photo),joined=user.date_joined)
+    identity = (
+        academic_identity(user)
+        if user.role == 'STUDENT'
+        else {
+            'address': user.address,
+            'institution': 'First Tech Academy',
+            **({'partner_reference': f'FTA-PAR-{user.pk:06d}'} if user.role == 'REFERRAL_PARTNER' else {'faculty_reference': f'FTA-FAC-{user.pk:06d}'}),
+        }
+    )
+
+    return dict(
+        first_name=user.first_name,
+        last_name=user.last_name,
+        email=user.email,
+        verified=user.is_email_verified,
+        phone=user.phone,
+        role=user.role,
+        **identity,
+        idle_seconds=p.idle_seconds,
+        preferences=p.preferences,
+        has_photo=bool(p.photo),
+        joined=user.date_joined,
+    )
 class Profile(Base):
     def get(self,request): return Response(profile(request.user))
     @transaction.atomic

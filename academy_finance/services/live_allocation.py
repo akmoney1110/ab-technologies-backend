@@ -181,7 +181,7 @@ def _calculate_live_revenue(*, evidence_id, apply=False, estimate=False):
         )
 
     require(
-        record.currency == "NGN",
+        (record.currency == "NGN" or (record.currency == "USD" and record.provider == "FLUTTERWAVE")),
         "Unsupported live settlement currency.",
     )
 

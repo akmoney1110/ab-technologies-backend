@@ -35,7 +35,7 @@ def create_application(*, user, organization, level, curriculum, learning_mode):
 @transaction.atomic
 def _issue_identity(*, user, reason):
     """Private primitive. Future verified exam/payment/activation services only."""
-    if reason not in ('ENTRANCE_PASSED','PAYMENT_VERIFIED','FREE_ENROLLMENT'):
+    if reason not in ('ENTRANCE_PASSED','PAYMENT_VERIFIED','FREE_ENROLLMENT','DIRECTOR_WAIVER'):
         raise ValidationError('Invalid issuance reason.')
     user = get_user_model().objects.select_for_update().get(pk=user.pk)
     existing = StudentIdentity.objects.filter(user=user).first()

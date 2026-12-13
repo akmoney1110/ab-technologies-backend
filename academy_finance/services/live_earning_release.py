@@ -30,7 +30,7 @@ def validate_allocation(allocation):
 
     require(
         allocation.environment == "LIVE"
-        and allocation.currency == "NGN",
+        and (allocation.currency == "NGN" or (allocation.currency == "USD" and allocation.provider == "FLUTTERWAVE")),
         "LIVE NGN allocation required."
     )
 

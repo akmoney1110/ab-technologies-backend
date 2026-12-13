@@ -20,6 +20,15 @@ def issue_confirmation(*, user, division, reference):
         if a.level_id != 1 or a.learning_mode != 'SELF_PACED' or a.entrance_required or a.academy_invoices.exists():
             raise ValidationError('Invalid free admission.')
         reason = 'Free Form 1 self-paced activation'
+    elif a.history.filter(new_status='ENROLLED', reason='Director tuition waiver').exists():
+        # FTA_WAIVER_CONFIRMATION_V1
+        from academy_finance.models import TuitionWaiver
+        waiver = TuitionWaiver.objects.filter(academic_application=a, professional_application__isnull=True, amount__gt=0, currency__in=['NGN','USD']).first()
+        if not waiver or not waiver.reason.strip() or not a.history.filter(new_status='PAYMENT_REQUIRED', reason='Director waiver authorization').exists() and not a.history.filter(previous_status='PAYMENT_REQUIRED', new_status='ENROLLED', reason='Director tuition waiver').exists():
+            raise ValidationError('Official waiver evidence missing.')
+        if a.academy_invoices.exclude(status='VOID').exists():
+            raise ValidationError('Waiver invoice requires review.')
+        reason = 'Director tuition waiver'
     else:
         from .tuition_clearance import summary
         from .academy_settlement_evidence import require_settlement_evidence
@@ -46,4 +55,4 @@ def issue_confirmation(*, user, division, reference):
     seq=InstitutionalDocumentSequence.objects.select_for_update().get(pk=seq.pk)
     seq.last_number+=1
     seq.save(update_fields=['last_number'])
-    return InstitutionalDocument.objects.create(owner=user,academy_application=a,kind='ADM',number=f'FTA-ADM-{year}-{seq.last_number:06d}',snapshot={'schema_version':1,'division':division,'application_reference':str(a.reference),'applicant_name':str(getattr(user,'full_name','') or '').strip() or user.get_username(),'programme':a.level.name,'learning_mode':a.learning_mode,'student_number':identity.number,'enrollment_id':e.pk,'enrolled_at':e.enrolled_at.isoformat(),'free_enrollment':a.free_enrollment,'signatory_role':'Director','notice':'Confirmed free Form 1 self-paced enrollment.' if a.free_enrollment else 'Confirmed paid enrollment.'})
+    return InstitutionalDocument.objects.create(owner=user,academy_application=a,kind='ADM',number=f'FTA-ADM-{year}-{seq.last_number:06d}',snapshot={'schema_version':1,'division':division,'application_reference':str(a.reference),'applicant_name':str(getattr(user,'full_name','') or '').strip() or user.get_username(),'programme':a.level.name,'learning_mode':a.learning_mode,'student_number':identity.number,'enrollment_id':e.pk,'enrolled_at':e.enrolled_at.isoformat(),'free_enrollment':a.free_enrollment,'signatory_role':'Director','notice':'Confirmed free Form 1 self-paced enrollment.' if a.free_enrollment else ('Confirmed enrollment under Director-authorized tuition waiver.' if reason == 'Director tuition waiver' else 'Confirmed paid enrollment.')})

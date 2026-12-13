@@ -1,4 +1,27 @@
 import uuid
+from django.conf import settings
+from django.db import models
+class InstitutionalAnnouncement(models.Model):
+    title = models.CharField(max_length=200)
+    message = models.TextField()
+    audience = models.CharField(max_length=30)
+    target_id = models.PositiveIntegerField(null=True, blank=True)
+    targeting = models.JSONField(default=dict, blank=True)
+    display_locations = models.JSONField(default=list, blank=True)
+    priority = models.CharField(max_length=12, default='NORMAL')
+    pinned = models.BooleanField(default=False)
+    status = models.CharField(max_length=12, default='DRAFT')
+    publish_at = models.DateTimeField(null=True, blank=True)
+    expires_at = models.DateTimeField(null=True, blank=True)
+    author = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name='+')
+    created_at = models.DateTimeField(auto_now_add=True)
+class InstitutionalAnnouncementRead(models.Model):
+    announcement = models.ForeignKey(InstitutionalAnnouncement, on_delete=models.CASCADE)
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+    read_at = models.DateTimeField(auto_now_add=True)
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=['announcement','user'], name='fta_unique_institutional_read')]
+
 from decimal import Decimal
 
 from django.conf import settings
@@ -1484,3 +1507,47 @@ class FinancialRecoveryItem(models.Model):
                 name="fta_recovery_item_valid_amount"
             ),
         ]
+
+
+class FinancialRestriction(models.Model):
+    wallet = models.OneToOneField(FinanceWallet, on_delete=models.PROTECT, related_name="financial_restriction")
+    block_withdrawals = models.BooleanField(default=False)
+    hold_pending = models.BooleanField(default=False)
+    frozen_amount = models.DecimalField(max_digits=18, decimal_places=2, default=0)
+    expires_at = models.DateTimeField(null=True, blank=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+class FinancialWithdrawalHold(models.Model):
+    withdrawal = models.OneToOneField(WithdrawalRequest, on_delete=models.PROTECT)
+    active = models.BooleanField(default=True)
+
+class FinancialControlEvent(models.Model):
+    wallet = models.ForeignKey(FinanceWallet, on_delete=models.PROTECT)
+    actor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+    action = models.CharField(max_length=40)
+    reason = models.TextField()
+    evidence = models.JSONField(default=dict)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+
+class TuitionWaiver(models.Model):
+    academic_application = models.OneToOneField('learning.AdmissionApplication', null=True, blank=True, on_delete=models.PROTECT)
+    professional_application = models.OneToOneField('learning.ProfessionalAdmissionApplication', null=True, blank=True, on_delete=models.PROTECT)
+    actor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name='+')
+    amount = models.DecimalField(max_digits=12, decimal_places=2)
+    currency = models.CharField(max_length=3)
+    reason = models.TextField()
+    created_at = models.DateTimeField(auto_now_add=True)
+
+class USDWithdrawalPolicy(models.Model):
+    minimum = models.DecimalField(max_digits=18, decimal_places=2)
+    maximum = models.DecimalField(max_digits=18, decimal_places=2)
+    fee = models.DecimalField(max_digits=18, decimal_places=2)
+    updated_at = models.DateTimeField(auto_now=True)
+
+class USDWithdrawalPolicyEvent(models.Model):
+    actor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name='+')
+    reason = models.TextField()
+    before = models.JSONField()
+    after = models.JSONField()
+    created_at = models.DateTimeField(auto_now_add=True)

@@ -95,7 +95,16 @@ def wallet_balances(wallet):
 def wallet_summary(wallet):
     balances = wallet_balances(wallet)
 
+    from .financial_control import restriction
+    r = restriction(wallet)
+    frozen = min(balances['AVAILABLE'], r.frozen_amount) if r else ZERO
+    if r and r.block_withdrawals:
+        frozen = balances['AVAILABLE']
     return {
+        "frozen_available": str(frozen),
+        "withdrawable": str(balances['AVAILABLE'] - frozen),
+        "pending_on_hold": bool(r and r.hold_pending),
+        "financially_suspended": bool(r and r.block_withdrawals),
         "reference": str(wallet.reference),
         "kind": wallet.kind,
         "currency": wallet.currency,
@@ -109,7 +118,7 @@ def wallet_summary(wallet):
             + balances["AVAILABLE"]
             + balances["RESERVED"]
         ),
-        "withdrawals_enabled": wallet.withdrawals_enabled,
+        "withdrawals_enabled": wallet.withdrawals_enabled and not (r and r.block_withdrawals),
         "is_active": wallet.is_active,
     }
 
@@ -265,6 +274,18 @@ def _post_entries(
         raise FinanceError("Wallet is inactive.")
 
     balances = wallet_balances(wallet)
+    from .financial_control import restriction
+    from .financial_control import guard_earning_release
+    if any(b=='PENDING' and a<ZERO for b,a in normalized) and any(b=='AVAILABLE' and a>ZERO for b,a in normalized):
+        guard_earning_release(wallet,event_key)
+    r = restriction(wallet)
+    if r:
+        delta = {b: sum((a for k,a in normalized if k == b), ZERO) for b in BUCKETS}
+        if delta['PENDING'] < ZERO and delta['AVAILABLE'] > ZERO and r.hold_pending:
+            raise FinanceError('Pending earnings are on financial hold.')
+        if delta['RESERVED'] > ZERO and delta['AVAILABLE'] < ZERO:
+            if r.block_withdrawals or balances['AVAILABLE'] + delta['AVAILABLE'] < r.frozen_amount:
+                raise FinanceError('Withdrawal exceeds unrestricted funds.')
 
     for bucket, amount in normalized:
         balances[bucket] += amount

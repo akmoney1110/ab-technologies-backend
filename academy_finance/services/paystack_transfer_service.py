@@ -32,6 +32,8 @@ def dispatch_transfer(*, director, withdrawal_id):
     with transaction.atomic():
         row = WithdrawalRequest.objects.select_for_update().get(pk=withdrawal_id)
         require(row.status == 'APPROVED', 'Only approved, undispatched requests may be submitted.')
+        from .financial_control import guard_dispatch
+        guard_dispatch(row)
         require(row.wallet.environment == 'LIVE' and row.wallet.currency == 'NGN', 'LIVE NGN required.')
         authorize(row.requested_by, row.wallet)
         require(row.wallet.is_active and row.wallet.withdrawals_enabled, 'Wallet unavailable.')

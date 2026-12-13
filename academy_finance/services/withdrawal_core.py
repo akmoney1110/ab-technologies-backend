@@ -107,6 +107,8 @@ def approve_request(*, director, withdrawal_id):
     if row.status == 'APPROVED':
         return row
     require(row.status == 'REQUESTED', 'Withdrawal must be requested.')
+    from .financial_control import guard_dispatch
+    guard_dispatch(row)
     authorize(row.requested_by, row.wallet)
     require(row.wallet.is_active and row.wallet.withdrawals_enabled, 'Wallet unavailable.')
     require(row.recipient.is_active and row.recipient.is_verified and row.recipient.wallet_id == row.wallet_id and row.recipient.recipient_code == row.recipient_snapshot.get('recipient_code'), 'Recipient changed or unavailable.')

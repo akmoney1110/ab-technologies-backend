@@ -136,7 +136,7 @@ def require_academic_access(
 
     account = summary(app)
 
-    if not account or not account["initial_verified"]:
+    if not account or not (account["initial_verified"] or account.get("financial_basis")=="DIRECTOR_WAIVER"):
         raise ValidationError(
             "Verified initial tuition payment is required "
             "before accessing this Form."
@@ -151,7 +151,7 @@ def require_academic_access(
 
     return {
         "authorized": True,
-        "financial_basis": "VERIFIED_TUITION",
+        "financial_basis": account.get("financial_basis", "VERIFIED_TUITION"),
         "enrollment_id": enrollment.pk,
         "learning_mode": enrollment.learning_mode,
         "tuition": account,

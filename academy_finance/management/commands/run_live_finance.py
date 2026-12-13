@@ -43,13 +43,13 @@ class Command(BaseCommand):
                     self.stderr.write(f'{label} {pk}: {type(exc).__name__}: {exc}')
         try:
             run('verify', WithdrawalRequest.objects.filter(wallet__environment='LIVE', wallet__currency='NGN', status='PROCESSING').order_by('pk').values_list('pk', flat=True), lambda pk: verify_transfer(director=director, withdrawal_id=pk))
-            records = PaymentFinancialEvidence.objects.filter(environment='LIVE', currency='NGN', status='RECONCILED', academic_payment__verified_at__gte=COMMISSION_EFFECTIVE_AT).exclude(academic_payment_id__in=RevenueAllocation.objects.filter(academic_payment_id__isnull=False).values('academic_payment_id'))
+            records = PaymentFinancialEvidence.objects.filter(environment='LIVE', currency__in=('NGN', 'USD'), status='RECONCILED', academic_payment__verified_at__gte=COMMISSION_EFFECTIVE_AT).exclude(academic_payment_id__in=RevenueAllocation.objects.filter(academic_payment_id__isnull=False).values('academic_payment_id'))
             run('allocate', records.order_by('pk').values_list('pk', flat=True), lambda pk: allocate_live_revenue(evidence_id=pk, apply=True))
-            professional = PaymentFinancialEvidence.objects.filter(environment='LIVE', currency='NGN', status='RECONCILED', professional_payment__verified_at__gte=COMMISSION_EFFECTIVE_AT).exclude(professional_payment_id__in=RevenueAllocation.objects.filter(professional_payment_id__isnull=False).values('professional_payment_id'))
+            professional = PaymentFinancialEvidence.objects.filter(environment='LIVE', currency__in=('NGN', 'USD'), status='RECONCILED', professional_payment__verified_at__gte=COMMISSION_EFFECTIVE_AT).exclude(professional_payment_id__in=RevenueAllocation.objects.filter(professional_payment_id__isnull=False).values('professional_payment_id'))
             run('professional', professional.order_by('pk').values_list('pk', flat=True), lambda pk: allocate_live_revenue(evidence_id=pk, apply=True))
-            earnings = CommissionEarning.objects.filter(wallet__environment='LIVE', wallet__currency='NGN', status='PENDING').filter(Q(wallet__kind='ACADEMY') | Q(wallet__kind='REFERRAL', release_after__lte=timezone.now()))
+            earnings = CommissionEarning.objects.filter(wallet__environment='LIVE', wallet__currency__in=('NGN', 'USD'), status='PENDING').filter(Q(wallet__kind='ACADEMY') | Q(wallet__kind='REFERRAL', release_after__lte=timezone.now()))
             run('release', earnings.order_by('pk').values_list('pk', flat=True), lambda pk: release_live_earning(earning_id=pk, director=director))
-            run('term', AcademicTermEntitlement.objects.filter(environment='LIVE', currency='NGN', status='FULFILLED').order_by('pk').values_list('pk', flat=True), lambda pk: release_live_term(entitlement_id=pk, director=director))
+            run('term', AcademicTermEntitlement.objects.filter(environment='LIVE', currency__in=('NGN', 'USD'), status='FULFILLED').order_by('pk').values_list('pk', flat=True), lambda pk: release_live_term(entitlement_id=pk, director=director))
             if options['dispatch_approved'] and getattr(settings, 'ACADEMY_PAYSTACK_TRANSFERS_ENABLED', False):
                 if any(k.endswith('_review') for k in counts):
                     self.stderr.write('Dispatch withheld: unresolved financial review.')

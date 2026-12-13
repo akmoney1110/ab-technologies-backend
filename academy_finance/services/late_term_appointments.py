@@ -129,7 +129,7 @@ def attribute_new_pending_term(*, row):
     if not (
         row.environment == "LIVE"
         and allocation.environment == "LIVE"
-        and row.currency == allocation.currency == "NGN"
+        and row.currency == allocation.currency and row.currency in ("NGN", "USD")
         and snapshot.currency == row.currency
         and snapshot.level_id == row.level_id
         and snapshot.payment_id == allocation.academic_payment_id

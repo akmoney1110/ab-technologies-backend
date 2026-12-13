@@ -1,3 +1,5 @@
+# FTA_RECRUITMENT_INTEGRATION_V2
+from .recruitment_preferences import validate_teaching_preferences
 import secrets
 from datetime import timedelta
 from django.conf import settings
@@ -33,6 +35,8 @@ class ApplicationInput(serializers.Serializer):
     password=serializers.CharField(min_length=12,max_length=128,trim_whitespace=False)
     cv=serializers.FileField()
     consent=serializers.BooleanField()
+    teaching_preferences=serializers.JSONField()
+
 
 class Credentials(serializers.Serializer):
     email=serializers.EmailField()
@@ -48,12 +52,60 @@ class Base(APIView):
         r=super().finalize_response(*args,**kwargs); r['Cache-Control']='no-store'; return r
 
 def summary(a):
-    return {'reference':str(a.reference),'status':a.status,'verified':bool(a.verified_at),'interview_at':a.interview_at,'decision':a.decision}
+
+    labels = {
+        "UNVERIFIED": "Email verification required",
+        "PENDING": "Under review",
+        "SHORTLISTED": "Approved for assessment",
+        "ASSESSMENT": "Assessment in progress",
+        "QUALIFIED": "Qualified for final review",
+        "NOT_QUALIFIED": "Assessment requirements not met",
+        "INTERVIEW": "Interview scheduled",
+        "APPROVED": "Application approved",
+        "REJECTED": "Application unsuccessful",
+    }
+
+    messages = {
+        "UNVERIFIED": "Verify your email address to complete your application.",
+        "PENDING": "Your application is under review. You will be notified if approved for assessment.",
+        "SHORTLISTED": "Your application has passed initial review. Your faculty assessments are now available.",
+        "ASSESSMENT": "Complete your assigned faculty assessments to qualify for final review.",
+        "QUALIFIED": "Congratulations. You have met the assessment requirements and are awaiting final administrative approval.",
+        "NOT_QUALIFIED": "You have not met the required assessment standard. Contact faculty recruitment for further guidance.",
+        "INTERVIEW": "Your interview has been scheduled.",
+        "APPROVED": "Your application has been approved. You may now access the faculty portal.",
+        "REJECTED": "Your application was unsuccessful.",
+    }
+
+    return {
+        "reference": str(a.reference),
+        "status": a.status,
+        "status_label": labels.get(a.status, a.status),
+        "message": messages.get(a.status, ""),
+        "verified": bool(a.verified_at),
+        "interview_at": a.interview_at,
+        "decision": a.decision,
+        "teaching_preferences": a.teaching_preferences or [],
+        "assessment_access": (
+            bool(a.verified_at)
+            and a.status in (
+                "SHORTLISTED",
+                "ASSESSMENT",
+                "QUALIFIED",
+                "NOT_QUALIFIED",
+            )
+        ),
+    }
+
 
 class Register(Base):
     def post(self,request):
         if not getattr(settings,'FTA_TEACHER_RECRUITMENT_OPEN',False): raise PermissionDenied('Recruitment is currently closed.')
         s=ApplicationInput(data=request.data); s.is_valid(raise_exception=True); d=dict(s.validated_data)
+        d["teaching_preferences"] = validate_teaching_preferences(
+            d["teaching_preferences"],
+            d["division"],
+        )
         if not d.pop('consent'): raise ValidationError('Consent is required.')
         password=d.pop('password'); cv=d.pop('cv'); d['email']=d['email'].lower()
         try: validate_password(password, get_user_model()(email=d['email'],first_name=d['first_name'],last_name=d['last_name']))
@@ -90,7 +142,21 @@ class Track(Base):
                 if not check_password(d.get('code',''),a.otp_hash):
                     a.otp_attempts+=1; a.save(update_fields=['otp_attempts']); return Response({'detail':'Incorrect code.'},status=400)
                 a.verified_at=now; a.status='PENDING'; a.otp_hash=''; a.save()
+
+                from .services.recruitment_notifications import (
+                    queue_recruitment_notification,
+                )
+
+                queue_recruitment_notification(
+                    a,
+                    event_key=f"verified:{a.pk}",
+                )
+
         if code:
             try: send_login_code(a,code)
             except Exception: return Response({'detail':'Email delivery failed. Retry after 60 seconds.'},status=503)
         return Response(summary(a))
+
+# FTA_ASSESSMENT_TRACKING_STATUS_V1
+
+# FTA_RECRUITMENT_NOTIFICATION_HOOK_V1

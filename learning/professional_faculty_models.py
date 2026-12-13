@@ -65,5 +65,30 @@ class ProfessionalTeachingAssignment(models.Model):
                     "teacher": "This teacher account is inactive."
                 })
 
+
+        # FTA_TEACHING_AUTHORIZATION_PROFESSIONAL_V1
+        from learning.services.faculty_teaching_authorization import (
+            validate_teaching_appointment,
+        )
+
+        validate_teaching_appointment(
+            self,
+            "PROFESSIONAL",
+        )
+
+    def save(self, *args, **kwargs):
+
+        from learning.services.faculty_teaching_authorization import (
+            validate_teaching_appointment,
+        )
+
+        validate_teaching_appointment(
+            self,
+            "PROFESSIONAL",
+        )
+
+        return super().save(*args, **kwargs)
+
+
     def __str__(self):
         return f"{self.teacher} - {self.course}"

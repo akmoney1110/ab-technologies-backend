@@ -1,3 +1,9 @@
+# FTA_OFFICIAL_PROFESSIONAL_CLASSROOM_V1
+from rest_framework.exceptions import PermissionDenied
+from learning.services.official_classroom_access import (
+    require_official_classroom,
+)
+
 from datetime import timedelta
 
 from django.db import transaction
@@ -171,47 +177,10 @@ class FacultyProfessionalClassrooms(FacultyLiveView):
 
     @transaction.atomic
     def post(self, request):
-        serializer = ClassroomSerializer(
-            data=request.data
-        )
-
-        serializer.is_valid(raise_exception=True)
-
-        data = dict(serializer.validated_data)
-
-        course_id = data.pop("course_id")
-        lesson_id = data.pop("lesson_id", None)
-
-        assignment = require_professional_assignment(
-            request.user,
-            course_id,
-            "can_host_live_classes",
-        )
-
-        lesson = None
-
-        if lesson_id:
-            lesson = get_object_or_404(
-                Lesson,
-                pk=lesson_id,
-                module__course_id=course_id,
-            )
-
-        session = ProfessionalLiveSession(
-            teacher=request.user,
-            course=assignment.course,
-            lesson=lesson,
-            status="SCHEDULED",
-            is_published=True,
-            **data,
-        )
-
-        session.full_clean()
-        session.save()
-
-        return Response(
-            session_payload(session),
-            status=201,
+        raise PermissionDenied(
+            "Official teaching schedules are managed by "
+            "the academy administration. Prepare your "
+            "classroom from the official timetable."
         )
 
 
@@ -224,6 +193,13 @@ class FacultyProfessionalStart(FacultyLiveView):
                 request.user
             ).select_for_update(),
             pk=session_id,
+        )
+
+        require_official_classroom(
+            session,
+            "PROFESSIONAL",
+            action="START",
+            user=request.user,
         )
 
         if session.status != "SCHEDULED":
@@ -268,6 +244,13 @@ class FacultyProfessionalJoin(FacultyLiveView):
         session = get_object_or_404(
             authorized_sessions(request.user),
             pk=session_id,
+        )
+
+        require_official_classroom(
+            session,
+            "PROFESSIONAL",
+            action="JOIN",
+            user=request.user,
         )
 
         now = timezone.now()

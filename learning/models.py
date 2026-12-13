@@ -6677,6 +6677,31 @@ class AcademicTermAppointment(models.Model):
                     "This Form and Term already has an active teacher."
                 )
 
+
+        # FTA_TEACHING_AUTHORIZATION_ACADEMIC_V1
+        from learning.services.faculty_teaching_authorization import (
+            validate_teaching_appointment,
+        )
+
+        validate_teaching_appointment(
+            self,
+            "ACADEMIC",
+        )
+
+    def save(self, *args, **kwargs):
+
+        from learning.services.faculty_teaching_authorization import (
+            validate_teaching_appointment,
+        )
+
+        validate_teaching_appointment(
+            self,
+            "ACADEMIC",
+        )
+
+        return super().save(*args, **kwargs)
+
+
     def __str__(self):
         return (
             f"{self.level.name} - "
@@ -6686,3 +6711,28 @@ class AcademicTermAppointment(models.Model):
 
 # FTA_RECRUITMENT_MODELS
 from .recruitment_models import TeacherApplication, RecruitmentEvent
+
+
+# FTA_OFFICIAL_TIMETABLE_V1
+from .official_timetable_models import OfficialTimetableEntry
+
+
+# FTA_TIMETABLE_OCCURRENCE_V1
+from .timetable_occurrence_models import OfficialTimetableOccurrence
+
+
+# FTA_AUTOMATIC_TIMETABLE_GENERATION_V1
+from learning import official_timetable_signals
+
+
+# FTA_FACULTY_ASSESSMENT_MODELS_V1
+from .faculty_assessment_models import (
+    FacultyAssessment,
+    FacultyAssessmentQuestion,
+    FacultyAssessmentAssignment,
+    FacultyAssessmentAttempt,
+)
+
+
+# FTA_RECRUITMENT_NOTIFICATION_MODEL_V1
+from .recruitment_notification_models import RecruitmentNotification

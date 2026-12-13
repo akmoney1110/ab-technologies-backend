@@ -1,3 +1,31 @@
+
+
+# FTA_OFFICIAL_ACADEMIC_CLASSROOM_V2
+
+from rest_framework.exceptions import (
+    PermissionDenied as OfficialTimetablePermissionDenied,
+)
+
+from learning.services.official_classroom_access import (
+    require_official_classroom,
+)
+
+
+def official_academic_token_ttl(session):
+
+    remaining = session.scheduled_end - timezone.now()
+
+    if remaining.total_seconds() < 1:
+        raise ValueError(
+            "The official classroom has ended."
+        )
+
+    return min(
+        timedelta(minutes=5),
+        remaining,
+    )
+
+
 from django.shortcuts import render
 from .services.term_exam_access import (
     TermExamAccessService,
@@ -10410,7 +10438,7 @@ def generate_livekit_student_token(session, participant):
         )
         .with_identity(participant.livekit_identity)
         .with_name(str(participant.user.full_name))
-        .with_ttl(timedelta(hours=2))
+        .with_ttl(official_academic_token_ttl(session))
         .with_grants(
             api.VideoGrants(
                 room_join=True,
@@ -10458,7 +10486,23 @@ def get_live_teacher_enrollment(user, session=None):
             return None
         teacher_orgs = SchoolMembership.objects.filter(user_id=session.teacher_id, is_active=True, role=SchoolMembership.Role.TEACHER).values("organization_id")
         enrollments = enrollments.filter(organization_id__in=teacher_orgs)
-    return first(enrollments.order_by("-enrolled_at", "-pk"), user, "LIVE")
+    # FTA_CURRENT_LIVE_TERM_ENFORCEMENT
+    enrollments = enrollments.order_by(
+        "-enrolled_at", "-pk"
+    )
+
+    if session is not None:
+        from learning.services.official_academic_live_access import (
+            select_current_live_enrollment,
+        )
+
+        return select_current_live_enrollment(
+            enrollments,
+            user,
+            session.subject.term_id,
+        )
+
+    return first(enrollments, user, "LIVE")
 
 class StudentAcademicLiveSessionsAPIView(APIView):
     permission_classes = [IsAuthenticated]
@@ -10505,6 +10549,16 @@ class StudentAcademicLiveSessionsAPIView(APIView):
         results = []
 
         for session in sessions:
+            try:
+                require_official_classroom(
+                    session,
+                    "ACADEMIC",
+                    action="VIEW",
+                    user=request.user,
+                )
+            except OfficialTimetablePermissionDenied:
+                continue
+
             enrollment = get_live_teacher_enrollment(
                 request.user,
                 session,
@@ -10598,6 +10652,13 @@ class StudentJoinAcademicLiveSessionAPIView(APIView):
                 },
                 status=status.HTTP_403_FORBIDDEN,
             )
+
+        require_official_classroom(
+            session,
+            "ACADEMIC",
+            action="JOIN",
+            user=request.user,
+        )
 
         if session.provider != AcademicLiveSession.Provider.LIVEKIT:
             return Response(
@@ -12098,6 +12159,9 @@ class StudentAcademicLessonAnnouncementsAPIView(APIView):
         # 8. RESPONSE
         # --------------------------------------------------
 
+        from academy_finance.institutional_announcements import lesson_notices
+        combined = lesson_notices(student, enrollment, lesson, 'ACADEMIC') + list(serializer.data)
+
         return Response(
             {
                 "success": True,
@@ -12119,13 +12183,11 @@ class StudentAcademicLessonAnnouncementsAPIView(APIView):
                 },
 
                 "announcement_summary": {
-                    "total": len(serializer.data),
-                    "pinned": announcements.filter(
-                        is_pinned=True
-                    ).count(),
+                    "total": len(combined),
+                    "pinned": sum(bool(x.get("is_pinned")) for x in combined),
                 },
 
-                "results": serializer.data,
+                "results": combined,
             },
             status=status.HTTP_200_OK,
         )
@@ -13153,21 +13215,10 @@ class TeacherCreateAcademicLiveSessionAPIView(APIView):
     })
 
     def post(self, request):
-        serializer = AcademicLiveSessionCreateSerializer(
-            data=request.data,
-            context={"request": request},
-        )
-
-        serializer.is_valid(raise_exception=True)
-
-        session = serializer.save()
-
-        return Response(
-            {
-                "message": "Live classroom scheduled successfully.",
-                "session": serializer.data,
-            },
-            status=status.HTTP_201_CREATED,
+        raise OfficialTimetablePermissionDenied(
+            "Official teaching schedules are managed by "
+            "the academy administration. Prepare your "
+            "classroom from the official timetable."
         )
 
 from livekit import api
@@ -13317,6 +13368,13 @@ class TeacherStartAcademicLiveSessionAPIView(APIView):
                 },
                 status=status.HTTP_404_NOT_FOUND,
             )
+
+        require_official_classroom(
+            session,
+            "ACADEMIC",
+            action="START",
+            user=request.user,
+        )
 
         if session.status != AcademicLiveSession.Status.SCHEDULED:
             return Response(
@@ -13488,7 +13546,7 @@ def generate_livekit_teacher_token(session, participant):
         )
         .with_identity(participant.livekit_identity)
         .with_name(str(participant.user.full_name))
-        .with_ttl(timedelta(hours=3))
+        .with_ttl(official_academic_token_ttl(session))
         .with_grants(
             api.VideoGrants(
                 room_join=True,
@@ -13527,6 +13585,18 @@ class TeacherJoinAcademicLiveSessionAPIView(APIView):
                 {"detail": "Live session not found or permission denied."},
                 status=status.HTTP_404_NOT_FOUND,
             )
+
+        if session.teacher_id != request.user.pk:
+            raise OfficialTimetablePermissionDenied(
+                "Only the assigned teacher may host this classroom."
+            )
+
+        require_official_classroom(
+            session,
+            "ACADEMIC",
+            action="JOIN",
+            user=request.user,
+        )
 
         if session.status != AcademicLiveSession.Status.LIVE:
             return Response(

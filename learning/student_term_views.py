@@ -531,7 +531,7 @@ class StudentAcademicLessonDetailAPIView(APIView):
                     "order": item.order,
                     "is_downloadable": item.is_downloadable,
                 }
-                for item in lesson.resources.all()
+                for item in lesson.resources.filter(is_published=True).order_by('order', 'pk')
             ],
 
             "lab_exercises": [

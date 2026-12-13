@@ -32,7 +32,7 @@ def wallet_estimates(wallet):
     if not wallet.is_active:
         return result
 
-    if wallet.environment != "LIVE" or wallet.currency != "NGN":
+    if wallet.environment != "LIVE" or wallet.currency not in ("NGN", "USD"):
         return result
 
     academic_allocations = RevenueAllocation.objects.filter(

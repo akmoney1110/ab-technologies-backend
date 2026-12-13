@@ -106,6 +106,9 @@ def check_disputes(transaction_id):
 
 
 def authorize_earning_release(allocation):
+    if allocation.provider == "FLUTTERWAVE" and allocation.currency == "USD":
+        from .usd_clearance import authorize_usd
+        return authorize_usd(allocation)
     data = verify_payment(allocation)
 
     check_refunds(data["id"])

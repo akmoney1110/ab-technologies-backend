@@ -28,4 +28,8 @@ def authorize_protected_transfer(row):
     with connection.cursor() as cursor:
         cursor.execute('SELECT pg_advisory_xact_lock(%s)', [467210932])
     scan_live_allocations()
+    from academy_finance.models import LedgerEntry
+    if LedgerEntry.objects.filter(event_key__startswith="internal-fx:", wallet__currency="NGN", wallet__environment="LIVE").exists():
+        from .usd_clearance import scan_usd
+        scan_usd()
     return authorize_transfer(row)

@@ -831,3 +831,161 @@ urlpatterns += [
 from django.urls import path
 from . import recruitment_api
 urlpatterns += [path("recruitment/register/", recruitment_api.Register.as_view()), path("recruitment/track/", recruitment_api.Track.as_view())]
+
+
+# FTA_FACULTY_ACADEMIC_WORKSPACE_V1
+
+from .faculty_academic_api import FacultyAcademicWorkspace
+
+urlpatterns += [
+    path(
+        "faculty/academic/workspace/",
+        FacultyAcademicWorkspace.as_view(),
+        name="faculty-academic-workspace",
+    ),
+]
+
+
+# FTA_FACULTY_LESSON_WORKSPACE_V1
+
+from .faculty_lesson_api import (
+    FacultyLessonWorkspace,
+    FacultyLessonResourceUpload,
+    FacultyLessonDiscussionReply,
+)
+
+urlpatterns += [
+    path(
+        "faculty/academic/lessons/<int:lesson_id>/",
+        FacultyLessonWorkspace.as_view(),
+    ),
+    path(
+        "faculty/academic/lessons/<int:lesson_id>/resources/",
+        FacultyLessonResourceUpload.as_view(),
+    ),
+    path(
+        "faculty/academic/lessons/<int:lesson_id>/discussions/<int:question_id>/reply/",
+        FacultyLessonDiscussionReply.as_view(),
+    ),
+]
+
+
+# FTA_TEACHER_DISCUSSION_CREATE_V1
+
+from .faculty_lesson_api import FacultyLessonDiscussionCreate
+
+urlpatterns += [
+    path(
+        "faculty/academic/lessons/<int:lesson_id>/discussions/",
+        FacultyLessonDiscussionCreate.as_view(),
+        name="faculty-lesson-discussion-create",
+    ),
+]
+
+
+# FTA_FACULTY_PRACTICAL_V1
+
+from .faculty_practical_api import (
+    FacultyLessonPracticals,
+    FacultyLessonPracticalResults,
+    FacultyTermPracticalResults,
+)
+
+urlpatterns += [
+    path(
+        "faculty/academic/lessons/<int:lesson_id>/practicals/",
+        FacultyLessonPracticals.as_view(),
+        name="faculty-lesson-practicals",
+    ),
+    path(
+        "faculty/academic/lessons/<int:lesson_id>/practicals/<int:exercise_id>/results/",
+        FacultyLessonPracticalResults.as_view(),
+        name="faculty-lesson-practical-results",
+    ),
+    path(
+        "faculty/academic/lessons/<int:lesson_id>/practical-exam-results/",
+        FacultyTermPracticalResults.as_view(),
+        name="faculty-term-practical-results",
+    ),
+]
+
+
+# FTA_FACULTY_PROFILE_V1
+
+from .faculty_profile_api import FacultyProfile
+
+urlpatterns += [
+    path(
+        "faculty/profile/",
+        FacultyProfile.as_view(),
+        name="faculty-profile",
+    ),
+]
+
+
+# FTA_FACULTY_TIMETABLE_V1
+from .student_schedule_api import StudentSchedule
+from .faculty_timetable_api import FacultyTimetable
+
+urlpatterns += [
+    path(
+        "faculty/timetable/",
+        FacultyTimetable.as_view(),
+        name="faculty-timetable",
+    ),
+]
+
+
+# FTA_OFFICIAL_CLASSROOM_PREPARATION_ROUTE
+from .faculty_timetable_api import (
+    FacultyPrepareOfficialClassroom,
+)
+
+urlpatterns += [
+    path(
+        "faculty/timetable/<int:occurrence_id>/prepare/",
+        FacultyPrepareOfficialClassroom.as_view(),
+        name="faculty-timetable-prepare",
+    ),
+]
+
+
+# FTA_RECRUITMENT_CURRICULUM_V1
+from .recruitment_curriculum_api import RecruitmentCurriculum
+
+urlpatterns += [
+    path(
+        "recruitment/curriculum/",
+        RecruitmentCurriculum.as_view(),
+        name="recruitment-curriculum",
+    ),
+]
+
+
+# FTA_FACULTY_RECRUITMENT_ASSESSMENT_API_V1
+
+from .faculty_recruitment_assessment_api import (
+    FacultyRecruitmentAssessment,
+)
+
+urlpatterns += [
+    path(
+        "recruitment/assessments/",
+        FacultyRecruitmentAssessment.as_view(),
+        name="faculty-recruitment-assessments",
+    ),
+]
+
+
+# FTA_FACULTY_QUALIFICATIONS_API_V1
+from .faculty_qualifications_api import FacultyQualifications
+
+urlpatterns += [
+    path(
+        "faculty/qualifications/",
+        FacultyQualifications.as_view(),
+        name="faculty-qualifications",
+    ),
+]
+
+urlpatterns += [path("student/schedule/", StudentSchedule.as_view())]

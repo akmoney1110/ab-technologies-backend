@@ -170,7 +170,7 @@ def normalize_batch(*, provider, batch, rows):
     currency = batch.get("currency")
 
     require(
-        currency == "NGN",
+        (currency == "NGN" or (currency == "USD" and provider == "FLUTTERWAVE")),
         "Only NGN settlement rules currently supported.",
     )
 

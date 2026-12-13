@@ -41,6 +41,10 @@ def authorized_enrollments(user):
             continue
         if not ProfessionalEntranceAttempt.objects.filter(application=a,exam__policy=a.policy,status='PASSED',score__gte=a.passing_score,finished_at__isnull=False).exists():
             continue
+        from academy_finance.models import TuitionWaiver
+        if TuitionWaiver.objects.filter(professional_application=a).exists():
+            ids.append(e.pk)
+            continue
         i = ProfessionalInvoice.objects.filter(application=a,status='PAID').select_related('quote__price').first()
         if not i or i.amount <= 0 or i.quote.application_id != a.pk or i.quote.price.policy_id != a.policy_id or (i.amount,i.currency)!=(i.quote.amount,i.quote.currency):
             continue

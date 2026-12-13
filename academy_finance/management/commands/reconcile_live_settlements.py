@@ -30,7 +30,7 @@ class Command(BaseCommand):
         counts = Counter()
         for provider in ('PAYSTACK', 'FLUTTERWAVE'):
             pending = list(PaymentFinancialEvidence.objects.filter(
-                provider=provider, environment='LIVE', currency='NGN',
+                provider=provider, environment='LIVE', currency__in=('NGN', 'USD') if provider == 'FLUTTERWAVE' else ('NGN',),
                 status__in=('CAPTURED', 'REVIEW')).order_by('pk'))
             if not pending:
                 continue
@@ -50,7 +50,7 @@ class Command(BaseCommand):
                     if not batches:
                         break
                     for batch in batches:
-                        if batch.get('currency') != 'NGN' or batch.get('status') != ('success' if provider == 'PAYSTACK' else 'completed'):
+                        if batch.get('currency') not in (('NGN', 'USD') if provider == 'FLUTTERWAVE' else ('NGN',)) or batch.get('status') != ('success' if provider == 'PAYSTACK' else 'completed'):
                             continue
                         try:
                             rows = fetch_complete_rows(provider=provider, batch=batch)

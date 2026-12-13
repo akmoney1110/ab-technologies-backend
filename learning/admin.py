@@ -3750,3 +3750,19 @@ from . import recruitment_admin
 # FTA_ADMIN_NAVIGATION_V1
 from .institutional_admin import install_navigation
 install_navigation(admin.site)
+
+
+# FTA_OFFICIAL_TIMETABLE_ADMIN_V1
+from . import official_timetable_admin
+
+
+# FTA_SINGLE_TIMETABLE_ADMIN_V1
+from learning import legacy_timetable_admin
+
+
+# FTA_FACULTY_ASSESSMENT_ADMIN_V1
+from . import faculty_assessment_admin
+
+
+# FTA_RECRUITMENT_NOTIFICATION_ADMIN_V1
+from . import recruitment_notification_admin

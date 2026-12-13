@@ -13,9 +13,25 @@ class TeacherApplication(models.Model):
     qualifications = models.TextField()
     experience = models.TextField()
     division = models.CharField(max_length=20, choices=[('FORMS','Forms'),('PROFESSIONAL','Professional'),('BOTH','Both')])
+    # FTA_RECRUITMENT_PREFERENCES_V1
+    teaching_preferences = models.JSONField(
+        default=list,
+        blank=True,
+    )
+
     password_hash = models.CharField(max_length=256, blank=True)
     cv = models.BinaryField(editable=False)
-    status = models.CharField(max_length=20, default='UNVERIFIED', choices=[(x,x) for x in ('UNVERIFIED','PENDING','SHORTLISTED','INTERVIEW','APPROVED','REJECTED')])
+    status = models.CharField(max_length=20, default='UNVERIFIED', choices=[(x,x) for x in (
+        'UNVERIFIED',
+        'PENDING',
+        'SHORTLISTED',
+        'ASSESSMENT',
+        'QUALIFIED',
+        'NOT_QUALIFIED',
+        'INTERVIEW',
+        'APPROVED',
+        'REJECTED'
+    )])
     verified_at = models.DateTimeField(null=True, blank=True)
     otp_hash = models.CharField(max_length=256, blank=True)
     otp_sent = models.DateTimeField(null=True, blank=True)

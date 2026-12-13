@@ -18,6 +18,10 @@ def verified(invoice):
     return invoice.status=='PAID' and invoice.transactions.filter(status='VERIFIED',environment__in=environments,amount=invoice.amount,currency=invoice.currency,verified_at__isnull=False).exclude(provider_reference__isnull=True).exclude(provider_reference='').exists()
 
 def summary(app):
+    from academy_finance.models import TuitionWaiver
+    waiver = TuitionWaiver.objects.filter(academic_application=app).first()
+    if waiver:
+        return dict(plan='FULL',currency=waiver.currency,total=str(waiver.amount),paid='0.00',waived=str(waiver.amount),balance='0.00',cleared=True,initial_verified=False,financial_basis='DIRECTOR_WAIVER')
     rows=list(app.academy_invoices.filter(status__in=['OPEN','PAID']).select_related('quote').order_by('installment'))
     if not rows: return None
     first=rows[0]; total=first.quote.amount

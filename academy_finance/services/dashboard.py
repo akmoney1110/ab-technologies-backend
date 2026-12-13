@@ -10,6 +10,7 @@ from academy_finance.models import (
     RevenueAllocation,
     ReferralPartner,
     ReferralAttribution,
+    LedgerEntry,
 )
 
 from academy_finance.services.ledger import (
@@ -96,7 +97,18 @@ def referral_dashboard(*, user):
         environment="LIVE",
     ).order_by("currency")
 
+    # Historical credits, not current balance, determine NGN visibility.
+    # Immutable LIVE ledger history also protects visibility after reversals.
+    ngn = wallets.filter(currency="NGN").first()
+    ngn_unlocked = bool(ngn and (
+        CommissionEarning.objects.filter(wallet=ngn, amount__gt=0).exists()
+        or LedgerEntry.objects.filter(wallet=ngn, amount__gt=0).exists()
+        or WithdrawalRequest.objects.filter(wallet=ngn).exists()
+    ))
+    visible = [w for w in wallets if w.currency == "USD" or ngn_unlocked]
+    visible.sort(key=lambda w: w.currency != "USD")
     return {
+        "visible_currencies": ["USD", "NGN"] if ngn_unlocked else ["USD"],
         "registered": True,
         "status": partner.status,
         "referral_code": (
@@ -116,7 +128,7 @@ def referral_dashboard(*, user):
         ).count(),
         "wallets": [
             wallet_details(wallet)
-            for wallet in wallets
+            for wallet in visible
         ],
     }
 

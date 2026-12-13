@@ -234,7 +234,8 @@ class Announcements(APIView):
             Q(lesson=lesson)
         )
 
-        return Response(list(rows.values(
+        from academy_finance.institutional_announcements import lesson_notices
+        return Response(lesson_notices(request.user, e, lesson, "PROFESSIONAL") + list(rows.values(
             "id",
             "title",
             "content",

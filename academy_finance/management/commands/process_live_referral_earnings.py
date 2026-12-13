@@ -23,7 +23,7 @@ class Command(BaseCommand):
         # Existing allocations are excluded; the allocation service also locks
         # the evidence and checks replay inside its transaction.
         records = PaymentFinancialEvidence.objects.filter(
-            environment='LIVE', status='RECONCILED', currency='NGN',
+            environment='LIVE', status='RECONCILED', currency__in=('NGN', 'USD'),
             academic_payment__verified_at__gte=COMMISSION_EFFECTIVE_AT,
         ).exclude(academic_payment_id__in=RevenueAllocation.objects.filter(
             academic_payment_id__isnull=False

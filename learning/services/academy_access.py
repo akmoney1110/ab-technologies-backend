@@ -51,7 +51,7 @@ def authorized_enrollment(*, user, enrollment_id, organization_id, level_id=None
 
     account = summary(app)
 
-    if not account or not account.get("initial_verified"):
+    if not account or not (account.get("initial_verified") or account.get("financial_basis")=="DIRECTOR_WAIVER"):
         deny()
 
     return enrollment
