@@ -4,7 +4,7 @@ import re
 import requests
 from django.db import transaction
 from django.utils import timezone
-from academy_finance.models import FinanceWallet, BankRecipient
+from academy_finance.models import FinanceWallet, BankRecipient, WithdrawalRequest
 from .ledger import FinanceError
 from .withdrawal_core import authorize, production_guard
 
@@ -90,9 +90,55 @@ def register_recipient(*, user, wallet_id, account_number, bank_code):
             raise FinanceError('Wallet changed during verification.')
         existing = BankRecipient.objects.filter(wallet=locked, provider='PAYSTACK', recipient_code=code).first()
         if existing:
-            if not existing.is_active or not existing.is_verified or existing.bank_code != bank_code or existing.account_last_four != account_number[-4:]:
+            if not existing.is_verified or existing.bank_code != bank_code or existing.account_last_four != account_number[-4:]:
                 raise FinanceError('Existing recipient requires review.')
+
+            if not existing.is_active:
+                existing.is_active = True
+                existing.verified_at = timezone.now()
+                existing.save(update_fields=['is_active', 'verified_at'])
+
             return existing, False
         return BankRecipient.objects.create(wallet=locked, bank_name=bank_name, bank_code=bank_code,
             account_name=name, account_last_four=account_number[-4:], provider='PAYSTACK',
             recipient_code=code, is_verified=True, is_active=True, verified_at=timezone.now()), True
+
+
+@transaction.atomic
+def deactivate_recipient(*, user, wallet_id, recipient_id):
+    """Deactivate a saved account without deleting financial history."""
+
+    production_guard()
+
+    wallet = FinanceWallet.objects.select_for_update().get(pk=wallet_id)
+    authorize(user, wallet)
+
+    if (
+        wallet.environment != 'LIVE'
+        or wallet.currency != 'NGN'
+        or not wallet.is_active
+        or wallet.kind not in ('TEACHER', 'REFERRAL')
+    ):
+        raise FinanceError('Wallet unavailable.')
+
+    recipient = BankRecipient.objects.select_for_update().get(
+        pk=recipient_id,
+        wallet=wallet,
+        provider='PAYSTACK'
+    )
+
+    if WithdrawalRequest.objects.filter(
+        wallet=wallet,
+        recipient=recipient,
+        status__in=['REQUESTED', 'APPROVED', 'PROCESSING']
+    ).exists():
+        raise FinanceError(
+            'This bank account has an outstanding withdrawal. '
+            'Wait until the withdrawal is completed or cancelled.'
+        )
+
+    if recipient.is_active:
+        recipient.is_active = False
+        recipient.save(update_fields=['is_active'])
+
+    return recipient

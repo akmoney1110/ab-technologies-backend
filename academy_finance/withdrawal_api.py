@@ -17,7 +17,7 @@ from authentication.academy_security_models import AcademySecurity
 from .models import FinanceWallet, BankRecipient, WithdrawalRequest
 from .services.ledger import FinanceError
 from .services.withdrawal_core import authorize, production_guard, request_withdrawal, cancel_request, approve_request
-from .services.paystack_bank_service import list_banks, resolve_account, register_recipient
+from .services.paystack_bank_service import list_banks, resolve_account, register_recipient, deactivate_recipient
 
 class FinanceThrottle(UserRateThrottle):
     scope = 'live_finance'
@@ -94,6 +94,23 @@ class FinanceEndpoint(APIView):
             if self.action == 'recipients':
                 row, created = register_recipient(user=request.user,wallet_id=wallet.pk,account_number=data.get('account_number'),bank_code=data.get('bank_code'))
                 return Response(recipient_data(row),status=201 if created else 200)
+            if self.action == 'remove_recipient':
+                rid = data.get('recipient_id')
+
+                if type(rid) is not int or rid <= 0:
+                    raise ValidationError('Invalid recipient.')
+
+                deactivate_recipient(
+                    user=request.user,
+                    wallet_id=wallet.pk,
+                    recipient_id=rid
+                )
+
+                return Response({
+                    'removed': True,
+                    'recipient_id': rid
+                })
+
             if self.action == 'request':
                 rid = data.get('recipient_id')
                 if type(rid) is not int or not BankRecipient.objects.filter(pk=rid,wallet=wallet,is_active=True,is_verified=True).exists():
@@ -128,5 +145,5 @@ class DirectorApproval(APIView):
         except WithdrawalRequest.DoesNotExist:
             raise NotFound()
 
-urlpatterns = [path('wallets/<int:wallet_id>/'+route,FinanceEndpoint.as_view(action=action)) for route,action in [('banks/','banks'),('resolve/','resolve'),('recipients/','recipients'),('withdrawals/','history'),('withdrawals/request/','request'),('withdrawals/<int:withdrawal_id>/cancel/','cancel')]]
+urlpatterns = [path('wallets/<int:wallet_id>/'+route,FinanceEndpoint.as_view(action=action)) for route,action in [('banks/','banks'),('resolve/','resolve'),('recipients/','recipients'),('recipients/remove/','remove_recipient'),('withdrawals/','history'),('withdrawals/request/','request'),('withdrawals/<int:withdrawal_id>/cancel/','cancel')]]
 urlpatterns += [path('withdrawals/<int:withdrawal_id>/approve/',DirectorApproval.as_view())]
