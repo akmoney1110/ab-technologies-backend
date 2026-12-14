@@ -21,11 +21,36 @@ def verify_payment(allocation):
         "Unsupported payment provider or currency."
     )
 
-    reference = allocation.provider_reference
+    payment = allocation.academic_payment or allocation.professional_payment
+
+    require(
+        payment is not None,
+        "Missing original payment."
+    )
+
+    provider_id = str(allocation.provider_reference)
+
+    require(
+        provider_id.isdigit()
+        and int(provider_id) > 0
+        and str(payment.provider_reference) == provider_id,
+        "Provider transaction identity mismatch."
+    )
+
+    reference = payment.checkout_reference
 
     require(
         isinstance(reference, str) and bool(reference),
-        "Missing payment reference."
+        "Missing checkout reference."
+    )
+
+    require(
+        payment.provider == "PAYSTACK"
+        and payment.environment == "LIVE"
+        and payment.status == "VERIFIED"
+        and payment.currency == allocation.currency
+        and payment.amount == allocation.gross_amount,
+        "Original payment identity mismatch."
     )
 
     data = _call(
@@ -52,7 +77,7 @@ def verify_payment(allocation):
 
     require(
         type(data.get("id")) is int
-        and data["id"] > 0,
+        and data["id"] == int(provider_id),
         "Missing provider transaction ID."
     )
 
