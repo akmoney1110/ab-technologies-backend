@@ -184,9 +184,16 @@ class DirectorAnnouncements(DirectorRecordsBase):
                 else: raise ValidationError('Invalid action for current status.')
             record_decision(request.user,a,f'{action}: {reason}')
             return Response(record(a))
+from rest_framework.throttling import UserRateThrottle
+
+class AnnouncementThrottle(UserRateThrottle):
+    scope = 'academy_recipient_announcements'
+    rate = '30/min'
+
+
 class RecipientAnnouncements(APIView):
     authentication_classes=DirectorOverview.authentication_classes
-    throttle_classes=DirectorOverview.throttle_classes
+    throttle_classes=[AnnouncementThrottle]
     permission_classes=[IsAuthenticated]
     def visible(self,user):
         if not user.is_active: raise PermissionDenied()

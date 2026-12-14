@@ -27,12 +27,11 @@ def source(user, wallet_id):
     return wallet
 
 def quote(user, wallet_id, amount):
-    production_guard()
     wallet = source(user, wallet_id)
     amount = positive_money(amount)
     r = rate()
     target = money((amount*r).quantize(Decimal('.01'), rounding=ROUND_DOWN))
-    require(target > 0 and amount <= money(wallet_summary(wallet)['withdrawable']), 'Insufficient unrestricted funds or amount too small.')
+    require(target > 0, 'Conversion amount is too small.')
     data = dict(user=user.pk, wallet=wallet.pk, usd=str(amount), ngn=str(target), rate=str(r))
     return dict(**data, token=signing.dumps(data, salt=SALT), expires_in=120)
 
