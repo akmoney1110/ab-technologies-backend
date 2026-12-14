@@ -5,6 +5,7 @@ from django.db.models import Sum
 from academy_finance.models import (
     FinanceWallet,
     CommissionEarning,
+    AcademicTermEntitlement,
     WithdrawalRequest,
     PaymentFinancialEvidence,
     RevenueAllocation,
@@ -55,6 +56,95 @@ def wallet_details(wallet):
             "released_at",
         )[:20]
     )
+
+    # FTA_TEACHER_TERM_EARNINGS_HISTORY_V1
+    if wallet.kind == "TEACHER":
+        terms = AcademicTermEntitlement.objects.filter(
+            teacher_id=wallet.owner_id,
+            currency=wallet.currency,
+            environment=wallet.environment,
+        ).select_related(
+            "allocation__academic_payment",
+            "level",
+        ).order_by("-pk")[:20]
+
+        for term in terms:
+            data["earnings"].append({
+                "reference": f"academic-term-{term.pk}",
+                "amount": str(term.amount),
+                "status": term.status,
+                "description": (
+                    f"{term.level} - Term {term.term_number} "
+                    "teaching entitlement"
+                ),
+                "created_at": (
+                    term.allocation.academic_payment.verified_at
+                ),
+                "released_at": term.released_at,
+                "source": "ACADEMIC_TERM",
+                "term_number": term.term_number,
+                "appointment_id": term.appointment_id,
+            })
+
+        data["earnings"].sort(
+            key=lambda item: (
+                item["created_at"].isoformat()
+                if item.get("created_at") else ""
+            ),
+            reverse=True,
+        )
+
+        data["earnings"] = data["earnings"][:20]
+
+    # FTA_TEACHER_AUTOMATIC_RELEASE_V1
+    if wallet.kind == "TEACHER":
+        from datetime import timedelta
+        from django.utils import timezone
+        from .financial_control import restriction, earning_state
+
+        r = restriction(wallet)
+
+        for item in data["earnings"]:
+            reference = str(item["reference"])
+
+            if item.get("source") == "ACADEMIC_TERM":
+                key = "term:" + reference.removeprefix("academic-term-")
+            else:
+                key = "earning:" + reference
+
+            credit = LedgerEntry.objects.filter(
+                wallet=wallet,
+                event_key=key + ":credit:0",
+                bucket="PENDING",
+            ).first()
+
+            held, reversed_amount = earning_state(wallet, key)
+
+            item["release_due_at"] = (
+                credit.created_at + timedelta(days=14)
+                if credit else None
+            )
+
+            item["payment_held"] = bool(
+                held or reversed_amount or
+                (r and (r.hold_pending or r.block_withdrawals))
+            )
+
+            item["release_policy"] = "AUTOMATIC_14_DAYS"
+
+            if item["status"] in (
+                "PENDING", "PENDING_FULFILLMENT", "FULFILLED"
+            ):
+                if item["payment_held"]:
+                    item["display_status"] = "ON_HOLD"
+                elif not item["release_due_at"]:
+                    item["display_status"] = "AWAITING_CREDIT"
+                elif item["release_due_at"] <= timezone.now():
+                    item["display_status"] = "AWAITING_RELEASE"
+                else:
+                    item["display_status"] = "HOLDING_PERIOD"
+            else:
+                item["display_status"] = item["status"]
 
     data["withdrawals"] = list(
         WithdrawalRequest.objects.filter(
@@ -267,9 +357,11 @@ def academy_dashboard(*, user):
             ),
 
             "teacher_pending": total(
-                earnings.filter(
+                LedgerEntry.objects.filter(
+                    wallet__environment="LIVE",
+                    wallet__currency=currency,
                     wallet__kind="TEACHER",
-                    status="PENDING",
+                    bucket="PENDING",
                 ),
                 "amount",
             ),

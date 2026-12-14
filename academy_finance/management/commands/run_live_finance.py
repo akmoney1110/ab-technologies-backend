@@ -13,6 +13,11 @@ from academy_finance.services.live_allocation import allocate_live_revenue
 from academy_finance.services.live_earning_release import release_live_earning, release_live_term
 from academy_finance.services.paystack_transfer_service import verify_transfer, dispatch_transfer
 from academy_finance.services.live_pending import pending_enabled
+from academy_finance.services.teacher_release_queue import (
+    academic_due_ids,
+    professional_due_ids,
+)
+
 
 class Command(BaseCommand):
     help = 'Process reconciled LIVE tuition, cleared earnings and approved transfers.'
@@ -34,7 +39,10 @@ class Command(BaseCommand):
                 return
         counts = Counter()
         def run(label, ids, action):
-            for pk in ids.iterator(chunk_size=100):
+            for pk in (
+                ids.iterator(chunk_size=100)
+                if hasattr(ids, "iterator") else ids
+            ):
                 try:
                     action(pk)
                     counts[label + '_ok'] += 1
@@ -49,7 +57,22 @@ class Command(BaseCommand):
             run('professional', professional.order_by('pk').values_list('pk', flat=True), lambda pk: allocate_live_revenue(evidence_id=pk, apply=True))
             earnings = CommissionEarning.objects.filter(wallet__environment='LIVE', wallet__currency__in=('NGN', 'USD'), status='PENDING').filter(Q(wallet__kind='ACADEMY') | Q(wallet__kind='REFERRAL', release_after__lte=timezone.now()))
             run('release', earnings.order_by('pk').values_list('pk', flat=True), lambda pk: release_live_earning(earning_id=pk, director=director))
-            run('term', AcademicTermEntitlement.objects.filter(environment='LIVE', currency__in=('NGN', 'USD'), status='FULFILLED').order_by('pk').values_list('pk', flat=True), lambda pk: release_live_term(entitlement_id=pk, director=director))
+            run(
+                'academic_teacher',
+                academic_due_ids(),
+                lambda pk: release_live_term(
+                    entitlement_id=pk,
+                    director=director,
+                ),
+            )
+            run(
+                'professional_teacher',
+                professional_due_ids(),
+                lambda pk: release_live_earning(
+                    earning_id=pk,
+                    director=director,
+                ),
+            )
             if options['dispatch_approved'] and getattr(settings, 'ACADEMY_PAYSTACK_TRANSFERS_ENABLED', False):
                 if any(k.endswith('_review') for k in counts):
                     self.stderr.write('Dispatch withheld: unresolved financial review.')

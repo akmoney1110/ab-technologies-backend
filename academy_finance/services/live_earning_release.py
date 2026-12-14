@@ -12,6 +12,7 @@ from academy_finance.models import (
 )
 
 from .ledger import FinanceError, release_pending
+from .teacher_maturity import require_teacher_maturity
 from .live_pending import pending_enabled
 from .referrals import require_director
 from .reconciliation import validate_reconciliation_record
@@ -105,8 +106,8 @@ def release_live_earning(*, earning_id, director):
     )
 
     require(
-        wallet.kind in ("REFERRAL", "ACADEMY"),
-        "Teacher earnings require fulfillment approval."
+        wallet.kind in ("REFERRAL", "ACADEMY", "TEACHER"),
+        "Unsupported earning wallet."
     )
 
     require(
@@ -123,6 +124,22 @@ def release_live_earning(*, earning_id, director):
     )
 
     validate_allocation(earning.allocation)
+
+    if wallet.kind == "TEACHER":
+        require(
+            earning.allocation.professional_payment_id
+            and wallet.owner.is_active
+            and wallet.owner.role == "TEACHER"
+            and wallet.owner_id in earning.allocation.policy_snapshot["teacher_ids"],
+            "Valid professional teacher entitlement required."
+        )
+
+        require_teacher_maturity(
+            wallet=wallet,
+            amount=earning.amount,
+            event_key=f"earning:{earning.reference}:credit",
+            allocation=earning.allocation,
+        )
 
     if wallet.kind == "REFERRAL":
         require(
@@ -229,13 +246,15 @@ def release_live_term(*, entitlement_id, director):
         return row
 
     require(
-        row.status == "FULFILLED"
-        and row.fulfilled_by_id
-        and row.fulfilled_at
+        row.status in ("PENDING_FULFILLMENT", "FULFILLED")
         and row.teacher_id
+        and row.appointment_id
+        and row.appointment.teacher_id == row.teacher_id
+        and row.appointment.level_id == row.level_id
+        and row.appointment.term_number == row.term_number
         and row.teacher.is_active
         and row.teacher.role == "TEACHER",
-        "Approved teaching fulfillment required."
+        "Valid funded teacher entitlement required."
     )
 
     validate_allocation(row.allocation)
@@ -255,12 +274,26 @@ def release_live_term(*, entitlement_id, director):
             row.allocation
         )
 
+        require_teacher_maturity(
+            wallet=wallet,
+            amount=row.amount,
+            event_key=f"term:{row.pk}:credit",
+            allocation=row.allocation,
+        )
+
         release_pending(
             wallet_id=wallet.pk,
             amount=row.amount,
             event_key=f"term:{row.pk}:release",
             source_reference=str(row.allocation.reference),
-            description="Approved LIVE academic term release"
+            description="Automatic 14-day academic teacher release"
+        )
+
+    if row.amount == 0:
+        from datetime import timedelta
+        require(
+            timezone.now() >= row.created_at + timedelta(days=14),
+            "Teacher entitlement is within its holding period."
         )
 
     row.status = "AVAILABLE"

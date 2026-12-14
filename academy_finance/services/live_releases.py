@@ -128,65 +128,11 @@ def approve_live_fulfillment(
     return row
 
 
-@transaction.atomic
-def release_live_term(
-    *,
-    entitlement_id,
-    director,
-):
-    require_director(director)
+def release_live_term(*, entitlement_id, director):
+    """Route legacy callers through the official maturity policy."""
+    from .live_earning_release import release_live_term as official_release
 
-    row = AcademicTermEntitlement.objects.select_for_update().get(
-        pk=entitlement_id
+    return official_release(
+        entitlement_id=entitlement_id,
+        director=director,
     )
-
-    validate_live_term(row)
-
-    if row.status == "AVAILABLE":
-        return row
-
-    require(
-        row.status == "FULFILLED"
-        and row.fulfilled_by_id
-        and row.fulfilled_at,
-        "Approved teaching fulfillment required."
-    )
-
-    require(
-        row.teacher.is_active
-        and row.teacher.role == "TEACHER",
-        "Active teacher required."
-    )
-
-    wallet = wallet_for(row)
-
-    wallet = FinanceWallet.objects.select_for_update().get(
-        pk=wallet.pk
-    )
-
-    require(
-        wallet.environment == "LIVE"
-        and wallet.currency == row.currency
-        and wallet.owner_id == row.teacher_id
-        and wallet.is_active,
-        "Invalid teacher wallet."
-    )
-
-    if row.amount > 0:
-        release_pending(
-            wallet_id=wallet.pk,
-            amount=row.amount,
-            event_key=f"term:{row.pk}:release",
-            source_reference=str(row.allocation.reference),
-            description="Approved academic term release",
-        )
-
-    row.status = "AVAILABLE"
-    row.released_at = timezone.now()
-
-    row.save(update_fields=[
-        "status",
-        "released_at",
-    ])
-
-    return row
