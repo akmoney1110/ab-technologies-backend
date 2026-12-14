@@ -26,6 +26,31 @@ class DirectorFinancialControl(DirectorRecordsBase):
     def post(self, request):
         action,reason=authorize_decision(request)
         d=request.data
+        if action == 'FAST_TRACK_BATCH':
+            from .services.fast_track import fast_track_batch
+            try:
+                result = fast_track_batch(
+                    director=request.user,
+                    wallet_id=d.get('wallet_id'),
+                    earnings=d.get('earnings'),
+                    reason=reason,
+                )
+            except (FinanceError, ValueError, TypeError) as exc:
+                raise ValidationError(str(exc))
+            return Response(result)
+        if action == 'FAST_TRACK_EARNING':
+            from .services.fast_track import fast_track_earning
+            try:
+                result = fast_track_earning(
+                    director=request.user,
+                    wallet_id=d.get('wallet_id'),
+                    earning_type=d.get('earning_type'),
+                    earning_id=d.get('earning_id'),
+                    reason=reason,
+                )
+            except (FinanceError, ValueError, TypeError) as exc:
+                raise ValidationError(str(exc))
+            return Response(result)
         try:
             with transaction.atomic():
                 row=None
@@ -78,7 +103,19 @@ def earning_rows(w):
     result=[]
     for kind,e,key in sources(w):
         held,rev=earning_state(w,key)
-        result.append(dict(id=e.pk,type=kind,status=e.status,amount=str(e.amount),held=held,reversed=str(rev),net=str(e.amount-rev)))
+        from .services.fast_track import fast_track_preview
+        eligible, due = fast_track_preview(w, e, kind)
+        result.append(dict(
+            id=e.pk,
+            type=kind,
+            status=e.status,
+            amount=str(e.amount),
+            held=held,
+            reversed=str(rev),
+            net=str(e.amount-rev),
+            fast_track_eligible=eligible,
+            release_due_at=due,
+        ))
     return result
 
 def adjust(w,d,action):

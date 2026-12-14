@@ -12,7 +12,11 @@ from academy_finance.models import (
 )
 
 from .ledger import FinanceError, release_pending
-from .teacher_maturity import require_teacher_maturity
+from .teacher_maturity import (
+    require_teacher_maturity,
+    require_teacher_payment_permission,
+    teacher_release_date,
+)
 from .live_pending import pending_enabled
 from .referrals import require_director
 from .reconciliation import validate_reconciliation_record
@@ -94,7 +98,7 @@ def validate_credit(wallet, amount, event_key, allocation):
 
 
 @transaction.atomic
-def release_live_earning(*, earning_id, director):
+def release_live_earning(*, earning_id, director, early_release=False):
     require_director(director)
 
     earning = CommissionEarning.objects.select_for_update().get(
@@ -134,17 +138,25 @@ def release_live_earning(*, earning_id, director):
             "Valid professional teacher entitlement required."
         )
 
-        require_teacher_maturity(
+        maturity_args = dict(
             wallet=wallet,
             amount=earning.amount,
             event_key=f"earning:{earning.reference}:credit",
             allocation=earning.allocation,
         )
+        if early_release:
+            require_teacher_payment_permission(
+                wallet=wallet,
+                event_key=f"earning:{earning.reference}:credit",
+            )
+            teacher_release_date(**maturity_args)
+        else:
+            require_teacher_maturity(**maturity_args)
 
     if wallet.kind == "REFERRAL":
         require(
             earning.release_after is not None
-            and earning.release_after <= timezone.now(),
+            and (early_release or earning.release_after <= timezone.now()),
             "Referral holding period has not expired."
         )
 
@@ -166,7 +178,11 @@ def release_live_earning(*, earning_id, director):
         amount=earning.amount,
         event_key=f"earning:{earning.reference}:release",
         source_reference=str(earning.allocation.reference),
-        description="Approved LIVE earning release"
+        description=(
+            "Director-authorized early earning release"
+            if early_release else
+            "Approved LIVE earning release"
+        )
     )
 
     earning.status = "AVAILABLE"
@@ -230,7 +246,7 @@ def approve_live_term(*, entitlement_id, director, evidence):
 
 
 @transaction.atomic
-def release_live_term(*, entitlement_id, director):
+def release_live_term(*, entitlement_id, director, early_release=False):
     require_director(director)
 
     row = AcademicTermEntitlement.objects.select_for_update().get(
@@ -274,19 +290,31 @@ def release_live_term(*, entitlement_id, director):
             row.allocation
         )
 
-        require_teacher_maturity(
+        maturity_args = dict(
             wallet=wallet,
             amount=row.amount,
             event_key=f"term:{row.pk}:credit",
             allocation=row.allocation,
         )
+        if early_release:
+            require_teacher_payment_permission(
+                wallet=wallet,
+                event_key=f"term:{row.pk}:credit",
+            )
+            teacher_release_date(**maturity_args)
+        else:
+            require_teacher_maturity(**maturity_args)
 
         release_pending(
             wallet_id=wallet.pk,
             amount=row.amount,
             event_key=f"term:{row.pk}:release",
             source_reference=str(row.allocation.reference),
-            description="Automatic 14-day academic teacher release"
+            description=(
+                "Director-authorized early teacher release"
+                if early_release else
+                "Automatic 14-day academic teacher release"
+            )
         )
 
     if row.amount == 0:
