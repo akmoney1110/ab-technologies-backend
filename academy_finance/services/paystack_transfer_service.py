@@ -5,7 +5,12 @@ from django.db import transaction
 from academy_finance.models import WithdrawalRequest
 from .withdrawal_core import production_guard, require, authorize, reconcile_verified_transfer
 from .referrals import require_director
-from .paystack_bank_service import _call
+from .paystack_bank_service import _call, PaystackOperationError
+from .ledger import FinanceError
+from .withdrawal_core import (
+    MINIMUM_NGN_WITHDRAWAL,
+    fail_undispatched_minimum,
+)
 
 
 def verify_transfer(*, director, withdrawal_id):
@@ -32,6 +37,12 @@ def dispatch_transfer(*, director, withdrawal_id):
     with transaction.atomic():
         row = WithdrawalRequest.objects.select_for_update().get(pk=withdrawal_id)
         require(row.status == 'APPROVED', 'Only approved, undispatched requests may be submitted.')
+
+        if row.amount < MINIMUM_NGN_WITHDRAWAL:
+            return fail_undispatched_minimum(
+                director=director,
+                withdrawal_id=row.pk
+            )
         from .financial_control import guard_dispatch
         guard_dispatch(row)
         require(row.wallet.environment == 'LIVE' and row.wallet.currency == 'NGN', 'LIVE NGN required.')
@@ -44,9 +55,20 @@ def dispatch_transfer(*, director, withdrawal_id):
         row.save(update_fields=['status','updated_at'])
     # Never automatically resubmit after timeout or a process crash.
     # Verification by the same reference is the recovery path.
-    _call('POST', '/transfer', environment='LIVE', payload={
-        'source':'balance', 'amount':int(row.amount * 100),
-        'recipient':row.recipient_snapshot['recipient_code'],
-        'reference':row.provider_reference, 'reason':'First Tech Academy withdrawal',
-        'currency':'NGN'})
+    try:
+        _call('POST', '/transfer', environment='LIVE', payload={
+            'source':'balance', 'amount':int(row.amount * 100),
+            'recipient':row.recipient_snapshot['recipient_code'],
+            'reference':row.provider_reference,
+            'reason':'First Tech Academy withdrawal',
+            'currency':'NGN'})
+    except FinanceError as exc:
+        reason = (
+            f"Provider submission requires reconciliation: {exc}"
+        )
+        WithdrawalRequest.objects.filter(
+            pk=row.pk,
+            status='PROCESSING'
+        ).update(failure_reason=reason)
+        raise
     return verify_transfer(director=director, withdrawal_id=row.pk)

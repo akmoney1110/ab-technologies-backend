@@ -9,6 +9,18 @@ from .ledger import (FinanceError, positive_money, money, reserve_withdrawal,
 from .referrals import require_active_user, require_director
 
 
+MINIMUM_NGN_WITHDRAWAL = money("50.00")
+
+
+def validate_withdrawal_amount(value):
+    amount = positive_money(value)
+    require(
+        amount >= MINIMUM_NGN_WITHDRAWAL,
+        "Minimum withdrawal amount is NGN 50.00."
+    )
+    return amount
+
+
 def require(condition, message):
     if not condition:
         raise FinanceError(message)
@@ -55,6 +67,7 @@ def request_withdrawal(*, user, wallet_id, recipient_id, amount, request_id):
     if existing:
         require(existing.wallet_id == wallet.pk and existing.requested_by_id == user.pk and existing.recipient_id == recipient_id and existing.amount == amount, 'Conflicting withdrawal request.')
         return existing, False
+    validate_withdrawal_amount(amount)
     require(wallet.is_active and wallet.withdrawals_enabled, 'Wallet withdrawals are not enabled.')
     recipient = BankRecipient.objects.select_for_update().get(pk=recipient_id, wallet=wallet)
     require(recipient.is_active and recipient.is_verified and recipient.provider == 'PAYSTACK' and bool(recipient.recipient_code), 'Verified Paystack recipient required.')
@@ -147,4 +160,47 @@ def reconcile_verified_transfer(*, withdrawal_id, data):
     row.provider_transfer_code = code
     row.completed_at = timezone.now()
     row.save(update_fields=['status','provider_transfer_code','completed_at','updated_at'])
+    return row
+
+
+@transaction.atomic
+def fail_undispatched_minimum(*, director, withdrawal_id):
+    production_guard()
+    require_director(director)
+
+    row = WithdrawalRequest.objects.select_for_update().get(
+        pk=withdrawal_id
+    )
+
+    require(
+        row.wallet.environment == "LIVE"
+        and row.wallet.currency == "NGN",
+        "LIVE NGN withdrawal required."
+    )
+
+    if row.status == "FAILED":
+        return row
+
+    require(
+        row.status == "APPROVED"
+        and not row.provider_transfer_code,
+        "Only undispatched withdrawals may be restored."
+    )
+
+    require(
+        row.amount < MINIMUM_NGN_WITHDRAWAL,
+        "Withdrawal meets minimum amount."
+    )
+
+    movement(row, "restore", restore_failed_withdrawal)
+
+    row.status = "FAILED"
+    row.failure_reason = "Below minimum withdrawal amount of NGN 50.00."
+    row.completed_at = timezone.now()
+
+    row.save(update_fields=[
+        "status", "failure_reason",
+        "completed_at", "updated_at"
+    ])
+
     return row

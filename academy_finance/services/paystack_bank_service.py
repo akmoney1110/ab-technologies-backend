@@ -9,6 +9,15 @@ from .ledger import FinanceError
 from .withdrawal_core import authorize, production_guard
 
 
+class PaystackOperationError(FinanceError):
+    def __init__(self, http_status, provider_message):
+        self.http_status = http_status
+        self.provider_message = provider_message
+        super().__init__(
+            f"Paystack rejected bank operation (HTTP {http_status})."
+        )
+
+
 def _call(method, path, *, environment, params=None, payload=None):
     if environment not in ('TEST', 'LIVE'):
         raise FinanceError('Invalid environment.')
@@ -23,7 +32,11 @@ def _call(method, path, *, environment, params=None, payload=None):
     except (requests.RequestException, ValueError):
         raise FinanceError('Paystack response unavailable; retry later.') from None
     if not response.ok or not isinstance(result, dict) or result.get('status') is not True:
-        raise FinanceError('Paystack rejected the bank operation.')
+        message = result.get("message", "") if isinstance(result, dict) else ""
+        raise PaystackOperationError(
+            response.status_code,
+            str(message)[:500]
+        )
     return result.get('data')
 
 
