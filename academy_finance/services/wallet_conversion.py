@@ -13,13 +13,13 @@ from .treasury import treasury_report
 SALT = 'fta-usd-ngn-conversion-v1'
 
 def rate():
-    require(getattr(settings, 'ACADEMY_INTERNAL_FX_ENABLED', False) is True, 'Conversion is not available.')
-    try:
-        value = Decimal(str(getattr(settings, 'ACADEMY_INTERNAL_FX_RATE', '0')))
-        require(value.is_finite() and 0 < value <= 100000, 'Invalid conversion rate.')
-        return value
-    except (InvalidOperation, ValueError):
-        raise FinanceError('Invalid conversion rate.')
+    require(
+        getattr(settings, 'ACADEMY_INTERNAL_FX_ENABLED', False) is True,
+        'Conversion is not available.'
+    )
+    from .automatic_exchange_rate import get_exchange_rate
+    return Decimal(get_exchange_rate()['rate'])
+
 
 def source(user, wallet_id):
     wallet = FinanceWallet.objects.get(pk=wallet_id, currency='USD', environment='LIVE', kind__in=('REFERRAL','TEACHER','ACADEMY'), is_active=True)
@@ -29,10 +29,24 @@ def source(user, wallet_id):
 def quote(user, wallet_id, amount):
     wallet = source(user, wallet_id)
     amount = positive_money(amount)
-    r = rate()
+    require(
+        getattr(settings, 'ACADEMY_INTERNAL_FX_ENABLED', False) is True,
+        'Conversion is not available.'
+    )
+    from .automatic_exchange_rate import get_exchange_rate
+    snapshot = get_exchange_rate()
+    r = Decimal(snapshot['rate'])
     target = money((amount*r).quantize(Decimal('.01'), rounding=ROUND_DOWN))
     require(target > 0, 'Conversion amount is too small.')
-    data = dict(user=user.pk, wallet=wallet.pk, usd=str(amount), ngn=str(target), rate=str(r))
+    data = dict(
+        user=user.pk,
+        wallet=wallet.pk,
+        usd=str(amount),
+        ngn=str(target),
+        rate=str(r),
+        rate_source=snapshot['source'],
+        rate_updated_at=snapshot['updated_at'],
+    )
     return dict(**data, token=signing.dumps(data, salt=SALT), expires_in=120)
 
 @transaction.atomic
