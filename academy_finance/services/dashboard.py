@@ -72,6 +72,28 @@ def wallet_details(wallet):
     return data
 
 
+
+def referral_ngn_visible(wallet):
+    """Preserve historical NGN wallet visibility."""
+    return bool(
+        wallet
+        and wallet.kind == "REFERRAL"
+        and wallet.currency == "NGN"
+        and wallet.environment == "LIVE"
+        and (
+            CommissionEarning.objects.filter(
+                wallet=wallet, amount__gt=0
+            ).exists()
+            or LedgerEntry.objects.filter(
+                wallet=wallet, amount__gt=0
+            ).exists()
+            or WithdrawalRequest.objects.filter(
+                wallet=wallet
+            ).exists()
+        )
+    )
+
+
 def referral_dashboard(*, user):
 
     require_active_user(user)
@@ -100,11 +122,7 @@ def referral_dashboard(*, user):
     # Historical credits, not current balance, determine NGN visibility.
     # Immutable LIVE ledger history also protects visibility after reversals.
     ngn = wallets.filter(currency="NGN").first()
-    ngn_unlocked = bool(ngn and (
-        CommissionEarning.objects.filter(wallet=ngn, amount__gt=0).exists()
-        or LedgerEntry.objects.filter(wallet=ngn, amount__gt=0).exists()
-        or WithdrawalRequest.objects.filter(wallet=ngn).exists()
-    ))
+    ngn_unlocked = referral_ngn_visible(ngn)
     visible = [w for w in wallets if w.currency == "USD" or ngn_unlocked]
     visible.sort(key=lambda w: w.currency != "USD")
     return {

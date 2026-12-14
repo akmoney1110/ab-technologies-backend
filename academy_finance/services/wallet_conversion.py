@@ -5,7 +5,7 @@ from django.conf import settings
 from django.core import signing
 from django.db import transaction, connection
 from academy_finance.models import FinanceWallet, LedgerEntry
-from .ledger import positive_money, money, wallet_summary, get_wallet, _post_entries, FinanceError
+from .ledger import positive_money, money, wallet_summary, _post_entries, FinanceError
 from .withdrawal_core import authorize, require, production_guard
 from .financial_control import restriction
 from .treasury import treasury_report
@@ -26,8 +26,47 @@ def source(user, wallet_id):
     authorize(user, wallet)
     return wallet
 
+
+def destination(wallet, *, lock=False):
+    """Conversion requires an existing eligible NGN wallet."""
+    from .dashboard import referral_ngn_visible
+
+    wallets = FinanceWallet.objects.filter(
+        owner=wallet.owner,
+        kind=wallet.kind,
+        currency="NGN",
+        environment="LIVE",
+    )
+
+    if lock:
+        wallets = wallets.select_for_update()
+
+    target = wallets.first()
+
+    require(
+        target is not None,
+        "Currency conversion requires an existing NGN wallet."
+    )
+
+    if wallet.kind == "REFERRAL":
+        require(
+            referral_ngn_visible(target),
+            "Your NGN wallet is not yet available."
+        )
+
+    require(
+        target.is_active
+        and target.withdrawals_enabled
+        and not restriction(target),
+        "NGN wallet unavailable or restricted."
+    )
+
+    return target
+
+
 def quote(user, wallet_id, amount):
     wallet = source(user, wallet_id)
+    destination(wallet)
     amount = positive_money(amount)
     require(
         getattr(settings, 'ACADEMY_INTERNAL_FX_ENABLED', False) is True,
@@ -75,9 +114,7 @@ def convert(user, wallet_id, token, request_id):
     require(Decimal(data['rate'])==rate(), 'Rate changed. Request a new quote.')
     usd, ngn = positive_money(data['usd']), positive_money(data['ngn'])
     require(amount_ok(wallet, usd), 'Insufficient unrestricted USD funds.')
-    target = get_wallet(owner=wallet.owner, kind=wallet.kind, currency='NGN', environment='LIVE')
-    target = FinanceWallet.objects.select_for_update().get(pk=target.pk)
-    require(target.is_active and target.withdrawals_enabled and not restriction(target), 'NGN wallet unavailable or restricted.')
+    target = destination(wallet, lock=True)
     require(getattr(settings, 'ACADEMY_TREASURY_CLEARANCE', False) is True, 'Treasury clearance required.')
     from .usd_clearance import scan_usd
     scan_usd()
