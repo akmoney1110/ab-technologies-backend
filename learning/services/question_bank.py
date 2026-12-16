@@ -108,6 +108,7 @@ class QuestionBankService:
 
         questions = list(
             assessment.questions
+            .filter(is_active=True)
             .prefetch_related("options")
             .order_by("order", "id")
         )

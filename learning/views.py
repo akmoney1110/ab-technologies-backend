@@ -898,6 +898,7 @@ def get_student_assessment(enrollment, assessment_id):
 def get_assessment_questions(assessment):
     return AcademicQuestion.objects.filter(
         assessment=assessment,
+        is_active=True,
     ).order_by("order", "id")
 
 
@@ -930,7 +931,8 @@ def assessment_questions_payload(assessment):
     questions = (
         AcademicQuestion.objects
         .filter(
-            assessment=assessment
+            assessment=assessment,
+            is_active=True,
         )
         .prefetch_related(
             "options"
@@ -3179,7 +3181,249 @@ logger = logging.getLogger(__name__)
 # ============================================================
 # GRADING ENGINE REGISTRY
 # ============================================================
+from learning.internet_fundamentals_grading import grade_internet
+
+from learning.website_exploration_grading import grade_websites
+
+from learning.browser_mastery_grading import grade_browser
+
+from learning.search_research_grading import grade_search
+
+from learning.search_research_grading import grade_search
+
+from learning.url_exploration_grading import grade_url
+
+from learning.domain_dns_grading import grade_domain
+
+from learning.ip_network_grading import grade_ip
+
+from learning.wifi_connectivity_grading import grade_wifi
+
+from learning.mobile_data_connectivity_grading import grade_mobile
+
+from learning.file_transfer_studio_grading import grade_file_transfer
+
+from learning.academy_cloud_studio_grading import grade_academy_cloud
+
+from learning.fta2t2_grading import grade_fta2t2
+
+from learning.fta2t3_grading import grade_fta2t3
+
+from learning.fta3t1_grading import grade_fta3t1
+
+from learning.fta3t2_grading import grade_fta3t2
+
+from learning.fta3t3_grading import grade_fta3t3
+
+from learning.fta4at1_grading import grade_fta4at1
+
+from learning.fta4at2_grading import grade_fta4at2
+
+from learning.fta4at3_grading import grade_fta4at3
+
+from learning.fta4bt1_grading import grade_fta4bt1
+
+from learning.fta4bt2_grading import grade_fta4bt2
+
+from learning.fta4bt3_grading import grade_fta4bt3
+
+from learning.fta4ct1_grading import grade_fta4ct1
+
+from learning.fta4ct2_grading import grade_fta4ct2
+
+from learning.fta4ct3_grading import grade_fta4ct3
+
 LAB_GRADING_ENGINES = {
+    "fta_f4ct3_1": grade_fta4ct3,
+    "fta_f4ct3_2": grade_fta4ct3,
+    "fta_f4ct3_3": grade_fta4ct3,
+    "fta_f4ct3_4": grade_fta4ct3,
+    "fta_f4ct3_5": grade_fta4ct3,
+    "fta_f4ct3_6": grade_fta4ct3,
+    "fta_f4ct3_7": grade_fta4ct3,
+    "fta_f4ct3_8": grade_fta4ct3,
+    "fta_f4ct3_9": grade_fta4ct3,
+    "fta_f4ct3_10": grade_fta4ct3,
+    "fta_f4ct3_11": grade_fta4ct3,
+    "fta_f4ct3_12": grade_fta4ct3,
+
+    "fta_f4ct2_1": grade_fta4ct2,
+    "fta_f4ct2_2": grade_fta4ct2,
+    "fta_f4ct2_3": grade_fta4ct2,
+    "fta_f4ct2_4": grade_fta4ct2,
+    "fta_f4ct2_5": grade_fta4ct2,
+    "fta_f4ct2_6": grade_fta4ct2,
+    "fta_f4ct2_7": grade_fta4ct2,
+    "fta_f4ct2_8": grade_fta4ct2,
+    "fta_f4ct2_9": grade_fta4ct2,
+    "fta_f4ct2_10": grade_fta4ct2,
+    "fta_f4ct2_11": grade_fta4ct2,
+    "fta_f4ct2_12": grade_fta4ct2,
+
+    "fta_f4ct1_1": grade_fta4ct1,
+    "fta_f4ct1_2": grade_fta4ct1,
+    "fta_f4ct1_3": grade_fta4ct1,
+    "fta_f4ct1_4": grade_fta4ct1,
+    "fta_f4ct1_5": grade_fta4ct1,
+    "fta_f4ct1_6": grade_fta4ct1,
+    "fta_f4ct1_7": grade_fta4ct1,
+    "fta_f4ct1_8": grade_fta4ct1,
+    "fta_f4ct1_9": grade_fta4ct1,
+    "fta_f4ct1_10": grade_fta4ct1,
+    "fta_f4ct1_11": grade_fta4ct1,
+    "fta_f4ct1_12": grade_fta4ct1,
+
+    "fta_f4bt3_1": grade_fta4bt3,
+    "fta_f4bt3_2": grade_fta4bt3,
+    "fta_f4bt3_3": grade_fta4bt3,
+    "fta_f4bt3_4": grade_fta4bt3,
+    "fta_f4bt3_5": grade_fta4bt3,
+    "fta_f4bt3_6": grade_fta4bt3,
+    "fta_f4bt3_7": grade_fta4bt3,
+    "fta_f4bt3_8": grade_fta4bt3,
+    "fta_f4bt3_9": grade_fta4bt3,
+    "fta_f4bt3_10": grade_fta4bt3,
+    "fta_f4bt3_11": grade_fta4bt3,
+    "fta_f4bt3_12": grade_fta4bt3,
+
+    "fta_f4bt2_1": grade_fta4bt2,
+    "fta_f4bt2_2": grade_fta4bt2,
+    "fta_f4bt2_3": grade_fta4bt2,
+    "fta_f4bt2_4": grade_fta4bt2,
+    "fta_f4bt2_5": grade_fta4bt2,
+    "fta_f4bt2_6": grade_fta4bt2,
+    "fta_f4bt2_7": grade_fta4bt2,
+    "fta_f4bt2_8": grade_fta4bt2,
+    "fta_f4bt2_9": grade_fta4bt2,
+    "fta_f4bt2_10": grade_fta4bt2,
+    "fta_f4bt2_11": grade_fta4bt2,
+    "fta_f4bt2_12": grade_fta4bt2,
+
+    "fta_f4bt1_1": grade_fta4bt1,
+    "fta_f4bt1_2": grade_fta4bt1,
+    "fta_f4bt1_3": grade_fta4bt1,
+    "fta_f4bt1_4": grade_fta4bt1,
+    "fta_f4bt1_5": grade_fta4bt1,
+    "fta_f4bt1_6": grade_fta4bt1,
+    "fta_f4bt1_7": grade_fta4bt1,
+    "fta_f4bt1_8": grade_fta4bt1,
+    "fta_f4bt1_9": grade_fta4bt1,
+    "fta_f4bt1_10": grade_fta4bt1,
+    "fta_f4bt1_11": grade_fta4bt1,
+    "fta_f4bt1_12": grade_fta4bt1,
+
+    "fta_f4at3_1": grade_fta4at3,
+    "fta_f4at3_2": grade_fta4at3,
+    "fta_f4at3_3": grade_fta4at3,
+    "fta_f4at3_4": grade_fta4at3,
+    "fta_f4at3_5": grade_fta4at3,
+    "fta_f4at3_6": grade_fta4at3,
+    "fta_f4at3_7": grade_fta4at3,
+    "fta_f4at3_8": grade_fta4at3,
+    "fta_f4at3_9": grade_fta4at3,
+    "fta_f4at3_10": grade_fta4at3,
+    "fta_f4at3_11": grade_fta4at3,
+    "fta_f4at3_12": grade_fta4at3,
+
+    "fta_f4at2_1": grade_fta4at2,
+    "fta_f4at2_2": grade_fta4at2,
+    "fta_f4at2_3": grade_fta4at2,
+    "fta_f4at2_4": grade_fta4at2,
+    "fta_f4at2_5": grade_fta4at2,
+    "fta_f4at2_6": grade_fta4at2,
+    "fta_f4at2_7": grade_fta4at2,
+    "fta_f4at2_8": grade_fta4at2,
+    "fta_f4at2_9": grade_fta4at2,
+    "fta_f4at2_10": grade_fta4at2,
+    "fta_f4at2_11": grade_fta4at2,
+    "fta_f4at2_12": grade_fta4at2,
+
+    "fta_f4at1_1": grade_fta4at1,
+    "fta_f4at1_2": grade_fta4at1,
+    "fta_f4at1_3": grade_fta4at1,
+    "fta_f4at1_4": grade_fta4at1,
+    "fta_f4at1_5": grade_fta4at1,
+    "fta_f4at1_6": grade_fta4at1,
+    "fta_f4at1_7": grade_fta4at1,
+    "fta_f4at1_8": grade_fta4at1,
+    "fta_f4at1_9": grade_fta4at1,
+    "fta_f4at1_10": grade_fta4at1,
+    "fta_f4at1_11": grade_fta4at1,
+    "fta_f4at1_12": grade_fta4at1,
+
+    "fta_f3t3_1": grade_fta3t3,
+    "fta_f3t3_2": grade_fta3t3,
+    "fta_f3t3_3": grade_fta3t3,
+    "fta_f3t3_4": grade_fta3t3,
+    "fta_f3t3_5": grade_fta3t3,
+    "fta_f3t3_6": grade_fta3t3,
+    "fta_f3t3_7": grade_fta3t3,
+    "fta_f3t3_8": grade_fta3t3,
+    "fta_f3t3_9": grade_fta3t3,
+    "fta_f3t3_10": grade_fta3t3,
+    "fta_f3t3_11": grade_fta3t3,
+    "fta_f3t3_12": grade_fta3t3,
+
+    "fta_f3t2_1": grade_fta3t2,
+    "fta_f3t2_2": grade_fta3t2,
+    "fta_f3t2_3": grade_fta3t2,
+    "fta_f3t2_4": grade_fta3t2,
+    "fta_f3t2_5": grade_fta3t2,
+    "fta_f3t2_6": grade_fta3t2,
+    "fta_f3t2_7": grade_fta3t2,
+    "fta_f3t2_8": grade_fta3t2,
+    "fta_f3t2_9": grade_fta3t2,
+    "fta_f3t2_10": grade_fta3t2,
+    "fta_f3t2_11": grade_fta3t2,
+    "fta_f3t2_12": grade_fta3t2,
+
+    "fta_f3t1_1": grade_fta3t1,
+    "fta_f3t1_2": grade_fta3t1,
+    "fta_f3t1_3": grade_fta3t1,
+    "fta_f3t1_4": grade_fta3t1,
+    "fta_f3t1_5": grade_fta3t1,
+    "fta_f3t1_6": grade_fta3t1,
+    "fta_f3t1_7": grade_fta3t1,
+    "fta_f3t1_8": grade_fta3t1,
+    "fta_f3t1_9": grade_fta3t1,
+    "fta_f3t1_10": grade_fta3t1,
+    "fta_f3t1_11": grade_fta3t1,
+    "fta_f3t1_12": grade_fta3t1,
+
+    "fta_f2t3_passwords": grade_fta2t3,
+    "fta_f2t3_mfa": grade_fta2t3,
+    "fta_f2t3_phishing": grade_fta2t3,
+    "fta_f2t3_scams": grade_fta2t3,
+    "fta_f2t3_malware": grade_fta2t3,
+    "fta_f2t3_privacy": grade_fta2t3,
+    "fta_f2t3_social": grade_fta2t3,
+    "fta_f2t3_browser": grade_fta2t3,
+    "fta_f2t3_backups": grade_fta2t3,
+    "fta_f2t3_data": grade_fta2t3,
+
+    "fta_f2t2_email": grade_fta2t2,
+    "fta_f2t2_attachments": grade_fta2t2,
+    "fta_f2t2_professional_email": grade_fta2t2,
+    "fta_f2t2_meetings": grade_fta2t2,
+    "fta_f2t2_messaging": grade_fta2t2,
+    "fta_f2t2_collaboration": grade_fta2t2,
+    "fta_f2t2_office": grade_fta2t2,
+    "fta_f2t2_storage": grade_fta2t2,
+    "fta_f2t2_sharing": grade_fta2t2,
+    "fta_f2t2_online_collaboration": grade_fta2t2,
+
+    "academy_cloud_studio": grade_academy_cloud,
+    "file_transfer_studio": grade_file_transfer,
+    "mobile_data_connectivity": grade_mobile,
+    "wifi_connectivity": grade_wifi,
+    "ip_network": grade_ip,
+    "domain_dns": grade_domain,
+    "url_exploration": grade_url,
+    "search_research": grade_search,
+    "search_research": grade_search,
+    "browser_mastery": grade_browser,
+    "website_exploration": grade_websites,
+    "internet_fundamentals": grade_internet,
     "computer_discovery":
         grade_computer_discovery,
 
@@ -15810,18 +16054,36 @@ class TeacherAssessmentGradeAPIView(APIView):
         unanswered questions.
         """
 
-        questions = list(
-            AcademicQuestion.objects
-            .filter(
-                assessment_id=(
-                    attempt.assessment_id
-                ),
-            )
-            .order_by(
-                "order",
-                "pk",
-            )
+        assignments = list(
+            attempt.assigned_questions
+            .select_related("question")
+            .order_by("order", "pk")
         )
+
+        if assignments:
+            questions = [
+                assignment.question
+                for assignment in assignments
+            ]
+
+            frozen_points = {
+                assignment.question_id:
+                    assignment.maximum_points
+                for assignment in assignments
+            }
+        else:
+            questions = list(
+                AcademicQuestion.objects
+                .filter(
+                    assessment_id=attempt.assessment_id,
+                )
+                .order_by("order", "pk")
+            )
+
+            frozen_points = {
+                question.pk: question.points
+                for question in questions
+            }
 
         if not questions:
 
@@ -15904,7 +16166,7 @@ class TeacherAssessmentGradeAPIView(APIView):
 
         configured_maximum = sum(
             (
-                Decimal(str(question.points))
+                Decimal(str(frozen_points[question.pk]))
                 for question in questions
             ),
             cls.ZERO,
@@ -15927,7 +16189,7 @@ class TeacherAssessmentGradeAPIView(APIView):
 
         for question in questions:
 
-            if question.points <= 0:
+            if frozen_points[question.pk] <= 0:
 
                 raise DjangoValidationError(
                     f"Question {question.pk} has "

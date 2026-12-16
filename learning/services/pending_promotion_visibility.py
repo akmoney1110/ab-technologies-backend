@@ -134,6 +134,7 @@ def pending_promotions(*, user, organization):
                 promotion.form_result.overall_score
             ),
             "application_id": app.pk if app else None,
+            "application_reference": str(app.reference) if app else None,
             "application_status": (
                 app.status if app else "NOT_STARTED"
             ),

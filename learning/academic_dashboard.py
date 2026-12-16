@@ -89,7 +89,7 @@ def examination_action(enrollment, assessment, finalized=False, eligible=False, 
         start = True
     elif remaining == 0:
         state, detail = "ATTEMPT_LIMIT_REACHED", "No attempts remain."
-    elif eligible and assessment.questions.exists():
+    elif eligible and assessment.questions.filter(is_active=True).exists():
         state, detail, start = "AVAILABLE", "Ready to start.", True
     elif eligible:
         state, detail = "NOT_CONFIGURED", "Questions have not been configured."

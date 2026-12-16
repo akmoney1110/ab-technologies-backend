@@ -44,13 +44,101 @@ def apply_for_promotion(*, user, organization, level, curriculum, learning_mode)
         raise ValidationError("Admission closed.")
     if AcademicEnrollment.objects.filter(student=user, organization=organization, level=level).exists():
         raise ValidationError("Existing enrollment requires review.")
-    app = AdmissionApplication.objects.select_for_update().filter(applicant=user, organization=organization, level=level).exclude(status__in=["CANCELLED","ENROLLED"]).first()
+    # FTA_PROMOTION_SUPERSEDE_FAILED_APPLICATION_V1
+    applications = list(
+        AdmissionApplication.objects.select_for_update()
+        .filter(
+            applicant=user,
+            organization=organization,
+            level=level,
+        )
+        .exclude(status__in=["CANCELLED", "ENROLLED"])
+        .order_by("pk")
+    )
+
+    if len(applications) > 1:
+        raise ValidationError(
+            "Multiple active applications require Academy review."
+        )
+
+    app = applications[0] if applications else None
+
     if app:
-        if app.entrance_required or app.free_enrollment or app.curriculum_id != curriculum.pk or app.learning_mode != learning_mode:
-            raise ValidationError("Conflicting application requires review.")
-        return app
-    from .admission_eligibility import enforce_new_application
-    enforce_new_application(user, organization, level)
+        # A legitimately earned internal promotion supersedes
+        # an earlier unpaid failed entrance application.
+        if (
+            app.status == "EXAM_FAILED"
+            and app.entrance_required
+            and not app.free_enrollment
+            and app.enrollment_id is None
+            and app.curriculum_id == curriculum.pk
+        ):
+            from learning.admission_billing_models import (
+                AcademyInvoice,
+                AcademyPaymentTransaction,
+            )
+            from academy_finance.models import TuitionWaiver
+
+            # Never automatically supersede an application
+            # with financial records or a tuition waiver.
+            if (
+                AcademyInvoice.objects.filter(
+                    application=app
+                ).exists()
+                or AcademyPaymentTransaction.objects.filter(
+                    invoice__application=app
+                ).exists()
+                or TuitionWaiver.objects.filter(
+                    academic_application=app
+                ).exists()
+            ):
+                raise ValidationError(
+                    "Previous application has financial records "
+                    "and requires Academy review."
+                )
+
+            previous_status = app.status
+
+            app.status = "CANCELLED"
+            app.save(update_fields=["status", "updated_at"])
+
+            AdmissionStatusHistory.objects.create(
+                application=app,
+                previous_status=previous_status,
+                new_status="CANCELLED",
+                reason=(
+                    f"Superseded by earned internal promotion {p.pk}. "
+                    "Previous entrance examination records preserved."
+                ),
+            )
+
+            app = None
+
+        else:
+            if (
+                app.entrance_required
+                or app.free_enrollment
+                or app.enrollment_id is not None
+                or app.curriculum_id != curriculum.pk
+                or app.status not in ("QUALIFIED", "PAYMENT_REQUIRED")
+            ):
+                raise ValidationError(
+                    "Conflicting application requires review."
+                )
+
+            # Existing valid promotion applications are resumed.
+            # Learning mode changes remain controlled by
+            # the official tuition configuration service.
+            return app
+    # FTA_EARNED_PROMOTION_ELIGIBILITY_V2
+    # Internal promotion eligibility has already been verified
+    # by eligible_progression() inside this atomic transaction.
+    #
+    # Historical failed entrance examinations restrict ordinary
+    # admission, not academically earned internal promotions.
+    #
+    # Preserve all historical entrance examination records.
+    # Never bypass promotion, enrollment or financial safeguards.
     app = AdmissionApplication.objects.create(applicant=user, organization=organization, academic_year=get_current_academic_year(organization), level=level, curriculum=curriculum, learning_mode=learning_mode, status="QUALIFIED", entrance_required=False, free_enrollment=False, passing_score=policy.passing_score)
     AdmissionStatusHistory.objects.create(application=app,new_status="QUALIFIED",reason=f"Internal promotion {p.pk}")
     return app

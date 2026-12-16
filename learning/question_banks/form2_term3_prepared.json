@@ -1,0 +1,3872 @@
+{
+  "99": {
+    "assessment_id": 99,
+    "lesson_id": 89,
+    "lesson_title": "Passwords",
+    "description": "Strong unique passwords and password managers help secure accounts.",
+    "lesson_sections": [
+      {
+        "title": "Learning objectives",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-89-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Create long unique passwords and manage them securely."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Why passwords matter",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-89-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "A password is a secret used to prove knowledge of an account credential. Reusing it means a breach at one service can expose another account."
+            },
+            {
+              "type": "image",
+              "text": "",
+              "alignment": "center",
+              "alt": "Why passwords matter",
+              "caption": "Illustrative training mockup",
+              "size": "large",
+              "layout": "top",
+              "url": "/media/academic/lesson_documents/form2-term3-89-v1/1da1f78ab4e12168-workspace.jpg"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Length and uniqueness",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-89-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Use a password manager to generate long random passwords, or a long passphrase made from unrelated words. Avoid names, birthdays and predictable substitutions. Never reuse examples from a textbook."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Password managers",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-89-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "A manager stores credentials in an encrypted vault and can generate and autofill unique passwords. Protect the vault with a strong master password and MFA; keep recovery information safe."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Account recovery",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-89-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Use the official recovery page and verify your recovery email. Change a password promptly if it is exposed, rather than changing it on an arbitrary schedule."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Recognising unsafe requests",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-89-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Never send passwords in messages or enter them on unexpected links. Open the known service independently. A teacher or support agent should not need your password."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Safe workflow",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-89-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Follow the sequence shown below."
+            },
+            {
+              "type": "image",
+              "text": "",
+              "alignment": "center",
+              "alt": "Safe workflow",
+              "caption": "Recommended safety workflow",
+              "size": "large",
+              "layout": "top",
+              "url": "/media/academic/lesson_documents/form2-term3-89-v1/b0abef52975997fd-workflow.png"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Guided practical",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-89-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "1. Generate a fictional password in a trusted manager without saving a real account.\n2. Compare two fictional accounts using unique versus reused credentials.\n3. Locate recovery settings without changing them.\nUse fictional information only; do not expose real credentials or personal records."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Knowledge check",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-89-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "1. Why avoid reuse?\n2. What protects a vault?\n3. When should an exposed password be changed?"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Suggested answers",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-89-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "1. One exposed password could unlock several accounts.\n2. A strong master password, MFA and safe recovery.\n3. Immediately through the official service."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Lesson guide and practice",
+        "section_type": "TEXT",
+        "content": "Passwords\n\nStrong unique passwords and password managers help secure accounts.\n\nLearning goals: Create a passphrase; Recognize password reuse risks.\n\nGuided practice: Create a passphrase. Demonstrate the skill in a safe, simulated environment.\n\nIndependent activity: Recognize password reuse risks. Explain your decisions and reflect on what you learned.\n\nReview: Define the main concept in your own words and give a practical everyday example.",
+        "configuration": {}
+      }
+    ],
+    "questions": [
+      {
+        "question": "Which password practice is strongest?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "Use only your first name",
+            "is_correct": false
+          },
+          {
+            "text": "Share passwords in group chats",
+            "is_correct": false
+          },
+          {
+            "text": "Reuse one short password everywhere",
+            "is_correct": false
+          },
+          {
+            "text": "Use unique long passwords for different accounts",
+            "is_correct": true
+          }
+        ],
+        "explanation": "Correct answer: Use unique long passwords for different accounts."
+      },
+      {
+        "question": "Why use a password manager?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "Generate and securely store unique passwords",
+            "is_correct": true
+          },
+          {
+            "text": "Publish passwords online",
+            "is_correct": false
+          },
+          {
+            "text": "Guarantee no account can be hacked",
+            "is_correct": false
+          },
+          {
+            "text": "Disable account recovery",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Correct answer: Generate and securely store unique passwords."
+      },
+      {
+        "question": "What should you do if a password is exposed?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "Post it publicly",
+            "is_correct": false
+          },
+          {
+            "text": "Keep using it forever",
+            "is_correct": false
+          },
+          {
+            "text": "Ignore unusual sign-ins",
+            "is_correct": false
+          },
+          {
+            "text": "Change it promptly and review account security",
+            "is_correct": true
+          }
+        ],
+        "explanation": "Correct answer: Change it promptly and review account security."
+      },
+      {
+        "question": "Which password is generally stronger?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "A long unique passphrase made of unrelated words",
+            "is_correct": true
+          },
+          {
+            "text": "12345678",
+            "is_correct": false
+          },
+          {
+            "text": "password2026",
+            "is_correct": false
+          },
+          {
+            "text": "The student first name",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Correct answer: A long unique passphrase made of unrelated words."
+      },
+      {
+        "question": "Why should passwords not be reused across services?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "A breach of one service can expose other accounts",
+            "is_correct": true
+          },
+          {
+            "text": "It makes typing slower",
+            "is_correct": false
+          },
+          {
+            "text": "Reused passwords are always encrypted twice",
+            "is_correct": false
+          },
+          {
+            "text": "Websites cannot accept unique passwords",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Correct answer: A breach of one service can expose other accounts."
+      },
+      {
+        "question": "What does a password manager help with?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "Generating and storing unique passwords securely",
+            "is_correct": true
+          },
+          {
+            "text": "Preventing every phishing attempt",
+            "is_correct": false
+          },
+          {
+            "text": "Guaranteeing every website is legitimate",
+            "is_correct": false
+          },
+          {
+            "text": "Removing the need for account recovery",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Correct answer: Generating and storing unique passwords securely."
+      },
+      {
+        "question": "What should you do if a password appears in a known breach?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "Change it and secure affected accounts",
+            "is_correct": true
+          },
+          {
+            "text": "Send it to an unknown support agent",
+            "is_correct": false
+          },
+          {
+            "text": "Keep using it until next year",
+            "is_correct": false
+          },
+          {
+            "text": "Post it to ask friends for help",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Correct answer: Change it and secure affected accounts."
+      },
+      {
+        "question": "Why is a long passphrase often effective?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "All passphrases are impossible to crack",
+            "is_correct": false
+          },
+          {
+            "text": "Length and unpredictability make guessing harder",
+            "is_correct": true
+          },
+          {
+            "text": "It eliminates the need for account security",
+            "is_correct": false
+          },
+          {
+            "text": "Spaces make passwords publicly visible",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Correct answer: Length and unpredictability make guessing harder."
+      }
+    ]
+  },
+  "100": {
+    "assessment_id": 100,
+    "lesson_id": 90,
+    "lesson_title": "Two-factor authentication",
+    "description": "Two-factor authentication adds a second verification factor beyond a password.",
+    "lesson_sections": [
+      {
+        "title": "Learning objectives",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-90-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Distinguish authentication factors and use safe recovery methods."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Authentication factors",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-90-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Knowledge is something you know, possession is something you have, and inherence is something you are. Two-factor authentication uses two distinct categories; two passwords are not two factors."
+            },
+            {
+              "type": "image",
+              "text": "",
+              "alignment": "center",
+              "alt": "Authentication factors",
+              "caption": "Illustrative training mockup",
+              "size": "large",
+              "layout": "top",
+              "url": "/media/academic/lesson_documents/form2-term3-90-v1/db0d596f355131e5-workspace.jpg"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Authenticator apps",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-90-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "A registered app can generate short-lived codes. Enter a code only in the genuine sign-in flow you initiated. Codes shown in illustrations are fictional."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Security keys and passkeys",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-90-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Compatible security keys and passkeys use cryptographic credentials tied to the service and can resist phishing. Availability and recovery vary by service."
+            }
+          ]
+        }
+      },
+      {
+        "title": "SMS and approval prompts",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-90-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "SMS is better than password-only access in many cases but can be vulnerable to number takeover. Never approve an unexpected sign-in prompt."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Recovery",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-90-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Store recovery codes privately, separately from the device. Add a supported backup method before losing access. If a phone is lost, use official recovery and revoke the old device."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Safe workflow",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-90-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Follow the sequence shown below."
+            },
+            {
+              "type": "image",
+              "text": "",
+              "alignment": "center",
+              "alt": "Safe workflow",
+              "caption": "Recommended safety workflow",
+              "size": "large",
+              "layout": "top",
+              "url": "/media/academic/lesson_documents/form2-term3-90-v1/50d8f37bb0f5ee9d-workflow.png"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Guided practical",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-90-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "1. Identify the two factors in a fictional sign-in.\n2. Locate MFA settings in a demo account.\n3. Describe how to recover access without sharing a code.\nUse fictional information only; do not expose real credentials or personal records."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Knowledge check",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-90-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "1. Are two passwords 2FA?\n2. Should you approve an unexpected prompt?\n3. Where should recovery codes be kept?"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Suggested answers",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-90-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "1. No, both are knowledge factors.\n2. No; deny it and review account security.\n3. In a secure private location separate from the device."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Lesson guide and practice",
+        "section_type": "TEXT",
+        "content": "Two-factor authentication\n\nTwo-factor authentication adds a second verification factor beyond a password.\n\nLearning goals: Identify authentication factors; Practice a simulated verification.\n\nGuided practice: Identify authentication factors. Demonstrate the skill in a safe, simulated environment.\n\nIndependent activity: Practice a simulated verification. Explain your decisions and reflect on what you learned.\n\nReview: Define the main concept in your own words and give a practical everyday example.",
+        "configuration": {}
+      }
+    ],
+    "questions": [
+      {
+        "question": "What does two-factor authentication add?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "A faster Wi-Fi connection",
+            "is_correct": false
+          },
+          {
+            "text": "A second verification factor beyond the password",
+            "is_correct": true
+          },
+          {
+            "text": "A second username only",
+            "is_correct": false
+          },
+          {
+            "text": "A public profile picture",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Correct answer: A second verification factor beyond the password."
+      },
+      {
+        "question": "Which is an example of an authentication factor?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "The website's background color",
+            "is_correct": false
+          },
+          {
+            "text": "A code from an authenticator app",
+            "is_correct": true
+          },
+          {
+            "text": "A file extension",
+            "is_correct": false
+          },
+          {
+            "text": "Your screen resolution",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Correct answer: A code from an authenticator app."
+      },
+      {
+        "question": "How should you handle an unexpected login approval prompt?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "Disable alerts permanently",
+            "is_correct": false
+          },
+          {
+            "text": "Share the verification code",
+            "is_correct": false
+          },
+          {
+            "text": "Deny it and investigate the account",
+            "is_correct": true
+          },
+          {
+            "text": "Approve it immediately",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Correct answer: Deny it and investigate the account."
+      },
+      {
+        "question": "What does two-factor authentication add to a password?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "A faster Internet connection",
+            "is_correct": false
+          },
+          {
+            "text": "A second verification factor",
+            "is_correct": true
+          },
+          {
+            "text": "A second username",
+            "is_correct": false
+          },
+          {
+            "text": "A longer email address",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Correct answer: A second verification factor."
+      },
+      {
+        "question": "Which is an example of a possession factor?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "A date of birth",
+            "is_correct": false
+          },
+          {
+            "text": "A hardware security key",
+            "is_correct": true
+          },
+          {
+            "text": "A favorite color",
+            "is_correct": false
+          },
+          {
+            "text": "A public username",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Correct answer: A hardware security key."
+      },
+      {
+        "question": "Why should backup authentication codes be stored securely?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "They may allow account access if the main factor is unavailable",
+            "is_correct": true
+          },
+          {
+            "text": "They increase mobile data speed",
+            "is_correct": false
+          },
+          {
+            "text": "They are needed to open all websites",
+            "is_correct": false
+          },
+          {
+            "text": "They are public classroom identifiers",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Correct answer: They may allow account access if the main factor is unavailable."
+      },
+      {
+        "question": "A login approval appears that you did not initiate. What should you do?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "Share the code in a group chat",
+            "is_correct": false
+          },
+          {
+            "text": "Approve it to stop notifications",
+            "is_correct": false
+          },
+          {
+            "text": "Reject it and investigate account security",
+            "is_correct": true
+          },
+          {
+            "text": "Disable all security alerts",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Correct answer: Reject it and investigate account security."
+      },
+      {
+        "question": "Which authentication method is generally more phishing-resistant?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "A reused password alone",
+            "is_correct": false
+          },
+          {
+            "text": "An SMS code read aloud to a stranger",
+            "is_correct": false
+          },
+          {
+            "text": "A recovery code posted online",
+            "is_correct": false
+          },
+          {
+            "text": "A correctly configured FIDO2 security key",
+            "is_correct": true
+          }
+        ],
+        "explanation": "Correct answer: A correctly configured FIDO2 security key."
+      }
+    ]
+  },
+  "101": {
+    "assessment_id": 101,
+    "lesson_id": 91,
+    "lesson_title": "Phishing",
+    "description": "Phishing uses deceptive messages to obtain information or prompt unsafe actions.",
+    "lesson_sections": [
+      {
+        "title": "Learning objectives",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-91-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Recognise deceptive messages and respond safely."
+            }
+          ]
+        }
+      },
+      {
+        "title": "What phishing is",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-91-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Phishing uses deceptive communications to trick people into revealing information or taking unsafe actions. It can arrive by email, text, QR code or chat."
+            },
+            {
+              "type": "image",
+              "text": "",
+              "alignment": "center",
+              "alt": "What phishing is",
+              "caption": "Illustrative training mockup",
+              "size": "large",
+              "layout": "top",
+              "url": "/media/academic/lesson_documents/form2-term3-91-v1/eabe08f0941a4c3b-workspace.jpg"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Warning signs",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-91-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Look for unexpected requests, pressure, mismatched sender addresses and unusual attachments. Good spelling and familiar logos do not prove authenticity."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Check independently",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-91-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Do not use the link or phone number supplied in a suspicious message. Open the official app or a known address and check whether the request is genuine."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Reporting",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-91-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Use the report phishing function and inform the appropriate school or workplace contact. Do not forward a suspicious attachment to classmates."
+            }
+          ]
+        }
+      },
+      {
+        "title": "If you already acted",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-91-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Stop interacting. If credentials were entered, change them through the official service from a trusted device, revoke suspicious sessions and notify support. Contact your bank promptly if money is involved."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Safe workflow",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-91-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Follow the sequence shown below."
+            },
+            {
+              "type": "image",
+              "text": "",
+              "alignment": "center",
+              "alt": "Safe workflow",
+              "caption": "Recommended safety workflow",
+              "size": "large",
+              "layout": "top",
+              "url": "/media/academic/lesson_documents/form2-term3-91-v1/189dd75f3aa1c61c-workflow.png"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Guided practical",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-91-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "1. Inspect a fictional suspicious inbox screenshot.\n2. Identify three warning signs without opening links.\n3. Explain how to report the message and verify independently.\nUse fictional information only; do not expose real credentials or personal records."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Knowledge check",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-91-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "1. Does a familiar logo prove authenticity?\n2. How should a request be verified?\n3. What if credentials were entered?"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Suggested answers",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-91-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "1. No; logos can be copied.\n2. Through an independently known official channel.\n3. Change them securely, review sessions and notify support."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Lesson guide and practice",
+        "section_type": "TEXT",
+        "content": "Phishing\n\nPhishing uses deceptive messages to obtain information or prompt unsafe actions.\n\nLearning goals: Spot suspicious links; Verify message senders.\n\nGuided practice: Spot suspicious links. Demonstrate the skill in a safe, simulated environment.\n\nIndependent activity: Verify message senders. Explain your decisions and reflect on what you learned.\n\nReview: Define the main concept in your own words and give a practical everyday example.",
+        "configuration": {}
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is phishing?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "Deceptive communication designed to steal information or access",
+            "is_correct": true
+          },
+          {
+            "text": "A cloud storage feature",
+            "is_correct": false
+          },
+          {
+            "text": "A file compression method",
+            "is_correct": false
+          },
+          {
+            "text": "A routine software update",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Correct answer: Deceptive communication designed to steal information or access."
+      },
+      {
+        "question": "Which is a common phishing warning sign?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "Urgent request for credentials via an unfamiliar link",
+            "is_correct": true
+          },
+          {
+            "text": "An expected internal calendar reminder",
+            "is_correct": false
+          },
+          {
+            "text": "A verified offline document",
+            "is_correct": false
+          },
+          {
+            "text": "A known address typed manually",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Correct answer: Urgent request for credentials via an unfamiliar link."
+      },
+      {
+        "question": "What should you do with a suspicious login link?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "Ignore the domain name",
+            "is_correct": false
+          },
+          {
+            "text": "Enter your password quickly",
+            "is_correct": false
+          },
+          {
+            "text": "Forward the link to everyone",
+            "is_correct": false
+          },
+          {
+            "text": "Navigate independently to the known official service",
+            "is_correct": true
+          }
+        ],
+        "explanation": "Correct answer: Navigate independently to the known official service."
+      },
+      {
+        "question": "An email claims your account closes in 10 minutes unless you click a link. What is safest?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "Open the service through its known official address and verify",
+            "is_correct": true
+          },
+          {
+            "text": "Forward the link to everyone",
+            "is_correct": false
+          },
+          {
+            "text": "Reply with your password",
+            "is_correct": false
+          },
+          {
+            "text": "Click immediately because of the deadline",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Correct answer: Open the service through its known official address and verify."
+      },
+      {
+        "question": "What is spear phishing?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "A Wi-Fi encryption standard",
+            "is_correct": false
+          },
+          {
+            "text": "A type of file compression",
+            "is_correct": false
+          },
+          {
+            "text": "A targeted phishing attempt tailored to a person or group",
+            "is_correct": true
+          },
+          {
+            "text": "A browser update",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Correct answer: A targeted phishing attempt tailored to a person or group."
+      },
+      {
+        "question": "Why can a sender display name be misleading?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "Attackers can imitate names while using different addresses",
+            "is_correct": true
+          },
+          {
+            "text": "Email cannot be forged",
+            "is_correct": false
+          },
+          {
+            "text": "A familiar name guarantees authenticity",
+            "is_correct": false
+          },
+          {
+            "text": "Display names are always government verified",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Correct answer: Attackers can imitate names while using different addresses."
+      },
+      {
+        "question": "A school administrator asks for your login code by email. What should you do?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "Post the code in the class group",
+            "is_correct": false
+          },
+          {
+            "text": "Send the code because the title sounds official",
+            "is_correct": false
+          },
+          {
+            "text": "Disable two-factor authentication",
+            "is_correct": false
+          },
+          {
+            "text": "Do not share it; verify the request independently",
+            "is_correct": true
+          }
+        ],
+        "explanation": "Correct answer: Do not share it; verify the request independently."
+      },
+      {
+        "question": "What is a common phishing goal?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "Teaching safe file organization",
+            "is_correct": false
+          },
+          {
+            "text": "Tricking someone into revealing credentials or opening malicious content",
+            "is_correct": true
+          },
+          {
+            "text": "Repairing damaged keyboards",
+            "is_correct": false
+          },
+          {
+            "text": "Improving browser performance",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Correct answer: Tricking someone into revealing credentials or opening malicious content."
+      }
+    ]
+  },
+  "102": {
+    "assessment_id": 102,
+    "lesson_id": 92,
+    "lesson_title": "Scams",
+    "description": "Online scams use false promises, urgency or impersonation to deceive victims.",
+    "lesson_sections": [
+      {
+        "title": "Learning objectives",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-92-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Identify common fraud patterns and safe reporting actions."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Fraud patterns",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-92-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Scams may involve fake prizes, job offers, investments, shopping listings or impersonation. Their common purpose is to obtain money, access or information."
+            },
+            {
+              "type": "image",
+              "text": "",
+              "alignment": "center",
+              "alt": "Fraud patterns",
+              "caption": "Illustrative training mockup",
+              "size": "large",
+              "layout": "top",
+              "url": "/media/academic/lesson_documents/form2-term3-92-v1/f99a08c150c905af-workspace.jpg"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Pressure and promises",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-92-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Guaranteed profits, upfront fees and demands for secrecy are warning signs. A deadline is not a reason to skip verification."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Payment safety",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-92-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Verify the recipient and offer through independent sources. Never disclose a banking PIN or one-time code to a caller. Avoid sending money to claim a supposed prize."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Evidence and reporting",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-92-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Keep relevant messages, receipts and transaction references safely. Report to the platform and appropriate authorities; contact the payment provider quickly if funds were sent."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Recovery scams",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-92-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "People claiming they can recover stolen funds for an upfront fee may be running another scam. Use established official support channels."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Safe workflow",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-92-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Follow the sequence shown below."
+            },
+            {
+              "type": "image",
+              "text": "",
+              "alignment": "center",
+              "alt": "Safe workflow",
+              "caption": "Recommended safety workflow",
+              "size": "large",
+              "layout": "top",
+              "url": "/media/academic/lesson_documents/form2-term3-92-v1/eb0f85f3c34a91c6-workflow.png"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Guided practical",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-92-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "1. Review a fictional prize alert.\n2. List the warning signs and a safe response.\n3. Create a reporting checklist without contacting the sender.\nUse fictional information only; do not expose real credentials or personal records."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Knowledge check",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-92-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "1. Why question guaranteed profits?\n2. Should you pay to claim an unexpected prize?\n3. Who should be contacted after a fraudulent transfer?"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Suggested answers",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-92-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "1. They may be false promises used to induce payment.\n2. No; verify independently first.\n3. The payment provider promptly and relevant reporting channels."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Lesson guide and practice",
+        "section_type": "TEXT",
+        "content": "Scams\n\nOnline scams use false promises, urgency or impersonation to deceive victims.\n\nLearning goals: Recognize warning signs; Report suspicious offers.\n\nGuided practice: Recognize warning signs. Demonstrate the skill in a safe, simulated environment.\n\nIndependent activity: Report suspicious offers. Explain your decisions and reflect on what you learned.\n\nReview: Define the main concept in your own words and give a practical everyday example.",
+        "configuration": {}
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is an online scam?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "A standard browser bookmark",
+            "is_correct": false
+          },
+          {
+            "text": "A network cable",
+            "is_correct": false
+          },
+          {
+            "text": "A cloud file type",
+            "is_correct": false
+          },
+          {
+            "text": "A deceptive scheme to obtain money, data or access",
+            "is_correct": true
+          }
+        ],
+        "explanation": "Correct answer: A deceptive scheme to obtain money, data or access."
+      },
+      {
+        "question": "Which is a strong warning sign of a scam?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "No request for payment",
+            "is_correct": false
+          },
+          {
+            "text": "Guaranteed high returns with pressure to pay immediately",
+            "is_correct": true
+          },
+          {
+            "text": "Clear written terms and independent verification",
+            "is_correct": false
+          },
+          {
+            "text": "A familiar official support channel",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Correct answer: Guaranteed high returns with pressure to pay immediately."
+      },
+      {
+        "question": "What should you do before sending money to an unfamiliar seller?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "Share your bank PIN",
+            "is_correct": false
+          },
+          {
+            "text": "Ignore payment protection",
+            "is_correct": false
+          },
+          {
+            "text": "Rely only on a screenshot",
+            "is_correct": false
+          },
+          {
+            "text": "Verify identity, terms and trustworthy independent reviews",
+            "is_correct": true
+          }
+        ],
+        "explanation": "Correct answer: Verify identity, terms and trustworthy independent reviews."
+      },
+      {
+        "question": "A stranger promises guaranteed returns if you pay a registration fee immediately. What is a warning sign?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "A secure and verified payment process",
+            "is_correct": false
+          },
+          {
+            "text": "Guaranteed profits combined with urgency",
+            "is_correct": true
+          },
+          {
+            "text": "A written refund policy from a verified provider",
+            "is_correct": false
+          },
+          {
+            "text": "A clear independent business registration",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Correct answer: Guaranteed profits combined with urgency."
+      },
+      {
+        "question": "A seller asks you to pay outside a marketplace to avoid its protection system. What is safest?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "Send money immediately",
+            "is_correct": false
+          },
+          {
+            "text": "Keep payment within verified protected channels",
+            "is_correct": true
+          },
+          {
+            "text": "Ignore seller identity checks",
+            "is_correct": false
+          },
+          {
+            "text": "Share your bank PIN",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Correct answer: Keep payment within verified protected channels."
+      },
+      {
+        "question": "What is an impersonation scam?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "A normal software update",
+            "is_correct": false
+          },
+          {
+            "text": "Someone pretending to be a trusted person or organization to deceive you",
+            "is_correct": true
+          },
+          {
+            "text": "An approved school examination",
+            "is_correct": false
+          },
+          {
+            "text": "A file backup process",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Correct answer: Someone pretending to be a trusted person or organization to deceive you."
+      },
+      {
+        "question": "What should you do if you suspect a payment scam?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "Give the scammer your account password",
+            "is_correct": false
+          },
+          {
+            "text": "Stop contact, preserve evidence and contact the payment provider promptly",
+            "is_correct": true
+          },
+          {
+            "text": "Send additional money to recover the first payment",
+            "is_correct": false
+          },
+          {
+            "text": "Delete all transaction records",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Correct answer: Stop contact, preserve evidence and contact the payment provider promptly."
+      },
+      {
+        "question": "Why should unexpected prize messages be treated cautiously?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "They automatically prove your identity",
+            "is_correct": false
+          },
+          {
+            "text": "Every prize message is genuine",
+            "is_correct": false
+          },
+          {
+            "text": "Prizes always require a bank PIN",
+            "is_correct": false
+          },
+          {
+            "text": "They may request fees or personal information to steal from you",
+            "is_correct": true
+          }
+        ],
+        "explanation": "Correct answer: They may request fees or personal information to steal from you."
+      }
+    ]
+  },
+  "103": {
+    "assessment_id": 103,
+    "lesson_id": 93,
+    "lesson_title": "Malware",
+    "description": "Malware is malicious software that can steal information or disrupt devices.",
+    "lesson_sections": [
+      {
+        "title": "Learning objectives",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-93-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Recognise malware risks and protect devices."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Malicious software",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-93-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Malware is software designed to harm systems or misuse data. Examples include ransomware, spyware and trojans; a virus is one particular type."
+            },
+            {
+              "type": "image",
+              "text": "",
+              "alignment": "center",
+              "alt": "Malicious software",
+              "caption": "Illustrative training mockup",
+              "size": "large",
+              "layout": "top",
+              "url": "/media/academic/lesson_documents/form2-term3-93-v1/fb8fb8da43ce108c-workspace.jpg"
+            }
+          ]
+        }
+      },
+      {
+        "title": "How exposure happens",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-93-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Unsafe downloads, malicious attachments, unpatched software and untrusted apps can introduce malware. Obtain software from trusted sources."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Prevention",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-93-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Enable automatic security updates and reputable built-in or approved protection. Use standard user permissions and keep backups separate."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Warning signs",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-93-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Unexpected pop-ups, unexplained changes or unusual activity can warrant investigation but do not prove infection. A clean scan is not a guarantee."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Responding safely",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-93-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "If compromise is suspected, disconnect the affected device from networks when appropriate and notify support. Avoid entering passwords on it. Use trusted recovery procedures and verified backups."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Safe workflow",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-93-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Follow the sequence shown below."
+            },
+            {
+              "type": "image",
+              "text": "",
+              "alignment": "center",
+              "alt": "Safe workflow",
+              "caption": "Recommended safety workflow",
+              "size": "large",
+              "layout": "top",
+              "url": "/media/academic/lesson_documents/form2-term3-93-v1/4c8e1fa3eea54478-workflow.png"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Guided practical",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-93-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "1. Locate the security status in a device settings screen.\n2. Check update status without installing unknown tools.\n3. Describe the response to a suspected infection.\nUse fictional information only; do not expose real credentials or personal records."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Knowledge check",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-93-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "1. Is all malware a virus?\n2. Does a clean scan guarantee safety?\n3. What should you do on suspected compromise?"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Suggested answers",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-93-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "1. No, viruses are one type.\n2. No.\n3. Limit network exposure and seek trusted support."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Lesson guide and practice",
+        "section_type": "TEXT",
+        "content": "Malware\n\nMalware is malicious software that can steal information or disrupt devices.\n\nLearning goals: Identify malware types; Practice safe update habits.\n\nGuided practice: Identify malware types. Demonstrate the skill in a safe, simulated environment.\n\nIndependent activity: Practice safe update habits. Explain your decisions and reflect on what you learned.\n\nReview: Define the main concept in your own words and give a practical everyday example.",
+        "configuration": {}
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is malware?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "A video meeting feature",
+            "is_correct": false
+          },
+          {
+            "text": "A Wi-Fi standard",
+            "is_correct": false
+          },
+          {
+            "text": "Software designed to harm, disrupt or compromise systems",
+            "is_correct": true
+          },
+          {
+            "text": "Any document with a long filename",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Correct answer: Software designed to harm, disrupt or compromise systems."
+      },
+      {
+        "question": "Which habit helps reduce malware risk?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "Run unknown attachments",
+            "is_correct": false
+          },
+          {
+            "text": "Ignore security warnings",
+            "is_correct": false
+          },
+          {
+            "text": "Disable updates indefinitely",
+            "is_correct": false
+          },
+          {
+            "text": "Install updates and software from trusted sources",
+            "is_correct": true
+          }
+        ],
+        "explanation": "Correct answer: Install updates and software from trusted sources."
+      },
+      {
+        "question": "What is ransomware?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "Malware that locks or encrypts data and demands payment",
+            "is_correct": true
+          },
+          {
+            "text": "A cloud collaboration comment",
+            "is_correct": false
+          },
+          {
+            "text": "A browser bookmark",
+            "is_correct": false
+          },
+          {
+            "text": "A legitimate password manager",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Correct answer: Malware that locks or encrypts data and demands payment."
+      },
+      {
+        "question": "What is ransomware in your terms?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "Malware that can lock or encrypt data and demand payment",
+            "is_correct": true
+          },
+          {
+            "text": "A Wi-Fi connection type",
+            "is_correct": false
+          },
+          {
+            "text": "A secure cloud backup service",
+            "is_correct": false
+          },
+          {
+            "text": "A tool for organizing bookmarks",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Correct answer: Malware that can lock or encrypt data and demand payment."
+      },
+      {
+        "question": "What is a common route for malware infection?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "Reading a printed book",
+            "is_correct": false
+          },
+          {
+            "text": "Changing the desktop wallpaper",
+            "is_correct": false
+          },
+          {
+            "text": "Opening malicious attachments or installing untrusted software",
+            "is_correct": true
+          },
+          {
+            "text": "Using a calculator offline",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Correct answer: Opening malicious attachments or installing untrusted software."
+      },
+      {
+        "question": "Why keep software and operating systems updated?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "Updates guarantee no device can be infected",
+            "is_correct": false
+          },
+          {
+            "text": "Updates make all passwords public",
+            "is_correct": false
+          },
+          {
+            "text": "Updates can patch vulnerabilities exploited by attackers",
+            "is_correct": true
+          },
+          {
+            "text": "Updates remove the need for backups",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Correct answer: Updates can patch vulnerabilities exploited by attackers."
+      },
+      {
+        "question": "A computer unexpectedly shows a message demanding payment to unlock files. What is best?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "Pay immediately without reporting",
+            "is_correct": false
+          },
+          {
+            "text": "Disconnect it from networks and seek trusted incident-response help",
+            "is_correct": true
+          },
+          {
+            "text": "Share the ransom link with classmates",
+            "is_correct": false
+          },
+          {
+            "text": "Disable all future backups",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Correct answer: Disconnect it from networks and seek trusted incident-response help."
+      },
+      {
+        "question": "Why is a reputable antivirus tool useful?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "It can detect and block many known malicious threats",
+            "is_correct": true
+          },
+          {
+            "text": "It replaces careful browsing habits",
+            "is_correct": false
+          },
+          {
+            "text": "It makes phishing impossible",
+            "is_correct": false
+          },
+          {
+            "text": "It guarantees protection from every attack",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Correct answer: It can detect and block many known malicious threats."
+      }
+    ]
+  },
+  "104": {
+    "assessment_id": 104,
+    "lesson_id": 94,
+    "lesson_title": "Privacy",
+    "description": "Privacy controls determine how personal information is collected, shared and viewed.",
+    "lesson_sections": [
+      {
+        "title": "Learning objectives",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-94-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Understand permissions, tracking and consent."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Privacy and security",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-94-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Privacy concerns appropriate collection, use and sharing of information. Security protects information from unauthorised access; both matter."
+            },
+            {
+              "type": "image",
+              "text": "",
+              "alignment": "center",
+              "alt": "Privacy and security",
+              "caption": "Illustrative training mockup",
+              "size": "large",
+              "layout": "top",
+              "url": "/media/academic/lesson_documents/form2-term3-94-v1/4346dba3c3f7ec8a-workspace.jpg"
+            }
+          ]
+        }
+      },
+      {
+        "title": "App permissions",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-94-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Apps may request camera, microphone, location or contacts. Allow only what is needed for the intended task; review permissions periodically."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Tracking",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-94-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Cookies and other identifiers can support sign-in, preferences or advertising. Blocking some tracking can reduce collection but cannot guarantee anonymity."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Audience settings",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-94-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Check who can see posts, profiles and shared files. Private settings reduce visibility but recipients may still copy information."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Consent and choices",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-94-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Read what information is collected and why. Use available privacy controls, withdraw optional permissions when appropriate and respect other people’s choices."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Safe workflow",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-94-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Follow the sequence shown below."
+            },
+            {
+              "type": "image",
+              "text": "",
+              "alignment": "center",
+              "alt": "Safe workflow",
+              "caption": "Recommended safety workflow",
+              "size": "large",
+              "layout": "top",
+              "url": "/media/academic/lesson_documents/form2-term3-94-v1/85a82c1bbb98468d-workflow.png"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Guided practical",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-94-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "1. Review permissions on a demo device.\n2. Choose the minimum permissions for a calculator app.\n3. Compare public and restricted sharing settings.\nUse fictional information only; do not expose real credentials or personal records."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Knowledge check",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-94-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "1. Does private browsing make you anonymous?\n2. Should a calculator need contacts?\n3. Can recipients copy private posts?"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Suggested answers",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-94-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "1. No.\n2. Normally not.\n3. Yes; restricted visibility is not absolute control."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Lesson guide and practice",
+        "section_type": "TEXT",
+        "content": "Privacy\n\nPrivacy controls determine how personal information is collected, shared and viewed.\n\nLearning goals: Review privacy settings; Limit unnecessary sharing.\n\nGuided practice: Review privacy settings. Demonstrate the skill in a safe, simulated environment.\n\nIndependent activity: Limit unnecessary sharing. Explain your decisions and reflect on what you learned.\n\nReview: Define the main concept in your own words and give a practical everyday example.",
+        "configuration": {}
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is a privacy setting used for?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "Changing a domain registrar",
+            "is_correct": false
+          },
+          {
+            "text": "Controlling who can access or see certain information",
+            "is_correct": true
+          },
+          {
+            "text": "Extending battery warranty",
+            "is_correct": false
+          },
+          {
+            "text": "Increasing CPU clock speed",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Correct answer: Controlling who can access or see certain information."
+      },
+      {
+        "question": "Why review app permissions?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "To guarantee free mobile data",
+            "is_correct": false
+          },
+          {
+            "text": "To remove all network latency",
+            "is_correct": false
+          },
+          {
+            "text": "To limit unnecessary access to location, camera and data",
+            "is_correct": true
+          },
+          {
+            "text": "To disable backups",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Correct answer: To limit unnecessary access to location, camera and data."
+      },
+      {
+        "question": "What does consent mean in data sharing?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "An email attachment",
+            "is_correct": false
+          },
+          {
+            "text": "An informed and voluntary agreement to a specified use",
+            "is_correct": true
+          },
+          {
+            "text": "A password reset",
+            "is_correct": false
+          },
+          {
+            "text": "Automatic permission for every future use",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Correct answer: An informed and voluntary agreement to a specified use."
+      },
+      {
+        "question": "Which is a privacy-friendly app permission choice?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "Share location publicly by default",
+            "is_correct": false
+          },
+          {
+            "text": "Allow permanent microphone access to every app",
+            "is_correct": false
+          },
+          {
+            "text": "Grant only permissions needed for the app function",
+            "is_correct": true
+          },
+          {
+            "text": "Disable all permission reviews",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Correct answer: Grant only permissions needed for the app function."
+      },
+      {
+        "question": "What is a privacy policy intended to explain?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "How a service collects, uses and shares personal information",
+            "is_correct": true
+          },
+          {
+            "text": "The speed of the Wi-Fi router",
+            "is_correct": false
+          },
+          {
+            "text": "The cost of the user device",
+            "is_correct": false
+          },
+          {
+            "text": "The number of browser tabs",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Correct answer: How a service collects, uses and shares personal information."
+      },
+      {
+        "question": "Why review social media audience settings?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "Settings prevent every data breach",
+            "is_correct": false
+          },
+          {
+            "text": "Public posts cannot be copied",
+            "is_correct": false
+          },
+          {
+            "text": "Posts may otherwise be visible to unintended people",
+            "is_correct": true
+          },
+          {
+            "text": "Settings guarantee that screenshots are impossible",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Correct answer: Posts may otherwise be visible to unintended people."
+      },
+      {
+        "question": "What should you do before posting someone else photograph?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "Publish their address with it",
+            "is_correct": false
+          },
+          {
+            "text": "Assume consent because you took the photo",
+            "is_correct": false
+          },
+          {
+            "text": "Ignore their objections",
+            "is_correct": false
+          },
+          {
+            "text": "Ask for appropriate consent and consider context",
+            "is_correct": true
+          }
+        ],
+        "explanation": "Correct answer: Ask for appropriate consent and consider context."
+      },
+      {
+        "question": "What is data minimization in your terms?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "Collecting or sharing only the personal data necessary for a purpose",
+            "is_correct": true
+          },
+          {
+            "text": "Copying every contact to every app",
+            "is_correct": false
+          },
+          {
+            "text": "Publishing all personal data for convenience",
+            "is_correct": false
+          },
+          {
+            "text": "Keeping every record forever",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Correct answer: Collecting or sharing only the personal data necessary for a purpose."
+      }
+    ]
+  },
+  "105": {
+    "assessment_id": 105,
+    "lesson_id": 95,
+    "lesson_title": "Social engineering",
+    "description": "Social engineering manipulates people into disclosing information or performing unsafe actions.",
+    "lesson_sections": [
+      {
+        "title": "Learning objectives",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-95-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Recognise manipulation and verify unexpected requests."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Human manipulation",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-95-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Social engineering exploits trust, authority, fear or helpfulness to influence decisions. It may occur online, by phone or in person."
+            },
+            {
+              "type": "image",
+              "text": "",
+              "alignment": "center",
+              "alt": "Human manipulation",
+              "caption": "Illustrative training mockup",
+              "size": "large",
+              "layout": "top",
+              "url": "/media/academic/lesson_documents/form2-term3-95-v1/1b652c9e815ba48e-workspace.jpg"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Common signals",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-95-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Unexpected requests for codes, secrecy, urgent payment or unusual access deserve scrutiny, even when the requester claims to be a senior official."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Verification",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-95-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Use a known contact method to confirm identity and authority. Do not rely on caller ID, a profile picture or a familiar voice alone."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Safe boundaries",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-95-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Never disclose passwords or authentication codes to another person. Follow established approval procedures and decline requests that bypass them."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Reporting and support",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-95-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Report suspicious contact to the relevant support team. If information was disclosed, explain what happened promptly so protective steps can be taken."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Safe workflow",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-95-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Follow the sequence shown below."
+            },
+            {
+              "type": "image",
+              "text": "",
+              "alignment": "center",
+              "alt": "Safe workflow",
+              "caption": "Recommended safety workflow",
+              "size": "large",
+              "layout": "top",
+              "url": "/media/academic/lesson_documents/form2-term3-95-v1/6a885568c6f7b3bf-workflow.png"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Guided practical",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-95-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "1. Review a fictional request for a verification code.\n2. Explain how to verify the requester independently.\n3. Practice a polite refusal without sharing information.\nUse fictional information only; do not expose real credentials or personal records."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Knowledge check",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-95-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "1. Does caller ID prove identity?\n2. What if a manager asks for a code?\n3. Why report promptly?"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Suggested answers",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-95-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "1. No.\n2. Do not share it; verify through official channels.\n3. It allows protective action before further harm."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Lesson guide and practice",
+        "section_type": "TEXT",
+        "content": "Social engineering\n\nSocial engineering manipulates people into disclosing information or performing unsafe actions.\n\nLearning goals: Recognize impersonation; Verify unusual requests.\n\nGuided practice: Recognize impersonation. Demonstrate the skill in a safe, simulated environment.\n\nIndependent activity: Verify unusual requests. Explain your decisions and reflect on what you learned.\n\nReview: Define the main concept in your own words and give a practical everyday example.",
+        "configuration": {}
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is social engineering in cybersecurity?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "Backing up files",
+            "is_correct": false
+          },
+          {
+            "text": "Upgrading network hardware",
+            "is_correct": false
+          },
+          {
+            "text": "Manipulating people into revealing information or taking unsafe actions",
+            "is_correct": true
+          },
+          {
+            "text": "Building websites",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Correct answer: Manipulating people into revealing information or taking unsafe actions."
+      },
+      {
+        "question": "Which request should raise concern?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "Someone impersonating IT asks for your one-time login code",
+            "is_correct": true
+          },
+          {
+            "text": "A routine password-manager reminder",
+            "is_correct": false
+          },
+          {
+            "text": "An approved document comment",
+            "is_correct": false
+          },
+          {
+            "text": "A scheduled verified training notice",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Correct answer: Someone impersonating IT asks for your one-time login code."
+      },
+      {
+        "question": "What is a good defense against impersonation?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "Share secrets under pressure",
+            "is_correct": false
+          },
+          {
+            "text": "Verify identity through an independent trusted channel",
+            "is_correct": true
+          },
+          {
+            "text": "Trust caller ID alone",
+            "is_correct": false
+          },
+          {
+            "text": "Ignore organization policies",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Correct answer: Verify identity through an independent trusted channel."
+      },
+      {
+        "question": "A caller claims to be IT support and requests your password. What is safest?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "Give the caller remote access immediately",
+            "is_correct": false
+          },
+          {
+            "text": "Share it because the caller sounds confident",
+            "is_correct": false
+          },
+          {
+            "text": "Disable account notifications",
+            "is_correct": false
+          },
+          {
+            "text": "Refuse and verify through the official support channel",
+            "is_correct": true
+          }
+        ],
+        "explanation": "Correct answer: Refuse and verify through the official support channel."
+      },
+      {
+        "question": "What is pretexting?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "Saving a file in a folder",
+            "is_correct": false
+          },
+          {
+            "text": "Installing a printer driver",
+            "is_correct": false
+          },
+          {
+            "text": "Encrypting a website connection",
+            "is_correct": false
+          },
+          {
+            "text": "Using a fabricated story or identity to obtain information",
+            "is_correct": true
+          }
+        ],
+        "explanation": "Correct answer: Using a fabricated story or identity to obtain information."
+      },
+      {
+        "question": "What is tailgating in physical security?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "Following an authorized person into a restricted area without permission",
+            "is_correct": true
+          },
+          {
+            "text": "Sharing a document with view access",
+            "is_correct": false
+          },
+          {
+            "text": "Backing up a hard drive",
+            "is_correct": false
+          },
+          {
+            "text": "Searching for a website",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Correct answer: Following an authorized person into a restricted area without permission."
+      },
+      {
+        "question": "Why do attackers create artificial urgency?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "To make passwords longer",
+            "is_correct": false
+          },
+          {
+            "text": "To pressure people into acting before verifying requests",
+            "is_correct": true
+          },
+          {
+            "text": "To improve Wi-Fi coverage",
+            "is_correct": false
+          },
+          {
+            "text": "To reduce cloud storage costs",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Correct answer: To pressure people into acting before verifying requests."
+      },
+      {
+        "question": "What is a good defense against social engineering?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "Verify unusual requests through trusted independent channels",
+            "is_correct": true
+          },
+          {
+            "text": "Skip identity checks for urgent requests",
+            "is_correct": false
+          },
+          {
+            "text": "Trust every caller who knows your name",
+            "is_correct": false
+          },
+          {
+            "text": "Share one-time codes whenever asked",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Correct answer: Verify unusual requests through trusted independent channels."
+      }
+    ]
+  },
+  "106": {
+    "assessment_id": 106,
+    "lesson_id": 96,
+    "lesson_title": "Safe browsing",
+    "description": "Safe browsing requires checking destinations, updates, downloads and browser warnings.",
+    "lesson_sections": [
+      {
+        "title": "Learning objectives",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-96-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Evaluate destinations, downloads and browser warnings."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Check the destination",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-96-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Read the actual hostname in the address bar. Similar-looking names may belong to unrelated sites. Use known bookmarks or official addresses for important accounts."
+            }
+          ]
+        }
+      },
+      {
+        "title": "HTTPS limitations",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-96-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "HTTPS encrypts the connection to the named site and helps authenticate that endpoint. It does not prove the site is honest or safe."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Browser warnings",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-96-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Do not bypass certificate or malware warnings for unfamiliar sites. Stop and check the address or seek trusted technical support."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Downloads and extensions",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-96-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Use official sources and inspect requested permissions. Keep the browser and extensions updated; remove extensions you no longer need."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Shared and public devices",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-96-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Avoid sensitive sign-ins on untrusted devices. Sign out when finished. Private browsing mainly limits local history; it does not hide activity from every network or service."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Safe workflow",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-96-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Follow the sequence shown below."
+            },
+            {
+              "type": "image",
+              "text": "",
+              "alignment": "center",
+              "alt": "Safe workflow",
+              "caption": "Recommended safety workflow",
+              "size": "large",
+              "layout": "top",
+              "url": "/media/academic/lesson_documents/form2-term3-96-v1/b59ec969f007b82c-workflow.png"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Guided practical",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-96-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "1. Identify the hostname in https://example.com/help.\n2. Explain why HTTPS alone is insufficient.\n3. Describe what to do when a browser warning appears.\nUse fictional information only; do not expose real credentials or personal records."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Knowledge check",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-96-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "1. Does HTTPS prove honesty?\n2. Should warnings be bypassed?\n3. Does private browsing hide activity from all networks?"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Suggested answers",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-96-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "1. No, it protects the connection to the named site.\n2. No; verify or seek support.\n3. No."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Lesson guide and practice",
+        "section_type": "TEXT",
+        "content": "Safe browsing\n\nSafe browsing requires checking destinations, updates, downloads and browser warnings.\n\nLearning goals: Inspect site addresses; Avoid unsafe downloads.\n\nGuided practice: Inspect site addresses. Demonstrate the skill in a safe, simulated environment.\n\nIndependent activity: Avoid unsafe downloads. Explain your decisions and reflect on what you learned.\n\nReview: Define the main concept in your own words and give a practical everyday example.",
+        "configuration": {}
+      }
+    ],
+    "questions": [
+      {
+        "question": "Which action is safest before entering payment details?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "Ignore spelling changes in domains",
+            "is_correct": false
+          },
+          {
+            "text": "Check the exact website address and legitimacy",
+            "is_correct": true
+          },
+          {
+            "text": "Trust any padlock as proof of honesty",
+            "is_correct": false
+          },
+          {
+            "text": "Click sponsored links without review",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Correct answer: Check the exact website address and legitimacy."
+      },
+      {
+        "question": "What does HTTPS not guarantee?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "That a browser can connect securely",
+            "is_correct": false
+          },
+          {
+            "text": "That traffic is encrypted in transit",
+            "is_correct": false
+          },
+          {
+            "text": "That a certificate is presented",
+            "is_correct": false
+          },
+          {
+            "text": "That the website operator is trustworthy",
+            "is_correct": true
+          }
+        ],
+        "explanation": "Correct answer: That the website operator is trustworthy."
+      },
+      {
+        "question": "How should you handle a browser warning about a dangerous download?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "Open it immediately",
+            "is_correct": false
+          },
+          {
+            "text": "Disable browser protection",
+            "is_correct": false
+          },
+          {
+            "text": "Forward it to friends",
+            "is_correct": false
+          },
+          {
+            "text": "Stop and verify the file and source",
+            "is_correct": true
+          }
+        ],
+        "explanation": "Correct answer: Stop and verify the file and source."
+      },
+      {
+        "question": "A webpage displays a fake virus warning and demands an immediate download. What should you do?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "Share your password to clear the warning",
+            "is_correct": false
+          },
+          {
+            "text": "Enter payment details immediately",
+            "is_correct": false
+          },
+          {
+            "text": "Install the offered unknown software",
+            "is_correct": false
+          },
+          {
+            "text": "Close the suspicious page and use trusted security tools",
+            "is_correct": true
+          }
+        ],
+        "explanation": "Correct answer: Close the suspicious page and use trusted security tools."
+      },
+      {
+        "question": "Why should software be downloaded from official sources?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "Official sources make all software free",
+            "is_correct": false
+          },
+          {
+            "text": "It removes the need to check permissions",
+            "is_correct": false
+          },
+          {
+            "text": "It reduces exposure to tampered or malicious installers",
+            "is_correct": true
+          },
+          {
+            "text": "It guarantees every application is perfect",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Correct answer: It reduces exposure to tampered or malicious installers."
+      },
+      {
+        "question": "What does a browser security warning about a certificate suggest?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "The site is always a government service",
+            "is_correct": false
+          },
+          {
+            "text": "The site connection identity or encryption may not be trustworthy",
+            "is_correct": true
+          },
+          {
+            "text": "The keyboard is disconnected",
+            "is_correct": false
+          },
+          {
+            "text": "The monitor is damaged",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Correct answer: The site connection identity or encryption may not be trustworthy."
+      },
+      {
+        "question": "What should you do before entering payment details on an unfamiliar website?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "Trust the site because it has a logo",
+            "is_correct": false
+          },
+          {
+            "text": "Verify the merchant, domain and payment protections",
+            "is_correct": true
+          },
+          {
+            "text": "Enter card details into any pop-up",
+            "is_correct": false
+          },
+          {
+            "text": "Disable browser security warnings",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Correct answer: Verify the merchant, domain and payment protections."
+      },
+      {
+        "question": "Why should you avoid clicking unknown shortened links?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "Their destination may be hidden and malicious",
+            "is_correct": true
+          },
+          {
+            "text": "They use no Internet bandwidth",
+            "is_correct": false
+          },
+          {
+            "text": "Short links always contain malware",
+            "is_correct": false
+          },
+          {
+            "text": "They cannot lead to websites",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Correct answer: Their destination may be hidden and malicious."
+      }
+    ]
+  },
+  "107": {
+    "assessment_id": 107,
+    "lesson_id": 97,
+    "lesson_title": "Backups",
+    "description": "Backups are separate copies of important data used to recover from loss.",
+    "lesson_sections": [
+      {
+        "title": "Learning objectives",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-97-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Create separate copies and practice restoring files."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Why backups matter",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-97-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "A backup is a separate recoverable copy of data. It helps recover from accidental deletion, device failure, theft or ransomware."
+            },
+            {
+              "type": "image",
+              "text": "",
+              "alignment": "center",
+              "alt": "Why backups matter",
+              "caption": "Illustrative training mockup",
+              "size": "large",
+              "layout": "top",
+              "url": "/media/academic/lesson_documents/form2-term3-97-v1/d740529d8fb4c41c-workspace.jpg"
+            }
+          ]
+        }
+      },
+      {
+        "title": "The 3-2-1 approach",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-97-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Keep three copies including the original, on two types of storage, with one copy off-site. An offline or immutable copy adds protection against ransomware."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Sync versus backup",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-97-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Sync keeps files consistent across devices and can propagate deletions. Version history and independent backups provide additional recovery options."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Backup planning",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-97-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Choose important files, a schedule, secure storage and encryption where appropriate. Check available capacity and backup completion."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Restore testing",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-97-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Restore a sample file into a separate folder and open it to verify its contents. Do not overwrite the only working copy. Record the date of the test."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Safe workflow",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-97-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Follow the sequence shown below."
+            },
+            {
+              "type": "image",
+              "text": "",
+              "alignment": "center",
+              "alt": "Safe workflow",
+              "caption": "Recommended safety workflow",
+              "size": "large",
+              "layout": "top",
+              "url": "/media/academic/lesson_documents/form2-term3-97-v1/ba138573105a1ef1-workflow.png"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Guided practical",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-97-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "1. Create a harmless sample document.\n2. Copy it to a separate approved storage location.\n3. Restore to a different folder and compare contents.\nUse fictional information only; do not expose real credentials or personal records."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Knowledge check",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-97-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "1. Is sync always a backup?\n2. What does 3-2-1 mean?\n3. Why test restoration?"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Suggested answers",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-97-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "1. No; deletions may propagate.\n2. Three copies, two storage types, one off-site.\n3. To confirm the copy is usable."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Lesson guide and practice",
+        "section_type": "TEXT",
+        "content": "Backups\n\nBackups are separate copies of important data used to recover from loss.\n\nLearning goals: Plan a backup; Practice restoring a file.\n\nGuided practice: Plan a backup. Demonstrate the skill in a safe, simulated environment.\n\nIndependent activity: Practice restoring a file. Explain your decisions and reflect on what you learned.\n\nReview: Define the main concept in your own words and give a practical everyday example.",
+        "configuration": {}
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is a backup?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "A separate recoverable copy of important data",
+            "is_correct": true
+          },
+          {
+            "text": "A browser cookie",
+            "is_correct": false
+          },
+          {
+            "text": "The only original file",
+            "is_correct": false
+          },
+          {
+            "text": "A screen lock",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Correct answer: A separate recoverable copy of important data."
+      },
+      {
+        "question": "What does the 3-2-1 backup principle suggest?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "Two routers and one printer",
+            "is_correct": false
+          },
+          {
+            "text": "Three copies, two media types, one offsite copy",
+            "is_correct": true
+          },
+          {
+            "text": "One copy on one device only",
+            "is_correct": false
+          },
+          {
+            "text": "Three passwords for one account",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Correct answer: Three copies, two media types, one offsite copy."
+      },
+      {
+        "question": "Why test restoring a backup?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "To confirm files can actually be recovered",
+            "is_correct": true
+          },
+          {
+            "text": "To increase upload speed",
+            "is_correct": false
+          },
+          {
+            "text": "To disable encryption",
+            "is_correct": false
+          },
+          {
+            "text": "To delete the backup permanently",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Correct answer: To confirm files can actually be recovered."
+      },
+      {
+        "question": "What does the 3-2-1 backup principle recommend?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "Three folders with identical names on one disk",
+            "is_correct": false
+          },
+          {
+            "text": "Three copies, two storage media, one off-site copy",
+            "is_correct": true
+          },
+          {
+            "text": "Three devices on one Wi-Fi network",
+            "is_correct": false
+          },
+          {
+            "text": "Three passwords, two emails, one browser",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Correct answer: Three copies, two storage media, one off-site copy."
+      },
+      {
+        "question": "Why should backups be tested periodically?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "To verify that files can actually be restored",
+            "is_correct": true
+          },
+          {
+            "text": "To increase the screen brightness",
+            "is_correct": false
+          },
+          {
+            "text": "To remove all file permissions",
+            "is_correct": false
+          },
+          {
+            "text": "To make backups unnecessary",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Correct answer: To verify that files can actually be restored."
+      },
+      {
+        "question": "What is the main risk of storing all backups on one laptop?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "A single failure or theft may destroy every copy",
+            "is_correct": true
+          },
+          {
+            "text": "The keyboard stops working",
+            "is_correct": false
+          },
+          {
+            "text": "Files become encrypted automatically",
+            "is_correct": false
+          },
+          {
+            "text": "The Internet becomes unavailable worldwide",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Correct answer: A single failure or theft may destroy every copy."
+      },
+      {
+        "question": "What is an incremental backup?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "A type of Internet connection",
+            "is_correct": false
+          },
+          {
+            "text": "A backup of changes since a previous backup",
+            "is_correct": true
+          },
+          {
+            "text": "A complete reinstall of the operating system",
+            "is_correct": false
+          },
+          {
+            "text": "A method for deleting old documents",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Correct answer: A backup of changes since a previous backup."
+      },
+      {
+        "question": "Which backup arrangement is more resilient to ransomware?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "Only files in the Downloads folder",
+            "is_correct": false
+          },
+          {
+            "text": "Only one copy on the infected computer",
+            "is_correct": false
+          },
+          {
+            "text": "A protected offline or immutable backup copy",
+            "is_correct": true
+          },
+          {
+            "text": "Only a continuously writable shared folder",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Correct answer: A protected offline or immutable backup copy."
+      }
+    ]
+  },
+  "108": {
+    "assessment_id": 108,
+    "lesson_id": 98,
+    "lesson_title": "Personal data",
+    "description": "Personal data can identify or relate to a person and deserves appropriate protection.",
+    "lesson_sections": [
+      {
+        "title": "Learning objectives",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-98-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Identify personal information and handle it responsibly."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Identifiable information",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-98-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Personal data relates to an identified or identifiable person. Names, contact details, account identifiers and combinations of information may identify someone."
+            },
+            {
+              "type": "image",
+              "text": "",
+              "alignment": "center",
+              "alt": "Identifiable information",
+              "caption": "Illustrative training mockup",
+              "size": "large",
+              "layout": "top",
+              "url": "/media/academic/lesson_documents/form2-term3-98-v1/a04b0e51ea2a1c93-workspace.jpg"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Sensitive information",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-98-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Health records, biometric data and other sensitive information require particular care. Financial credentials and authentication secrets also need strong protection."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Data minimisation",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-98-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Collect only information needed for a legitimate purpose. Do not request unnecessary identifiers or share classmates’ details without appropriate authority."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Safe handling",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-98-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Use restricted access, secure storage and approved transfer methods. Check recipients before sharing and avoid putting private data into public documents."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Retention and incidents",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-98-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Keep information only as long as necessary under applicable rules. Dispose of it securely. Report accidental disclosure promptly to the responsible person or organisation."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Safe workflow",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-98-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Follow the sequence shown below."
+            },
+            {
+              "type": "image",
+              "text": "",
+              "alignment": "center",
+              "alt": "Safe workflow",
+              "caption": "Recommended safety workflow",
+              "size": "large",
+              "layout": "top",
+              "url": "/media/academic/lesson_documents/form2-term3-98-v1/82c12c5d744408d2-workflow.png"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Guided practical",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-98-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "1. Classify fictional information by sensitivity.\n2. Remove unnecessary fields from a sample registration form.\n3. Choose restricted access for a fictional student record.\nUse fictional information only; do not expose real credentials or personal records."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Knowledge check",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-98-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "1. Can combined information identify someone?\n2. Why minimise collection?\n3. What should follow accidental disclosure?"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Suggested answers",
+        "section_type": "TEXT",
+        "content": "",
+        "configuration": {
+          "schema_version": 1,
+          "template": "illustrated_document",
+          "fta_package": "form2-term3-98-v1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "1. Yes.\n2. It reduces unnecessary exposure.\n3. Prompt reporting and appropriate containment."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Lesson guide and practice",
+        "section_type": "TEXT",
+        "content": "Personal data\n\nPersonal data can identify or relate to a person and deserves appropriate protection.\n\nLearning goals: Classify sensitive information; Choose safe sharing practices.\n\nGuided practice: Classify sensitive information. Demonstrate the skill in a safe, simulated environment.\n\nIndependent activity: Choose safe sharing practices. Explain your decisions and reflect on what you learned.\n\nReview: Define the main concept in your own words and give a practical everyday example.",
+        "configuration": {}
+      }
+    ],
+    "questions": [
+      {
+        "question": "Which is personal data?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "A generic public weather forecast",
+            "is_correct": false
+          },
+          {
+            "text": "A person's name linked with contact information",
+            "is_correct": true
+          },
+          {
+            "text": "A blank spreadsheet template",
+            "is_correct": false
+          },
+          {
+            "text": "An anonymous keyboard shortcut",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Correct answer: A person's name linked with contact information."
+      },
+      {
+        "question": "What is data minimization?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "Publish all records",
+            "is_correct": false
+          },
+          {
+            "text": "Collect only the personal data needed for a purpose",
+            "is_correct": true
+          },
+          {
+            "text": "Keep data forever without reason",
+            "is_correct": false
+          },
+          {
+            "text": "Collect every possible detail",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Correct answer: Collect only the personal data needed for a purpose."
+      },
+      {
+        "question": "How should you send sensitive personal records?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "Through approved secure channels with appropriate access controls",
+            "is_correct": true
+          },
+          {
+            "text": "Using an unknown upload form",
+            "is_correct": false
+          },
+          {
+            "text": "By posting an unrestricted link",
+            "is_correct": false
+          },
+          {
+            "text": "In a public group chat",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Correct answer: Through approved secure channels with appropriate access controls."
+      },
+      {
+        "question": "Which is an example of sensitive personal information?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "A bank account number linked to a person",
+            "is_correct": true
+          },
+          {
+            "text": "A generic keyboard model",
+            "is_correct": false
+          },
+          {
+            "text": "A public weather forecast",
+            "is_correct": false
+          },
+          {
+            "text": "A random classroom wall color",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Correct answer: A bank account number linked to a person."
+      },
+      {
+        "question": "What should you do before submitting identity details to an online form?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "Submit every detail requested by any link",
+            "is_correct": false
+          },
+          {
+            "text": "Ignore the website address",
+            "is_correct": false
+          },
+          {
+            "text": "Post a copy of your ID in a public group",
+            "is_correct": false
+          },
+          {
+            "text": "Verify the service and why the information is required",
+            "is_correct": true
+          }
+        ],
+        "explanation": "Correct answer: Verify the service and why the information is required."
+      },
+      {
+        "question": "What is a data breach?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "Creating a new folder",
+            "is_correct": false
+          },
+          {
+            "text": "Unauthorized access to or disclosure of protected information",
+            "is_correct": true
+          },
+          {
+            "text": "Changing a document font",
+            "is_correct": false
+          },
+          {
+            "text": "Updating a browser",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Correct answer: Unauthorized access to or disclosure of protected information."
+      },
+      {
+        "question": "Why should personal data not be shared casually in class groups?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "Messages can never be forwarded",
+            "is_correct": false
+          },
+          {
+            "text": "Personal information has no security value",
+            "is_correct": false
+          },
+          {
+            "text": "It can be copied, misused or redistributed beyond the group",
+            "is_correct": true
+          },
+          {
+            "text": "Group chats are always permanently private",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Correct answer: It can be copied, misused or redistributed beyond the group."
+      },
+      {
+        "question": "A service asks for your exact home address to download a public study note. What is reasonable?",
+        "question_type": "SINGLE",
+        "points": 1,
+        "options": [
+          {
+            "text": "Send an identity document as well",
+            "is_correct": false
+          },
+          {
+            "text": "Publish your address to verify the request",
+            "is_correct": false
+          },
+          {
+            "text": "Question whether the address is necessary before providing it",
+            "is_correct": true
+          },
+          {
+            "text": "Provide the address and all passwords immediately",
+            "is_correct": false
+          }
+        ],
+        "explanation": "Correct answer: Question whether the address is necessary before providing it."
+      }
+    ]
+  }
+}

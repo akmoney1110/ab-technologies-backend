@@ -2824,6 +2824,15 @@ class AcademicQuestion(models.Model):
         default=QuestionType.SINGLE,
     )
 
+    is_active = models.BooleanField(
+        default=True,
+        db_index=True,
+        help_text=(
+            "Inactive questions are retained for historical "
+            "attempts but excluded from new question selection."
+        ),
+    )
+
     points = models.PositiveIntegerField(default=1)
 
     order = models.PositiveIntegerField(default=1)

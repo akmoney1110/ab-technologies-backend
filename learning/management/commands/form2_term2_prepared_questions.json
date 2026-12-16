@@ -1,0 +1,4272 @@
+{
+  "Email": [
+    {
+      "lesson": "Email",
+      "question": "What is an email address used for?",
+      "options": [
+        {
+          "text": "Identifying a Wi-Fi channel",
+          "is_correct": false
+        },
+        {
+          "text": "Measuring download speed",
+          "is_correct": false
+        },
+        {
+          "text": "Identifying a mailbox for electronic messages",
+          "is_correct": true
+        },
+        {
+          "text": "Formatting a hard drive",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Identifying a mailbox for electronic messages.",
+      "concept": 1,
+      "variant": 1
+    },
+    {
+      "lesson": "Email",
+      "question": "In a digital literacy class, a learner asks: \"What is an email address used for?\" Choose the most accurate answer.",
+      "options": [
+        {
+          "text": "Measuring download speed",
+          "is_correct": false
+        },
+        {
+          "text": "Identifying a Wi-Fi channel",
+          "is_correct": false
+        },
+        {
+          "text": "Identifying a mailbox for electronic messages",
+          "is_correct": true
+        },
+        {
+          "text": "Formatting a hard drive",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Identifying a mailbox for electronic messages.",
+      "concept": 1,
+      "variant": 2
+    },
+    {
+      "lesson": "Email",
+      "question": "Which response correctly answers this question about email: what is an email address used for?",
+      "options": [
+        {
+          "text": "Measuring download speed",
+          "is_correct": false
+        },
+        {
+          "text": "Identifying a Wi-Fi channel",
+          "is_correct": false
+        },
+        {
+          "text": "Formatting a hard drive",
+          "is_correct": false
+        },
+        {
+          "text": "Identifying a mailbox for electronic messages",
+          "is_correct": true
+        }
+      ],
+      "explanation": "Correct answer: Identifying a mailbox for electronic messages.",
+      "concept": 1,
+      "variant": 3
+    },
+    {
+      "lesson": "Email",
+      "question": "For a real-world digital skills exercise, select the best answer: what is an email address used for?",
+      "options": [
+        {
+          "text": "Measuring download speed",
+          "is_correct": false
+        },
+        {
+          "text": "Identifying a mailbox for electronic messages",
+          "is_correct": true
+        },
+        {
+          "text": "Identifying a Wi-Fi channel",
+          "is_correct": false
+        },
+        {
+          "text": "Formatting a hard drive",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Identifying a mailbox for electronic messages.",
+      "concept": 1,
+      "variant": 4
+    },
+    {
+      "lesson": "Email",
+      "question": "What is the purpose of the email subject line?",
+      "options": [
+        {
+          "text": "Encrypt the entire Internet",
+          "is_correct": false
+        },
+        {
+          "text": "Store the attachment file",
+          "is_correct": false
+        },
+        {
+          "text": "Summarize the message topic",
+          "is_correct": true
+        },
+        {
+          "text": "Replace the recipient address",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Summarize the message topic.",
+      "concept": 2,
+      "variant": 1
+    },
+    {
+      "lesson": "Email",
+      "question": "In a digital literacy class, a learner asks: \"What is the purpose of the email subject line?\" Choose the most accurate answer.",
+      "options": [
+        {
+          "text": "Summarize the message topic",
+          "is_correct": true
+        },
+        {
+          "text": "Replace the recipient address",
+          "is_correct": false
+        },
+        {
+          "text": "Store the attachment file",
+          "is_correct": false
+        },
+        {
+          "text": "Encrypt the entire Internet",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Summarize the message topic.",
+      "concept": 2,
+      "variant": 2
+    },
+    {
+      "lesson": "Email",
+      "question": "Which response correctly answers this question about email: what is the purpose of the email subject line?",
+      "options": [
+        {
+          "text": "Store the attachment file",
+          "is_correct": false
+        },
+        {
+          "text": "Replace the recipient address",
+          "is_correct": false
+        },
+        {
+          "text": "Summarize the message topic",
+          "is_correct": true
+        },
+        {
+          "text": "Encrypt the entire Internet",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Summarize the message topic.",
+      "concept": 2,
+      "variant": 3
+    },
+    {
+      "lesson": "Email",
+      "question": "For a real-world digital skills exercise, select the best answer: what is the purpose of the email subject line?",
+      "options": [
+        {
+          "text": "Summarize the message topic",
+          "is_correct": true
+        },
+        {
+          "text": "Encrypt the entire Internet",
+          "is_correct": false
+        },
+        {
+          "text": "Replace the recipient address",
+          "is_correct": false
+        },
+        {
+          "text": "Store the attachment file",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Summarize the message topic.",
+      "concept": 2,
+      "variant": 4
+    },
+    {
+      "lesson": "Email",
+      "question": "What does CC usually mean in email?",
+      "options": [
+        {
+          "text": "Send a visible copy to additional recipients",
+          "is_correct": true
+        },
+        {
+          "text": "Delete the message",
+          "is_correct": false
+        },
+        {
+          "text": "Attach a calendar automatically",
+          "is_correct": false
+        },
+        {
+          "text": "Hide every recipient",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Send a visible copy to additional recipients.",
+      "concept": 3,
+      "variant": 1
+    },
+    {
+      "lesson": "Email",
+      "question": "In a digital literacy class, a learner asks: \"What does CC usually mean in email?\" Choose the most accurate answer.",
+      "options": [
+        {
+          "text": "Attach a calendar automatically",
+          "is_correct": false
+        },
+        {
+          "text": "Delete the message",
+          "is_correct": false
+        },
+        {
+          "text": "Hide every recipient",
+          "is_correct": false
+        },
+        {
+          "text": "Send a visible copy to additional recipients",
+          "is_correct": true
+        }
+      ],
+      "explanation": "Correct answer: Send a visible copy to additional recipients.",
+      "concept": 3,
+      "variant": 2
+    },
+    {
+      "lesson": "Email",
+      "question": "Which response correctly answers this question about email: what does cc usually mean in email?",
+      "options": [
+        {
+          "text": "Attach a calendar automatically",
+          "is_correct": false
+        },
+        {
+          "text": "Delete the message",
+          "is_correct": false
+        },
+        {
+          "text": "Send a visible copy to additional recipients",
+          "is_correct": true
+        },
+        {
+          "text": "Hide every recipient",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Send a visible copy to additional recipients.",
+      "concept": 3,
+      "variant": 3
+    },
+    {
+      "lesson": "Email",
+      "question": "For a real-world digital skills exercise, select the best answer: what does cc usually mean in email?",
+      "options": [
+        {
+          "text": "Attach a calendar automatically",
+          "is_correct": false
+        },
+        {
+          "text": "Send a visible copy to additional recipients",
+          "is_correct": true
+        },
+        {
+          "text": "Delete the message",
+          "is_correct": false
+        },
+        {
+          "text": "Hide every recipient",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Send a visible copy to additional recipients.",
+      "concept": 3,
+      "variant": 4
+    },
+    {
+      "lesson": "Email",
+      "question": "Which part of an email address comes after the @ symbol?",
+      "options": [
+        {
+          "text": "The domain portion",
+          "is_correct": true
+        },
+        {
+          "text": "The message subject",
+          "is_correct": false
+        },
+        {
+          "text": "The attachment name",
+          "is_correct": false
+        },
+        {
+          "text": "The inbox folder",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: The domain portion.",
+      "concept": 101,
+      "variant": 1
+    },
+    {
+      "lesson": "Email",
+      "question": "What does CC usually mean in an email?",
+      "options": [
+        {
+          "text": "Delete the message after reading",
+          "is_correct": false
+        },
+        {
+          "text": "Send a visible copy to additional recipients",
+          "is_correct": true
+        },
+        {
+          "text": "Encrypt the attachment automatically",
+          "is_correct": false
+        },
+        {
+          "text": "Hide every recipient",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Send a visible copy to additional recipients.",
+      "concept": 102,
+      "variant": 1
+    },
+    {
+      "lesson": "Email",
+      "question": "What is the purpose of an email subject line?",
+      "options": [
+        {
+          "text": "Summarize the message topic",
+          "is_correct": true
+        },
+        {
+          "text": "Store the sender password",
+          "is_correct": false
+        },
+        {
+          "text": "Replace the message body",
+          "is_correct": false
+        },
+        {
+          "text": "Set the Internet speed",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Summarize the message topic.",
+      "concept": 103,
+      "variant": 1
+    },
+    {
+      "lesson": "Email",
+      "question": "A message remains in Outbox. What is a reasonable first check?",
+      "options": [
+        {
+          "text": "Delete the email account",
+          "is_correct": false
+        },
+        {
+          "text": "Assume the recipient has read it",
+          "is_correct": false
+        },
+        {
+          "text": "Disable spam filtering permanently",
+          "is_correct": false
+        },
+        {
+          "text": "Check connectivity and sending status",
+          "is_correct": true
+        }
+      ],
+      "explanation": "Correct answer: Check connectivity and sending status.",
+      "concept": 104,
+      "variant": 1
+    },
+    {
+      "lesson": "Email",
+      "question": "What does Reply All do?",
+      "options": [
+        {
+          "text": "Sends only to yourself",
+          "is_correct": false
+        },
+        {
+          "text": "Deletes every attachment",
+          "is_correct": false
+        },
+        {
+          "text": "Replies to the sender and other included recipients",
+          "is_correct": true
+        },
+        {
+          "text": "Forwards to all contacts in your address book",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Replies to the sender and other included recipients.",
+      "concept": 105,
+      "variant": 1
+    }
+  ],
+  "Attachments": [
+    {
+      "lesson": "Attachments",
+      "question": "What is an email attachment?",
+      "options": [
+        {
+          "text": "A file sent along with an email",
+          "is_correct": true
+        },
+        {
+          "text": "A website's domain",
+          "is_correct": false
+        },
+        {
+          "text": "A mobile data plan",
+          "is_correct": false
+        },
+        {
+          "text": "A browser tab",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: A file sent along with an email.",
+      "concept": 1,
+      "variant": 1
+    },
+    {
+      "lesson": "Attachments",
+      "question": "In a digital literacy class, a learner asks: \"What is an email attachment?\" Choose the most accurate answer.",
+      "options": [
+        {
+          "text": "A website's domain",
+          "is_correct": false
+        },
+        {
+          "text": "A file sent along with an email",
+          "is_correct": true
+        },
+        {
+          "text": "A mobile data plan",
+          "is_correct": false
+        },
+        {
+          "text": "A browser tab",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: A file sent along with an email.",
+      "concept": 1,
+      "variant": 2
+    },
+    {
+      "lesson": "Attachments",
+      "question": "Which response correctly answers this question about attachments: what is an email attachment?",
+      "options": [
+        {
+          "text": "A file sent along with an email",
+          "is_correct": true
+        },
+        {
+          "text": "A website's domain",
+          "is_correct": false
+        },
+        {
+          "text": "A mobile data plan",
+          "is_correct": false
+        },
+        {
+          "text": "A browser tab",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: A file sent along with an email.",
+      "concept": 1,
+      "variant": 3
+    },
+    {
+      "lesson": "Attachments",
+      "question": "For a real-world digital skills exercise, select the best answer: what is an email attachment?",
+      "options": [
+        {
+          "text": "A mobile data plan",
+          "is_correct": false
+        },
+        {
+          "text": "A browser tab",
+          "is_correct": false
+        },
+        {
+          "text": "A file sent along with an email",
+          "is_correct": true
+        },
+        {
+          "text": "A website's domain",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: A file sent along with an email.",
+      "concept": 1,
+      "variant": 4
+    },
+    {
+      "lesson": "Attachments",
+      "question": "How should you treat an unexpected attachment?",
+      "options": [
+        {
+          "text": "Disable antivirus",
+          "is_correct": false
+        },
+        {
+          "text": "Open immediately because it arrived by email",
+          "is_correct": false
+        },
+        {
+          "text": "Send it to all contacts",
+          "is_correct": false
+        },
+        {
+          "text": "Verify the sender and context before opening",
+          "is_correct": true
+        }
+      ],
+      "explanation": "Correct answer: Verify the sender and context before opening.",
+      "concept": 2,
+      "variant": 1
+    },
+    {
+      "lesson": "Attachments",
+      "question": "In a digital literacy class, a learner asks: \"How should you treat an unexpected attachment?\" Choose the most accurate answer.",
+      "options": [
+        {
+          "text": "Verify the sender and context before opening",
+          "is_correct": true
+        },
+        {
+          "text": "Disable antivirus",
+          "is_correct": false
+        },
+        {
+          "text": "Open immediately because it arrived by email",
+          "is_correct": false
+        },
+        {
+          "text": "Send it to all contacts",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Verify the sender and context before opening.",
+      "concept": 2,
+      "variant": 2
+    },
+    {
+      "lesson": "Attachments",
+      "question": "Which response correctly answers this question about attachments: how should you treat an unexpected attachment?",
+      "options": [
+        {
+          "text": "Disable antivirus",
+          "is_correct": false
+        },
+        {
+          "text": "Verify the sender and context before opening",
+          "is_correct": true
+        },
+        {
+          "text": "Send it to all contacts",
+          "is_correct": false
+        },
+        {
+          "text": "Open immediately because it arrived by email",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Verify the sender and context before opening.",
+      "concept": 2,
+      "variant": 3
+    },
+    {
+      "lesson": "Attachments",
+      "question": "For a real-world digital skills exercise, select the best answer: how should you treat an unexpected attachment?",
+      "options": [
+        {
+          "text": "Open immediately because it arrived by email",
+          "is_correct": false
+        },
+        {
+          "text": "Verify the sender and context before opening",
+          "is_correct": true
+        },
+        {
+          "text": "Send it to all contacts",
+          "is_correct": false
+        },
+        {
+          "text": "Disable antivirus",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Verify the sender and context before opening.",
+      "concept": 2,
+      "variant": 4
+    },
+    {
+      "lesson": "Attachments",
+      "question": "What is a practical option for a very large file?",
+      "options": [
+        {
+          "text": "Share a controlled cloud link when appropriate",
+          "is_correct": true
+        },
+        {
+          "text": "Send your account password",
+          "is_correct": false
+        },
+        {
+          "text": "Rename it to .txt without checking",
+          "is_correct": false
+        },
+        {
+          "text": "Paste binary data into the subject",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Share a controlled cloud link when appropriate.",
+      "concept": 3,
+      "variant": 1
+    },
+    {
+      "lesson": "Attachments",
+      "question": "In a digital literacy class, a learner asks: \"What is a practical option for a very large file?\" Choose the most accurate answer.",
+      "options": [
+        {
+          "text": "Share a controlled cloud link when appropriate",
+          "is_correct": true
+        },
+        {
+          "text": "Send your account password",
+          "is_correct": false
+        },
+        {
+          "text": "Rename it to .txt without checking",
+          "is_correct": false
+        },
+        {
+          "text": "Paste binary data into the subject",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Share a controlled cloud link when appropriate.",
+      "concept": 3,
+      "variant": 2
+    },
+    {
+      "lesson": "Attachments",
+      "question": "Which response correctly answers this question about attachments: what is a practical option for a very large file?",
+      "options": [
+        {
+          "text": "Send your account password",
+          "is_correct": false
+        },
+        {
+          "text": "Paste binary data into the subject",
+          "is_correct": false
+        },
+        {
+          "text": "Rename it to .txt without checking",
+          "is_correct": false
+        },
+        {
+          "text": "Share a controlled cloud link when appropriate",
+          "is_correct": true
+        }
+      ],
+      "explanation": "Correct answer: Share a controlled cloud link when appropriate.",
+      "concept": 3,
+      "variant": 3
+    },
+    {
+      "lesson": "Attachments",
+      "question": "For a real-world digital skills exercise, select the best answer: what is a practical option for a very large file?",
+      "options": [
+        {
+          "text": "Paste binary data into the subject",
+          "is_correct": false
+        },
+        {
+          "text": "Rename it to .txt without checking",
+          "is_correct": false
+        },
+        {
+          "text": "Share a controlled cloud link when appropriate",
+          "is_correct": true
+        },
+        {
+          "text": "Send your account password",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Share a controlled cloud link when appropriate.",
+      "concept": 3,
+      "variant": 4
+    },
+    {
+      "lesson": "Attachments",
+      "question": "Which attachment should be treated with extra caution?",
+      "options": [
+        {
+          "text": "A document you verified through your school portal",
+          "is_correct": false
+        },
+        {
+          "text": "A PDF you requested from a trusted teacher",
+          "is_correct": false
+        },
+        {
+          "text": "A photo you just created yourself",
+          "is_correct": false
+        },
+        {
+          "text": "An unexpected executable file from an unknown sender",
+          "is_correct": true
+        }
+      ],
+      "explanation": "Correct answer: An unexpected executable file from an unknown sender.",
+      "concept": 101,
+      "variant": 1
+    },
+    {
+      "lesson": "Attachments",
+      "question": "Why compress several documents into a ZIP archive?",
+      "options": [
+        {
+          "text": "To make all files publicly accessible",
+          "is_correct": false
+        },
+        {
+          "text": "To package multiple files for transfer",
+          "is_correct": true
+        },
+        {
+          "text": "To convert all files to video",
+          "is_correct": false
+        },
+        {
+          "text": "To guarantee they contain no malware",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: To package multiple files for transfer.",
+      "concept": 102,
+      "variant": 1
+    },
+    {
+      "lesson": "Attachments",
+      "question": "An email provider rejects a 40 MB attachment. What is a reasonable alternative?",
+      "options": [
+        {
+          "text": "Share a permission-controlled cloud link",
+          "is_correct": true
+        },
+        {
+          "text": "Split your password across emails",
+          "is_correct": false
+        },
+        {
+          "text": "Send the file to random addresses",
+          "is_correct": false
+        },
+        {
+          "text": "Turn off the recipient antivirus",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Share a permission-controlled cloud link.",
+      "concept": 103,
+      "variant": 1
+    },
+    {
+      "lesson": "Attachments",
+      "question": "What should you verify before sending a confidential attachment?",
+      "options": [
+        {
+          "text": "Recipient address and file-sharing permissions",
+          "is_correct": true
+        },
+        {
+          "text": "The recipient wallpaper color",
+          "is_correct": false
+        },
+        {
+          "text": "The browser font size",
+          "is_correct": false
+        },
+        {
+          "text": "The keyboard manufacturer",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Recipient address and file-sharing permissions.",
+      "concept": 104,
+      "variant": 1
+    },
+    {
+      "lesson": "Attachments",
+      "question": "Why is naming attachments clearly helpful?",
+      "options": [
+        {
+          "text": "It helps recipients identify the correct document",
+          "is_correct": true
+        },
+        {
+          "text": "It increases the network speed",
+          "is_correct": false
+        },
+        {
+          "text": "It prevents every accidental deletion",
+          "is_correct": false
+        },
+        {
+          "text": "It guarantees the file is encrypted",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: It helps recipients identify the correct document.",
+      "concept": 105,
+      "variant": 1
+    }
+  ],
+  "Professional email": [
+    {
+      "lesson": "Professional email",
+      "question": "Which subject line is most professional?",
+      "options": [
+        {
+          "text": "Request for Tuesday Project Meeting",
+          "is_correct": true
+        },
+        {
+          "text": "HELPPPP!!!!",
+          "is_correct": false
+        },
+        {
+          "text": "Hi",
+          "is_correct": false
+        },
+        {
+          "text": "NO SUBJECT",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Request for Tuesday Project Meeting.",
+      "concept": 1,
+      "variant": 1
+    },
+    {
+      "lesson": "Professional email",
+      "question": "In a digital literacy class, a learner asks: \"Which subject line is most professional?\" Choose the most accurate answer.",
+      "options": [
+        {
+          "text": "NO SUBJECT",
+          "is_correct": false
+        },
+        {
+          "text": "Request for Tuesday Project Meeting",
+          "is_correct": true
+        },
+        {
+          "text": "Hi",
+          "is_correct": false
+        },
+        {
+          "text": "HELPPPP!!!!",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Request for Tuesday Project Meeting.",
+      "concept": 1,
+      "variant": 2
+    },
+    {
+      "lesson": "Professional email",
+      "question": "Which response correctly answers this question about professional email: which subject line is most professional?",
+      "options": [
+        {
+          "text": "HELPPPP!!!!",
+          "is_correct": false
+        },
+        {
+          "text": "Request for Tuesday Project Meeting",
+          "is_correct": true
+        },
+        {
+          "text": "Hi",
+          "is_correct": false
+        },
+        {
+          "text": "NO SUBJECT",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Request for Tuesday Project Meeting.",
+      "concept": 1,
+      "variant": 3
+    },
+    {
+      "lesson": "Professional email",
+      "question": "For a real-world digital skills exercise, select the best answer: which subject line is most professional?",
+      "options": [
+        {
+          "text": "NO SUBJECT",
+          "is_correct": false
+        },
+        {
+          "text": "HELPPPP!!!!",
+          "is_correct": false
+        },
+        {
+          "text": "Request for Tuesday Project Meeting",
+          "is_correct": true
+        },
+        {
+          "text": "Hi",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Request for Tuesday Project Meeting.",
+      "concept": 1,
+      "variant": 4
+    },
+    {
+      "lesson": "Professional email",
+      "question": "What should a professional email usually include?",
+      "options": [
+        {
+          "text": "Only emojis",
+          "is_correct": false
+        },
+        {
+          "text": "A blank subject",
+          "is_correct": false
+        },
+        {
+          "text": "Clear purpose, polite greeting, concise body and closing",
+          "is_correct": true
+        },
+        {
+          "text": "Unrelated advertisements",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Clear purpose, polite greeting, concise body and closing.",
+      "concept": 2,
+      "variant": 1
+    },
+    {
+      "lesson": "Professional email",
+      "question": "In a digital literacy class, a learner asks: \"What should a professional email usually include?\" Choose the most accurate answer.",
+      "options": [
+        {
+          "text": "A blank subject",
+          "is_correct": false
+        },
+        {
+          "text": "Unrelated advertisements",
+          "is_correct": false
+        },
+        {
+          "text": "Clear purpose, polite greeting, concise body and closing",
+          "is_correct": true
+        },
+        {
+          "text": "Only emojis",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Clear purpose, polite greeting, concise body and closing.",
+      "concept": 2,
+      "variant": 2
+    },
+    {
+      "lesson": "Professional email",
+      "question": "Which response correctly answers this question about professional email: what should a professional email usually include?",
+      "options": [
+        {
+          "text": "A blank subject",
+          "is_correct": false
+        },
+        {
+          "text": "Only emojis",
+          "is_correct": false
+        },
+        {
+          "text": "Unrelated advertisements",
+          "is_correct": false
+        },
+        {
+          "text": "Clear purpose, polite greeting, concise body and closing",
+          "is_correct": true
+        }
+      ],
+      "explanation": "Correct answer: Clear purpose, polite greeting, concise body and closing.",
+      "concept": 2,
+      "variant": 3
+    },
+    {
+      "lesson": "Professional email",
+      "question": "For a real-world digital skills exercise, select the best answer: what should a professional email usually include?",
+      "options": [
+        {
+          "text": "A blank subject",
+          "is_correct": false
+        },
+        {
+          "text": "Clear purpose, polite greeting, concise body and closing",
+          "is_correct": true
+        },
+        {
+          "text": "Unrelated advertisements",
+          "is_correct": false
+        },
+        {
+          "text": "Only emojis",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Clear purpose, polite greeting, concise body and closing.",
+      "concept": 2,
+      "variant": 4
+    },
+    {
+      "lesson": "Professional email",
+      "question": "Before sending a professional email, what should you check?",
+      "options": [
+        {
+          "text": "How many tabs are open",
+          "is_correct": false
+        },
+        {
+          "text": "Recipient, tone, spelling and attachments",
+          "is_correct": true
+        },
+        {
+          "text": "The sender's screen size",
+          "is_correct": false
+        },
+        {
+          "text": "Only the font color",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Recipient, tone, spelling and attachments.",
+      "concept": 3,
+      "variant": 1
+    },
+    {
+      "lesson": "Professional email",
+      "question": "In a digital literacy class, a learner asks: \"Before sending a professional email, what should you check?\" Choose the most accurate answer.",
+      "options": [
+        {
+          "text": "Recipient, tone, spelling and attachments",
+          "is_correct": true
+        },
+        {
+          "text": "Only the font color",
+          "is_correct": false
+        },
+        {
+          "text": "How many tabs are open",
+          "is_correct": false
+        },
+        {
+          "text": "The sender's screen size",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Recipient, tone, spelling and attachments.",
+      "concept": 3,
+      "variant": 2
+    },
+    {
+      "lesson": "Professional email",
+      "question": "Which response correctly answers this question about professional email: before sending a professional email, what should you check?",
+      "options": [
+        {
+          "text": "Recipient, tone, spelling and attachments",
+          "is_correct": true
+        },
+        {
+          "text": "Only the font color",
+          "is_correct": false
+        },
+        {
+          "text": "The sender's screen size",
+          "is_correct": false
+        },
+        {
+          "text": "How many tabs are open",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Recipient, tone, spelling and attachments.",
+      "concept": 3,
+      "variant": 3
+    },
+    {
+      "lesson": "Professional email",
+      "question": "For a real-world digital skills exercise, select the best answer: before sending a professional email, what should you check?",
+      "options": [
+        {
+          "text": "The sender's screen size",
+          "is_correct": false
+        },
+        {
+          "text": "How many tabs are open",
+          "is_correct": false
+        },
+        {
+          "text": "Recipient, tone, spelling and attachments",
+          "is_correct": true
+        },
+        {
+          "text": "Only the font color",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Recipient, tone, spelling and attachments.",
+      "concept": 3,
+      "variant": 4
+    },
+    {
+      "lesson": "Professional email",
+      "question": "Which subject line is best for a school assignment email?",
+      "options": [
+        {
+          "text": "Form 2 Internet Assignment — Submission",
+          "is_correct": true
+        },
+        {
+          "text": "IMPORTANT READ NOW!!!",
+          "is_correct": false
+        },
+        {
+          "text": "No subject",
+          "is_correct": false
+        },
+        {
+          "text": "Hello!!!!!",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Form 2 Internet Assignment — Submission.",
+      "concept": 101,
+      "variant": 1
+    },
+    {
+      "lesson": "Professional email",
+      "question": "Which opening is appropriate for a formal email to a teacher?",
+      "options": [
+        {
+          "text": "No greeting is ever needed",
+          "is_correct": false
+        },
+        {
+          "text": "Dear Ms. Ade,",
+          "is_correct": true
+        },
+        {
+          "text": "Yo!!!",
+          "is_correct": false
+        },
+        {
+          "text": "HEY YOU",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Dear Ms. Ade,.",
+      "concept": 102,
+      "variant": 1
+    },
+    {
+      "lesson": "Professional email",
+      "question": "What should you do before sending a professional email?",
+      "options": [
+        {
+          "text": "Send without checking the subject",
+          "is_correct": false
+        },
+        {
+          "text": "Write entirely in capital letters",
+          "is_correct": false
+        },
+        {
+          "text": "Proofread and confirm the recipient and attachments",
+          "is_correct": true
+        },
+        {
+          "text": "Include unrelated personal information",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Proofread and confirm the recipient and attachments.",
+      "concept": 103,
+      "variant": 1
+    },
+    {
+      "lesson": "Professional email",
+      "question": "A teacher has not replied to your request after a reasonable period. What is best?",
+      "options": [
+        {
+          "text": "Send a brief polite follow-up with context",
+          "is_correct": true
+        },
+        {
+          "text": "Assume they rejected the request",
+          "is_correct": false
+        },
+        {
+          "text": "Send repeated angry messages every minute",
+          "is_correct": false
+        },
+        {
+          "text": "Post their private email publicly",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Send a brief polite follow-up with context.",
+      "concept": 104,
+      "variant": 1
+    },
+    {
+      "lesson": "Professional email",
+      "question": "Which closing is suitable for a professional request?",
+      "options": [
+        {
+          "text": "SEND NOW",
+          "is_correct": false
+        },
+        {
+          "text": "Whatever",
+          "is_correct": false
+        },
+        {
+          "text": "Kind regards, followed by your name",
+          "is_correct": true
+        },
+        {
+          "text": "No identification at all",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Kind regards, followed by your name.",
+      "concept": 105,
+      "variant": 1
+    }
+  ],
+  "Video meetings": [
+    {
+      "lesson": "Video meetings",
+      "question": "What should you do when not speaking in a busy video meeting?",
+      "options": [
+        {
+          "text": "Mute your microphone",
+          "is_correct": true
+        },
+        {
+          "text": "Turn up background music",
+          "is_correct": false
+        },
+        {
+          "text": "Share your password",
+          "is_correct": false
+        },
+        {
+          "text": "Start screen sharing without asking",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Mute your microphone.",
+      "concept": 1,
+      "variant": 1
+    },
+    {
+      "lesson": "Video meetings",
+      "question": "In a digital literacy class, a learner asks: \"What should you do when not speaking in a busy video meeting?\" Choose the most accurate answer.",
+      "options": [
+        {
+          "text": "Share your password",
+          "is_correct": false
+        },
+        {
+          "text": "Mute your microphone",
+          "is_correct": true
+        },
+        {
+          "text": "Turn up background music",
+          "is_correct": false
+        },
+        {
+          "text": "Start screen sharing without asking",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Mute your microphone.",
+      "concept": 1,
+      "variant": 2
+    },
+    {
+      "lesson": "Video meetings",
+      "question": "Which response correctly answers this question about video meetings: what should you do when not speaking in a busy video meeting?",
+      "options": [
+        {
+          "text": "Turn up background music",
+          "is_correct": false
+        },
+        {
+          "text": "Start screen sharing without asking",
+          "is_correct": false
+        },
+        {
+          "text": "Mute your microphone",
+          "is_correct": true
+        },
+        {
+          "text": "Share your password",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Mute your microphone.",
+      "concept": 1,
+      "variant": 3
+    },
+    {
+      "lesson": "Video meetings",
+      "question": "For a real-world digital skills exercise, select the best answer: what should you do when not speaking in a busy video meeting?",
+      "options": [
+        {
+          "text": "Turn up background music",
+          "is_correct": false
+        },
+        {
+          "text": "Mute your microphone",
+          "is_correct": true
+        },
+        {
+          "text": "Share your password",
+          "is_correct": false
+        },
+        {
+          "text": "Start screen sharing without asking",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Mute your microphone.",
+      "concept": 1,
+      "variant": 4
+    },
+    {
+      "lesson": "Video meetings",
+      "question": "What should you check before sharing your screen?",
+      "options": [
+        {
+          "text": "Open private messages",
+          "is_correct": false
+        },
+        {
+          "text": "Close or hide sensitive windows and notifications",
+          "is_correct": true
+        },
+        {
+          "text": "Disable all privacy controls",
+          "is_correct": false
+        },
+        {
+          "text": "Share every application",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Close or hide sensitive windows and notifications.",
+      "concept": 2,
+      "variant": 1
+    },
+    {
+      "lesson": "Video meetings",
+      "question": "In a digital literacy class, a learner asks: \"What should you check before sharing your screen?\" Choose the most accurate answer.",
+      "options": [
+        {
+          "text": "Open private messages",
+          "is_correct": false
+        },
+        {
+          "text": "Close or hide sensitive windows and notifications",
+          "is_correct": true
+        },
+        {
+          "text": "Disable all privacy controls",
+          "is_correct": false
+        },
+        {
+          "text": "Share every application",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Close or hide sensitive windows and notifications.",
+      "concept": 2,
+      "variant": 2
+    },
+    {
+      "lesson": "Video meetings",
+      "question": "Which response correctly answers this question about video meetings: what should you check before sharing your screen?",
+      "options": [
+        {
+          "text": "Share every application",
+          "is_correct": false
+        },
+        {
+          "text": "Open private messages",
+          "is_correct": false
+        },
+        {
+          "text": "Disable all privacy controls",
+          "is_correct": false
+        },
+        {
+          "text": "Close or hide sensitive windows and notifications",
+          "is_correct": true
+        }
+      ],
+      "explanation": "Correct answer: Close or hide sensitive windows and notifications.",
+      "concept": 2,
+      "variant": 3
+    },
+    {
+      "lesson": "Video meetings",
+      "question": "For a real-world digital skills exercise, select the best answer: what should you check before sharing your screen?",
+      "options": [
+        {
+          "text": "Open private messages",
+          "is_correct": false
+        },
+        {
+          "text": "Disable all privacy controls",
+          "is_correct": false
+        },
+        {
+          "text": "Share every application",
+          "is_correct": false
+        },
+        {
+          "text": "Close or hide sensitive windows and notifications",
+          "is_correct": true
+        }
+      ],
+      "explanation": "Correct answer: Close or hide sensitive windows and notifications.",
+      "concept": 2,
+      "variant": 4
+    },
+    {
+      "lesson": "Video meetings",
+      "question": "What is a meeting invitation link for?",
+      "options": [
+        {
+          "text": "Changing the router's password",
+          "is_correct": false
+        },
+        {
+          "text": "Installing a printer driver",
+          "is_correct": false
+        },
+        {
+          "text": "Joining a scheduled online meeting",
+          "is_correct": true
+        },
+        {
+          "text": "Deleting cloud files",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Joining a scheduled online meeting.",
+      "concept": 3,
+      "variant": 1
+    },
+    {
+      "lesson": "Video meetings",
+      "question": "In a digital literacy class, a learner asks: \"What is a meeting invitation link for?\" Choose the most accurate answer.",
+      "options": [
+        {
+          "text": "Changing the router's password",
+          "is_correct": false
+        },
+        {
+          "text": "Joining a scheduled online meeting",
+          "is_correct": true
+        },
+        {
+          "text": "Installing a printer driver",
+          "is_correct": false
+        },
+        {
+          "text": "Deleting cloud files",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Joining a scheduled online meeting.",
+      "concept": 3,
+      "variant": 2
+    },
+    {
+      "lesson": "Video meetings",
+      "question": "Which response correctly answers this question about video meetings: what is a meeting invitation link for?",
+      "options": [
+        {
+          "text": "Changing the router's password",
+          "is_correct": false
+        },
+        {
+          "text": "Deleting cloud files",
+          "is_correct": false
+        },
+        {
+          "text": "Installing a printer driver",
+          "is_correct": false
+        },
+        {
+          "text": "Joining a scheduled online meeting",
+          "is_correct": true
+        }
+      ],
+      "explanation": "Correct answer: Joining a scheduled online meeting.",
+      "concept": 3,
+      "variant": 3
+    },
+    {
+      "lesson": "Video meetings",
+      "question": "For a real-world digital skills exercise, select the best answer: what is a meeting invitation link for?",
+      "options": [
+        {
+          "text": "Changing the router's password",
+          "is_correct": false
+        },
+        {
+          "text": "Deleting cloud files",
+          "is_correct": false
+        },
+        {
+          "text": "Installing a printer driver",
+          "is_correct": false
+        },
+        {
+          "text": "Joining a scheduled online meeting",
+          "is_correct": true
+        }
+      ],
+      "explanation": "Correct answer: Joining a scheduled online meeting.",
+      "concept": 3,
+      "variant": 4
+    },
+    {
+      "lesson": "Video meetings",
+      "question": "Why should you test your microphone before joining an online class?",
+      "options": [
+        {
+          "text": "To avoid audio problems during participation",
+          "is_correct": true
+        },
+        {
+          "text": "To change the meeting host",
+          "is_correct": false
+        },
+        {
+          "text": "To increase the screen size",
+          "is_correct": false
+        },
+        {
+          "text": "To make the Internet free",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: To avoid audio problems during participation.",
+      "concept": 101,
+      "variant": 1
+    },
+    {
+      "lesson": "Video meetings",
+      "question": "What should you do when not speaking in a large meeting?",
+      "options": [
+        {
+          "text": "Share your entire desktop continuously",
+          "is_correct": false
+        },
+        {
+          "text": "Keep playing background music",
+          "is_correct": false
+        },
+        {
+          "text": "Disable the host controls",
+          "is_correct": false
+        },
+        {
+          "text": "Mute your microphone when appropriate",
+          "is_correct": true
+        }
+      ],
+      "explanation": "Correct answer: Mute your microphone when appropriate.",
+      "concept": 102,
+      "variant": 1
+    },
+    {
+      "lesson": "Video meetings",
+      "question": "What is a meeting waiting room used for?",
+      "options": [
+        {
+          "text": "Automatically grading assignments",
+          "is_correct": false
+        },
+        {
+          "text": "Making the video higher resolution",
+          "is_correct": false
+        },
+        {
+          "text": "Changing a file extension",
+          "is_correct": false
+        },
+        {
+          "text": "Allowing hosts to admit participants",
+          "is_correct": true
+        }
+      ],
+      "explanation": "Correct answer: Allowing hosts to admit participants.",
+      "concept": 103,
+      "variant": 1
+    },
+    {
+      "lesson": "Video meetings",
+      "question": "Before sharing your screen, what should you check?",
+      "options": [
+        {
+          "text": "Open private passwords for everyone",
+          "is_correct": false
+        },
+        {
+          "text": "Share every browser tab without reviewing",
+          "is_correct": false
+        },
+        {
+          "text": "Close or hide confidential notifications and documents",
+          "is_correct": true
+        },
+        {
+          "text": "Disable all account protection",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Close or hide confidential notifications and documents.",
+      "concept": 104,
+      "variant": 1
+    },
+    {
+      "lesson": "Video meetings",
+      "question": "A meeting link arrives unexpectedly from an unknown sender. What should you do?",
+      "options": [
+        {
+          "text": "Verify the invitation through a trusted channel",
+          "is_correct": true
+        },
+        {
+          "text": "Enter your password immediately",
+          "is_correct": false
+        },
+        {
+          "text": "Install any software requested by the sender",
+          "is_correct": false
+        },
+        {
+          "text": "Forward it to all classmates",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Verify the invitation through a trusted channel.",
+      "concept": 105,
+      "variant": 1
+    }
+  ],
+  "Messaging": [
+    {
+      "lesson": "Messaging",
+      "question": "What is good practice in a group chat?",
+      "options": [
+        {
+          "text": "Post passwords for convenience",
+          "is_correct": false
+        },
+        {
+          "text": "Tag everyone repeatedly",
+          "is_correct": false
+        },
+        {
+          "text": "Keep messages relevant and respect others",
+          "is_correct": true
+        },
+        {
+          "text": "Forward unverified rumors",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Keep messages relevant and respect others.",
+      "concept": 1,
+      "variant": 1
+    },
+    {
+      "lesson": "Messaging",
+      "question": "In a digital literacy class, a learner asks: \"What is good practice in a group chat?\" Choose the most accurate answer.",
+      "options": [
+        {
+          "text": "Tag everyone repeatedly",
+          "is_correct": false
+        },
+        {
+          "text": "Keep messages relevant and respect others",
+          "is_correct": true
+        },
+        {
+          "text": "Forward unverified rumors",
+          "is_correct": false
+        },
+        {
+          "text": "Post passwords for convenience",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Keep messages relevant and respect others.",
+      "concept": 1,
+      "variant": 2
+    },
+    {
+      "lesson": "Messaging",
+      "question": "Which response correctly answers this question about messaging: what is good practice in a group chat?",
+      "options": [
+        {
+          "text": "Post passwords for convenience",
+          "is_correct": false
+        },
+        {
+          "text": "Keep messages relevant and respect others",
+          "is_correct": true
+        },
+        {
+          "text": "Tag everyone repeatedly",
+          "is_correct": false
+        },
+        {
+          "text": "Forward unverified rumors",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Keep messages relevant and respect others.",
+      "concept": 1,
+      "variant": 3
+    },
+    {
+      "lesson": "Messaging",
+      "question": "For a real-world digital skills exercise, select the best answer: what is good practice in a group chat?",
+      "options": [
+        {
+          "text": "Post passwords for convenience",
+          "is_correct": false
+        },
+        {
+          "text": "Forward unverified rumors",
+          "is_correct": false
+        },
+        {
+          "text": "Tag everyone repeatedly",
+          "is_correct": false
+        },
+        {
+          "text": "Keep messages relevant and respect others",
+          "is_correct": true
+        }
+      ],
+      "explanation": "Correct answer: Keep messages relevant and respect others.",
+      "concept": 1,
+      "variant": 4
+    },
+    {
+      "lesson": "Messaging",
+      "question": "What is the safest response to a suspicious urgent message?",
+      "options": [
+        {
+          "text": "Immediately transfer money",
+          "is_correct": false
+        },
+        {
+          "text": "Share a one-time code",
+          "is_correct": false
+        },
+        {
+          "text": "Click every included link",
+          "is_correct": false
+        },
+        {
+          "text": "Verify the request through a trusted independent channel",
+          "is_correct": true
+        }
+      ],
+      "explanation": "Correct answer: Verify the request through a trusted independent channel.",
+      "concept": 2,
+      "variant": 1
+    },
+    {
+      "lesson": "Messaging",
+      "question": "In a digital literacy class, a learner asks: \"What is the safest response to a suspicious urgent message?\" Choose the most accurate answer.",
+      "options": [
+        {
+          "text": "Immediately transfer money",
+          "is_correct": false
+        },
+        {
+          "text": "Click every included link",
+          "is_correct": false
+        },
+        {
+          "text": "Share a one-time code",
+          "is_correct": false
+        },
+        {
+          "text": "Verify the request through a trusted independent channel",
+          "is_correct": true
+        }
+      ],
+      "explanation": "Correct answer: Verify the request through a trusted independent channel.",
+      "concept": 2,
+      "variant": 2
+    },
+    {
+      "lesson": "Messaging",
+      "question": "Which response correctly answers this question about messaging: what is the safest response to a suspicious urgent message?",
+      "options": [
+        {
+          "text": "Verify the request through a trusted independent channel",
+          "is_correct": true
+        },
+        {
+          "text": "Share a one-time code",
+          "is_correct": false
+        },
+        {
+          "text": "Immediately transfer money",
+          "is_correct": false
+        },
+        {
+          "text": "Click every included link",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Verify the request through a trusted independent channel.",
+      "concept": 2,
+      "variant": 3
+    },
+    {
+      "lesson": "Messaging",
+      "question": "For a real-world digital skills exercise, select the best answer: what is the safest response to a suspicious urgent message?",
+      "options": [
+        {
+          "text": "Immediately transfer money",
+          "is_correct": false
+        },
+        {
+          "text": "Click every included link",
+          "is_correct": false
+        },
+        {
+          "text": "Verify the request through a trusted independent channel",
+          "is_correct": true
+        },
+        {
+          "text": "Share a one-time code",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Verify the request through a trusted independent channel.",
+      "concept": 2,
+      "variant": 4
+    },
+    {
+      "lesson": "Messaging",
+      "question": "What does a read receipt generally indicate?",
+      "options": [
+        {
+          "text": "The message is legally binding",
+          "is_correct": false
+        },
+        {
+          "text": "The recipient agrees with the content",
+          "is_correct": false
+        },
+        {
+          "text": "The sender is verified",
+          "is_correct": false
+        },
+        {
+          "text": "A messaging app marked the message as viewed",
+          "is_correct": true
+        }
+      ],
+      "explanation": "Correct answer: A messaging app marked the message as viewed.",
+      "concept": 3,
+      "variant": 1
+    },
+    {
+      "lesson": "Messaging",
+      "question": "In a digital literacy class, a learner asks: \"What does a read receipt generally indicate?\" Choose the most accurate answer.",
+      "options": [
+        {
+          "text": "The message is legally binding",
+          "is_correct": false
+        },
+        {
+          "text": "The sender is verified",
+          "is_correct": false
+        },
+        {
+          "text": "A messaging app marked the message as viewed",
+          "is_correct": true
+        },
+        {
+          "text": "The recipient agrees with the content",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: A messaging app marked the message as viewed.",
+      "concept": 3,
+      "variant": 2
+    },
+    {
+      "lesson": "Messaging",
+      "question": "Which response correctly answers this question about messaging: what does a read receipt generally indicate?",
+      "options": [
+        {
+          "text": "A messaging app marked the message as viewed",
+          "is_correct": true
+        },
+        {
+          "text": "The message is legally binding",
+          "is_correct": false
+        },
+        {
+          "text": "The recipient agrees with the content",
+          "is_correct": false
+        },
+        {
+          "text": "The sender is verified",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: A messaging app marked the message as viewed.",
+      "concept": 3,
+      "variant": 3
+    },
+    {
+      "lesson": "Messaging",
+      "question": "For a real-world digital skills exercise, select the best answer: what does a read receipt generally indicate?",
+      "options": [
+        {
+          "text": "The recipient agrees with the content",
+          "is_correct": false
+        },
+        {
+          "text": "The sender is verified",
+          "is_correct": false
+        },
+        {
+          "text": "A messaging app marked the message as viewed",
+          "is_correct": true
+        },
+        {
+          "text": "The message is legally binding",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: A messaging app marked the message as viewed.",
+      "concept": 3,
+      "variant": 4
+    },
+    {
+      "lesson": "Messaging",
+      "question": "What is an advantage of group messaging for a class project?",
+      "options": [
+        {
+          "text": "Automatic verification of every claim",
+          "is_correct": false
+        },
+        {
+          "text": "Quick coordination among team members",
+          "is_correct": true
+        },
+        {
+          "text": "No need for respectful communication",
+          "is_correct": false
+        },
+        {
+          "text": "Guaranteed confidentiality on all platforms",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Quick coordination among team members.",
+      "concept": 101,
+      "variant": 1
+    },
+    {
+      "lesson": "Messaging",
+      "question": "What should you do before forwarding an alarming message?",
+      "options": [
+        {
+          "text": "Remove the original source",
+          "is_correct": false
+        },
+        {
+          "text": "Forward it immediately to everyone",
+          "is_correct": false
+        },
+        {
+          "text": "Check whether the information is credible",
+          "is_correct": true
+        },
+        {
+          "text": "Add more dramatic claims",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Check whether the information is credible.",
+      "concept": 102,
+      "variant": 1
+    },
+    {
+      "lesson": "Messaging",
+      "question": "Why should a student avoid sharing one-time login codes in chats?",
+      "options": [
+        {
+          "text": "They can be used to access an account",
+          "is_correct": true
+        },
+        {
+          "text": "They improve group coordination",
+          "is_correct": false
+        },
+        {
+          "text": "They are never sensitive",
+          "is_correct": false
+        },
+        {
+          "text": "They are required for all school discussions",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: They can be used to access an account.",
+      "concept": 103,
+      "variant": 1
+    },
+    {
+      "lesson": "Messaging",
+      "question": "What is an appropriate response to harassment in a class group?",
+      "options": [
+        {
+          "text": "Preserve evidence and report through the proper channel",
+          "is_correct": true
+        },
+        {
+          "text": "Publish the victim private messages",
+          "is_correct": false
+        },
+        {
+          "text": "Share more personal details",
+          "is_correct": false
+        },
+        {
+          "text": "Retaliate with threats",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Preserve evidence and report through the proper channel.",
+      "concept": 104,
+      "variant": 1
+    },
+    {
+      "lesson": "Messaging",
+      "question": "What does end-to-end encryption aim to protect?",
+      "options": [
+        {
+          "text": "Message content between communicating endpoints",
+          "is_correct": true
+        },
+        {
+          "text": "Every screenshot taken by recipients",
+          "is_correct": false
+        },
+        {
+          "text": "The identity of every participant in all situations",
+          "is_correct": false
+        },
+        {
+          "text": "The accuracy of every message",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Message content between communicating endpoints.",
+      "concept": 105,
+      "variant": 1
+    }
+  ],
+  "Collaboration": [
+    {
+      "lesson": "Collaboration",
+      "question": "What does digital collaboration mean?",
+      "options": [
+        {
+          "text": "Avoiding feedback",
+          "is_correct": false
+        },
+        {
+          "text": "Keeping all work hidden from teammates",
+          "is_correct": false
+        },
+        {
+          "text": "Using only one device",
+          "is_correct": false
+        },
+        {
+          "text": "Working together using shared digital tools",
+          "is_correct": true
+        }
+      ],
+      "explanation": "Correct answer: Working together using shared digital tools.",
+      "concept": 1,
+      "variant": 1
+    },
+    {
+      "lesson": "Collaboration",
+      "question": "In a digital literacy class, a learner asks: \"What does digital collaboration mean?\" Choose the most accurate answer.",
+      "options": [
+        {
+          "text": "Avoiding feedback",
+          "is_correct": false
+        },
+        {
+          "text": "Keeping all work hidden from teammates",
+          "is_correct": false
+        },
+        {
+          "text": "Using only one device",
+          "is_correct": false
+        },
+        {
+          "text": "Working together using shared digital tools",
+          "is_correct": true
+        }
+      ],
+      "explanation": "Correct answer: Working together using shared digital tools.",
+      "concept": 1,
+      "variant": 2
+    },
+    {
+      "lesson": "Collaboration",
+      "question": "Which response correctly answers this question about collaboration: what does digital collaboration mean?",
+      "options": [
+        {
+          "text": "Keeping all work hidden from teammates",
+          "is_correct": false
+        },
+        {
+          "text": "Working together using shared digital tools",
+          "is_correct": true
+        },
+        {
+          "text": "Using only one device",
+          "is_correct": false
+        },
+        {
+          "text": "Avoiding feedback",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Working together using shared digital tools.",
+      "concept": 1,
+      "variant": 3
+    },
+    {
+      "lesson": "Collaboration",
+      "question": "For a real-world digital skills exercise, select the best answer: what does digital collaboration mean?",
+      "options": [
+        {
+          "text": "Keeping all work hidden from teammates",
+          "is_correct": false
+        },
+        {
+          "text": "Using only one device",
+          "is_correct": false
+        },
+        {
+          "text": "Working together using shared digital tools",
+          "is_correct": true
+        },
+        {
+          "text": "Avoiding feedback",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Working together using shared digital tools.",
+      "concept": 1,
+      "variant": 4
+    },
+    {
+      "lesson": "Collaboration",
+      "question": "Why assign roles in a group project?",
+      "options": [
+        {
+          "text": "To clarify responsibilities and reduce duplication",
+          "is_correct": true
+        },
+        {
+          "text": "To remove all deadlines",
+          "is_correct": false
+        },
+        {
+          "text": "To guarantee perfect results",
+          "is_correct": false
+        },
+        {
+          "text": "To prevent communication",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: To clarify responsibilities and reduce duplication.",
+      "concept": 2,
+      "variant": 1
+    },
+    {
+      "lesson": "Collaboration",
+      "question": "In a digital literacy class, a learner asks: \"Why assign roles in a group project?\" Choose the most accurate answer.",
+      "options": [
+        {
+          "text": "To prevent communication",
+          "is_correct": false
+        },
+        {
+          "text": "To guarantee perfect results",
+          "is_correct": false
+        },
+        {
+          "text": "To clarify responsibilities and reduce duplication",
+          "is_correct": true
+        },
+        {
+          "text": "To remove all deadlines",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: To clarify responsibilities and reduce duplication.",
+      "concept": 2,
+      "variant": 2
+    },
+    {
+      "lesson": "Collaboration",
+      "question": "Which response correctly answers this question about collaboration: why assign roles in a group project?",
+      "options": [
+        {
+          "text": "To guarantee perfect results",
+          "is_correct": false
+        },
+        {
+          "text": "To remove all deadlines",
+          "is_correct": false
+        },
+        {
+          "text": "To clarify responsibilities and reduce duplication",
+          "is_correct": true
+        },
+        {
+          "text": "To prevent communication",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: To clarify responsibilities and reduce duplication.",
+      "concept": 2,
+      "variant": 3
+    },
+    {
+      "lesson": "Collaboration",
+      "question": "For a real-world digital skills exercise, select the best answer: why assign roles in a group project?",
+      "options": [
+        {
+          "text": "To guarantee perfect results",
+          "is_correct": false
+        },
+        {
+          "text": "To remove all deadlines",
+          "is_correct": false
+        },
+        {
+          "text": "To prevent communication",
+          "is_correct": false
+        },
+        {
+          "text": "To clarify responsibilities and reduce duplication",
+          "is_correct": true
+        }
+      ],
+      "explanation": "Correct answer: To clarify responsibilities and reduce duplication.",
+      "concept": 2,
+      "variant": 4
+    },
+    {
+      "lesson": "Collaboration",
+      "question": "What is constructive feedback?",
+      "options": [
+        {
+          "text": "Unexplained criticism",
+          "is_correct": false
+        },
+        {
+          "text": "Sharing private credentials",
+          "is_correct": false
+        },
+        {
+          "text": "Specific respectful suggestions that help improve work",
+          "is_correct": true
+        },
+        {
+          "text": "Public insults",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Specific respectful suggestions that help improve work.",
+      "concept": 3,
+      "variant": 1
+    },
+    {
+      "lesson": "Collaboration",
+      "question": "In a digital literacy class, a learner asks: \"What is constructive feedback?\" Choose the most accurate answer.",
+      "options": [
+        {
+          "text": "Unexplained criticism",
+          "is_correct": false
+        },
+        {
+          "text": "Specific respectful suggestions that help improve work",
+          "is_correct": true
+        },
+        {
+          "text": "Public insults",
+          "is_correct": false
+        },
+        {
+          "text": "Sharing private credentials",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Specific respectful suggestions that help improve work.",
+      "concept": 3,
+      "variant": 2
+    },
+    {
+      "lesson": "Collaboration",
+      "question": "Which response correctly answers this question about collaboration: what is constructive feedback?",
+      "options": [
+        {
+          "text": "Sharing private credentials",
+          "is_correct": false
+        },
+        {
+          "text": "Unexplained criticism",
+          "is_correct": false
+        },
+        {
+          "text": "Public insults",
+          "is_correct": false
+        },
+        {
+          "text": "Specific respectful suggestions that help improve work",
+          "is_correct": true
+        }
+      ],
+      "explanation": "Correct answer: Specific respectful suggestions that help improve work.",
+      "concept": 3,
+      "variant": 3
+    },
+    {
+      "lesson": "Collaboration",
+      "question": "For a real-world digital skills exercise, select the best answer: what is constructive feedback?",
+      "options": [
+        {
+          "text": "Public insults",
+          "is_correct": false
+        },
+        {
+          "text": "Unexplained criticism",
+          "is_correct": false
+        },
+        {
+          "text": "Sharing private credentials",
+          "is_correct": false
+        },
+        {
+          "text": "Specific respectful suggestions that help improve work",
+          "is_correct": true
+        }
+      ],
+      "explanation": "Correct answer: Specific respectful suggestions that help improve work.",
+      "concept": 3,
+      "variant": 4
+    },
+    {
+      "lesson": "Collaboration",
+      "question": "Why assign clear roles in a team project?",
+      "options": [
+        {
+          "text": "To guarantee everyone has identical skills",
+          "is_correct": false
+        },
+        {
+          "text": "To remove deadlines",
+          "is_correct": false
+        },
+        {
+          "text": "To reduce duplicated effort and missed responsibilities",
+          "is_correct": true
+        },
+        {
+          "text": "To prevent any discussion",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: To reduce duplicated effort and missed responsibilities.",
+      "concept": 101,
+      "variant": 1
+    },
+    {
+      "lesson": "Collaboration",
+      "question": "What is a shared project checklist useful for?",
+      "options": [
+        {
+          "text": "Tracking tasks and ownership",
+          "is_correct": true
+        },
+        {
+          "text": "Changing Internet speed",
+          "is_correct": false
+        },
+        {
+          "text": "Replacing every team meeting automatically",
+          "is_correct": false
+        },
+        {
+          "text": "Encrypting every file",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Tracking tasks and ownership.",
+      "concept": 102,
+      "variant": 1
+    },
+    {
+      "lesson": "Collaboration",
+      "question": "Two students edit the same paragraph differently. What should the team do?",
+      "options": [
+        {
+          "text": "Publish both versions without review",
+          "is_correct": false
+        },
+        {
+          "text": "Review changes and agree on a final version",
+          "is_correct": true
+        },
+        {
+          "text": "Ignore the conflict",
+          "is_correct": false
+        },
+        {
+          "text": "Delete both accounts",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Review changes and agree on a final version.",
+      "concept": 103,
+      "variant": 1
+    },
+    {
+      "lesson": "Collaboration",
+      "question": "What makes feedback constructive?",
+      "options": [
+        {
+          "text": "Vague criticism without examples",
+          "is_correct": false
+        },
+        {
+          "text": "Specific suggestions focused on the work",
+          "is_correct": true
+        },
+        {
+          "text": "Personal insults",
+          "is_correct": false
+        },
+        {
+          "text": "Publicly exposing private details",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Specific suggestions focused on the work.",
+      "concept": 104,
+      "variant": 1
+    },
+    {
+      "lesson": "Collaboration",
+      "question": "How can a remote team avoid confusion about deadlines?",
+      "options": [
+        {
+          "text": "Record dates, time zones and responsibilities clearly",
+          "is_correct": true
+        },
+        {
+          "text": "Assume everyone lives in the same time zone",
+          "is_correct": false
+        },
+        {
+          "text": "Use only informal guesses",
+          "is_correct": false
+        },
+        {
+          "text": "Never document decisions",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Record dates, time zones and responsibilities clearly.",
+      "concept": 105,
+      "variant": 1
+    }
+  ],
+  "Google Workspace / Microsoft 365 concepts": [
+    {
+      "lesson": "Google Workspace / Microsoft 365 concepts",
+      "question": "What are productivity suites?",
+      "options": [
+        {
+          "text": "Internet service providers",
+          "is_correct": false
+        },
+        {
+          "text": "Only antivirus products",
+          "is_correct": false
+        },
+        {
+          "text": "Computer cooling systems",
+          "is_correct": false
+        },
+        {
+          "text": "Collections of tools for documents, communication and collaboration",
+          "is_correct": true
+        }
+      ],
+      "explanation": "Correct answer: Collections of tools for documents, communication and collaboration.",
+      "concept": 1,
+      "variant": 1
+    },
+    {
+      "lesson": "Google Workspace / Microsoft 365 concepts",
+      "question": "In a digital literacy class, a learner asks: \"What are productivity suites?\" Choose the most accurate answer.",
+      "options": [
+        {
+          "text": "Collections of tools for documents, communication and collaboration",
+          "is_correct": true
+        },
+        {
+          "text": "Internet service providers",
+          "is_correct": false
+        },
+        {
+          "text": "Computer cooling systems",
+          "is_correct": false
+        },
+        {
+          "text": "Only antivirus products",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Collections of tools for documents, communication and collaboration.",
+      "concept": 1,
+      "variant": 2
+    },
+    {
+      "lesson": "Google Workspace / Microsoft 365 concepts",
+      "question": "Which response correctly answers this question about google workspace / microsoft 365 concepts: what are productivity suites?",
+      "options": [
+        {
+          "text": "Computer cooling systems",
+          "is_correct": false
+        },
+        {
+          "text": "Internet service providers",
+          "is_correct": false
+        },
+        {
+          "text": "Collections of tools for documents, communication and collaboration",
+          "is_correct": true
+        },
+        {
+          "text": "Only antivirus products",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Collections of tools for documents, communication and collaboration.",
+      "concept": 1,
+      "variant": 3
+    },
+    {
+      "lesson": "Google Workspace / Microsoft 365 concepts",
+      "question": "For a real-world digital skills exercise, select the best answer: what are productivity suites?",
+      "options": [
+        {
+          "text": "Only antivirus products",
+          "is_correct": false
+        },
+        {
+          "text": "Internet service providers",
+          "is_correct": false
+        },
+        {
+          "text": "Collections of tools for documents, communication and collaboration",
+          "is_correct": true
+        },
+        {
+          "text": "Computer cooling systems",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Collections of tools for documents, communication and collaboration.",
+      "concept": 1,
+      "variant": 4
+    },
+    {
+      "lesson": "Google Workspace / Microsoft 365 concepts",
+      "question": "Which pairing is conceptually correct?",
+      "options": [
+        {
+          "text": "Gmail is a graphics card",
+          "is_correct": false
+        },
+        {
+          "text": "Google Docs and Microsoft Word are document editors",
+          "is_correct": true
+        },
+        {
+          "text": "Microsoft Teams is a spreadsheet formula",
+          "is_correct": false
+        },
+        {
+          "text": "Google Drive is a physical router",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Google Docs and Microsoft Word are document editors.",
+      "concept": 2,
+      "variant": 1
+    },
+    {
+      "lesson": "Google Workspace / Microsoft 365 concepts",
+      "question": "In a digital literacy class, a learner asks: \"Which pairing is conceptually correct?\" Choose the most accurate answer.",
+      "options": [
+        {
+          "text": "Gmail is a graphics card",
+          "is_correct": false
+        },
+        {
+          "text": "Google Docs and Microsoft Word are document editors",
+          "is_correct": true
+        },
+        {
+          "text": "Google Drive is a physical router",
+          "is_correct": false
+        },
+        {
+          "text": "Microsoft Teams is a spreadsheet formula",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Google Docs and Microsoft Word are document editors.",
+      "concept": 2,
+      "variant": 2
+    },
+    {
+      "lesson": "Google Workspace / Microsoft 365 concepts",
+      "question": "Which response correctly answers this question about google workspace / microsoft 365 concepts: which pairing is conceptually correct?",
+      "options": [
+        {
+          "text": "Microsoft Teams is a spreadsheet formula",
+          "is_correct": false
+        },
+        {
+          "text": "Google Drive is a physical router",
+          "is_correct": false
+        },
+        {
+          "text": "Google Docs and Microsoft Word are document editors",
+          "is_correct": true
+        },
+        {
+          "text": "Gmail is a graphics card",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Google Docs and Microsoft Word are document editors.",
+      "concept": 2,
+      "variant": 3
+    },
+    {
+      "lesson": "Google Workspace / Microsoft 365 concepts",
+      "question": "For a real-world digital skills exercise, select the best answer: which pairing is conceptually correct?",
+      "options": [
+        {
+          "text": "Google Docs and Microsoft Word are document editors",
+          "is_correct": true
+        },
+        {
+          "text": "Gmail is a graphics card",
+          "is_correct": false
+        },
+        {
+          "text": "Google Drive is a physical router",
+          "is_correct": false
+        },
+        {
+          "text": "Microsoft Teams is a spreadsheet formula",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Google Docs and Microsoft Word are document editors.",
+      "concept": 2,
+      "variant": 4
+    },
+    {
+      "lesson": "Google Workspace / Microsoft 365 concepts",
+      "question": "Why use a shared online document?",
+      "options": [
+        {
+          "text": "Authorized people can collaborate on the same file",
+          "is_correct": true
+        },
+        {
+          "text": "It prevents all editing errors",
+          "is_correct": false
+        },
+        {
+          "text": "It removes the need for permissions",
+          "is_correct": false
+        },
+        {
+          "text": "It makes Internet access unnecessary",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Authorized people can collaborate on the same file.",
+      "concept": 3,
+      "variant": 1
+    },
+    {
+      "lesson": "Google Workspace / Microsoft 365 concepts",
+      "question": "In a digital literacy class, a learner asks: \"Why use a shared online document?\" Choose the most accurate answer.",
+      "options": [
+        {
+          "text": "Authorized people can collaborate on the same file",
+          "is_correct": true
+        },
+        {
+          "text": "It prevents all editing errors",
+          "is_correct": false
+        },
+        {
+          "text": "It makes Internet access unnecessary",
+          "is_correct": false
+        },
+        {
+          "text": "It removes the need for permissions",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Authorized people can collaborate on the same file.",
+      "concept": 3,
+      "variant": 2
+    },
+    {
+      "lesson": "Google Workspace / Microsoft 365 concepts",
+      "question": "Which response correctly answers this question about google workspace / microsoft 365 concepts: why use a shared online document?",
+      "options": [
+        {
+          "text": "It makes Internet access unnecessary",
+          "is_correct": false
+        },
+        {
+          "text": "It prevents all editing errors",
+          "is_correct": false
+        },
+        {
+          "text": "Authorized people can collaborate on the same file",
+          "is_correct": true
+        },
+        {
+          "text": "It removes the need for permissions",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Authorized people can collaborate on the same file.",
+      "concept": 3,
+      "variant": 3
+    },
+    {
+      "lesson": "Google Workspace / Microsoft 365 concepts",
+      "question": "For a real-world digital skills exercise, select the best answer: why use a shared online document?",
+      "options": [
+        {
+          "text": "Authorized people can collaborate on the same file",
+          "is_correct": true
+        },
+        {
+          "text": "It makes Internet access unnecessary",
+          "is_correct": false
+        },
+        {
+          "text": "It prevents all editing errors",
+          "is_correct": false
+        },
+        {
+          "text": "It removes the need for permissions",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Authorized people can collaborate on the same file.",
+      "concept": 3,
+      "variant": 4
+    },
+    {
+      "lesson": "Google Workspace / Microsoft 365 concepts",
+      "question": "Which application category is used to create formatted reports?",
+      "options": [
+        {
+          "text": "Disk partitioning",
+          "is_correct": false
+        },
+        {
+          "text": "Antivirus scanning",
+          "is_correct": false
+        },
+        {
+          "text": "Network routing",
+          "is_correct": false
+        },
+        {
+          "text": "Word processing",
+          "is_correct": true
+        }
+      ],
+      "explanation": "Correct answer: Word processing.",
+      "concept": 101,
+      "variant": 1
+    },
+    {
+      "lesson": "Google Workspace / Microsoft 365 concepts",
+      "question": "Which application category is best for formulas and tabular calculations?",
+      "options": [
+        {
+          "text": "Spreadsheet",
+          "is_correct": true
+        },
+        {
+          "text": "Web browser bookmarks",
+          "is_correct": false
+        },
+        {
+          "text": "Password manager only",
+          "is_correct": false
+        },
+        {
+          "text": "Video conferencing only",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Spreadsheet.",
+      "concept": 102,
+      "variant": 1
+    },
+    {
+      "lesson": "Google Workspace / Microsoft 365 concepts",
+      "question": "What is a cloud office suite?",
+      "options": [
+        {
+          "text": "A Wi-Fi radio standard",
+          "is_correct": false
+        },
+        {
+          "text": "A domain registration service",
+          "is_correct": false
+        },
+        {
+          "text": "A replacement for every computer component",
+          "is_correct": false
+        },
+        {
+          "text": "A collection of online productivity and collaboration tools",
+          "is_correct": true
+        }
+      ],
+      "explanation": "Correct answer: A collection of online productivity and collaboration tools.",
+      "concept": 103,
+      "variant": 1
+    },
+    {
+      "lesson": "Google Workspace / Microsoft 365 concepts",
+      "question": "What does version history in an online document help with?",
+      "options": [
+        {
+          "text": "Preventing all unauthorized sharing",
+          "is_correct": false
+        },
+        {
+          "text": "Increasing monitor resolution",
+          "is_correct": false
+        },
+        {
+          "text": "Reviewing and restoring earlier edits",
+          "is_correct": true
+        },
+        {
+          "text": "Automatically proving facts in the document",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Reviewing and restoring earlier edits.",
+      "concept": 104,
+      "variant": 1
+    },
+    {
+      "lesson": "Google Workspace / Microsoft 365 concepts",
+      "question": "Why might a school administrator assign user licenses?",
+      "options": [
+        {
+          "text": "To change classroom furniture",
+          "is_correct": false
+        },
+        {
+          "text": "To manage access to subscribed productivity services",
+          "is_correct": true
+        },
+        {
+          "text": "To register a new IP protocol",
+          "is_correct": false
+        },
+        {
+          "text": "To increase a laptop battery capacity",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: To manage access to subscribed productivity services.",
+      "concept": 105,
+      "variant": 1
+    }
+  ],
+  "Cloud storage": [
+    {
+      "lesson": "Cloud storage",
+      "question": "What is a cloud storage folder used for?",
+      "options": [
+        {
+          "text": "Changing IP versions",
+          "is_correct": false
+        },
+        {
+          "text": "Organizing files in an online storage service",
+          "is_correct": true
+        },
+        {
+          "text": "Creating cellular coverage",
+          "is_correct": false
+        },
+        {
+          "text": "Increasing monitor brightness",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Organizing files in an online storage service.",
+      "concept": 1,
+      "variant": 1
+    },
+    {
+      "lesson": "Cloud storage",
+      "question": "In a digital literacy class, a learner asks: \"What is a cloud storage folder used for?\" Choose the most accurate answer.",
+      "options": [
+        {
+          "text": "Increasing monitor brightness",
+          "is_correct": false
+        },
+        {
+          "text": "Organizing files in an online storage service",
+          "is_correct": true
+        },
+        {
+          "text": "Changing IP versions",
+          "is_correct": false
+        },
+        {
+          "text": "Creating cellular coverage",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Organizing files in an online storage service.",
+      "concept": 1,
+      "variant": 2
+    },
+    {
+      "lesson": "Cloud storage",
+      "question": "Which response correctly answers this question about cloud storage: what is a cloud storage folder used for?",
+      "options": [
+        {
+          "text": "Changing IP versions",
+          "is_correct": false
+        },
+        {
+          "text": "Organizing files in an online storage service",
+          "is_correct": true
+        },
+        {
+          "text": "Creating cellular coverage",
+          "is_correct": false
+        },
+        {
+          "text": "Increasing monitor brightness",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Organizing files in an online storage service.",
+      "concept": 1,
+      "variant": 3
+    },
+    {
+      "lesson": "Cloud storage",
+      "question": "For a real-world digital skills exercise, select the best answer: what is a cloud storage folder used for?",
+      "options": [
+        {
+          "text": "Organizing files in an online storage service",
+          "is_correct": true
+        },
+        {
+          "text": "Creating cellular coverage",
+          "is_correct": false
+        },
+        {
+          "text": "Increasing monitor brightness",
+          "is_correct": false
+        },
+        {
+          "text": "Changing IP versions",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Organizing files in an online storage service.",
+      "concept": 1,
+      "variant": 4
+    },
+    {
+      "lesson": "Cloud storage",
+      "question": "What is file synchronization?",
+      "options": [
+        {
+          "text": "Turning documents into websites",
+          "is_correct": false
+        },
+        {
+          "text": "Keeping selected file versions aligned across devices and cloud",
+          "is_correct": true
+        },
+        {
+          "text": "Encrypting all email automatically",
+          "is_correct": false
+        },
+        {
+          "text": "Deleting every local copy instantly",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Keeping selected file versions aligned across devices and cloud.",
+      "concept": 2,
+      "variant": 1
+    },
+    {
+      "lesson": "Cloud storage",
+      "question": "In a digital literacy class, a learner asks: \"What is file synchronization?\" Choose the most accurate answer.",
+      "options": [
+        {
+          "text": "Turning documents into websites",
+          "is_correct": false
+        },
+        {
+          "text": "Deleting every local copy instantly",
+          "is_correct": false
+        },
+        {
+          "text": "Keeping selected file versions aligned across devices and cloud",
+          "is_correct": true
+        },
+        {
+          "text": "Encrypting all email automatically",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Keeping selected file versions aligned across devices and cloud.",
+      "concept": 2,
+      "variant": 2
+    },
+    {
+      "lesson": "Cloud storage",
+      "question": "Which response correctly answers this question about cloud storage: what is file synchronization?",
+      "options": [
+        {
+          "text": "Deleting every local copy instantly",
+          "is_correct": false
+        },
+        {
+          "text": "Keeping selected file versions aligned across devices and cloud",
+          "is_correct": true
+        },
+        {
+          "text": "Encrypting all email automatically",
+          "is_correct": false
+        },
+        {
+          "text": "Turning documents into websites",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Keeping selected file versions aligned across devices and cloud.",
+      "concept": 2,
+      "variant": 3
+    },
+    {
+      "lesson": "Cloud storage",
+      "question": "For a real-world digital skills exercise, select the best answer: what is file synchronization?",
+      "options": [
+        {
+          "text": "Deleting every local copy instantly",
+          "is_correct": false
+        },
+        {
+          "text": "Encrypting all email automatically",
+          "is_correct": false
+        },
+        {
+          "text": "Turning documents into websites",
+          "is_correct": false
+        },
+        {
+          "text": "Keeping selected file versions aligned across devices and cloud",
+          "is_correct": true
+        }
+      ],
+      "explanation": "Correct answer: Keeping selected file versions aligned across devices and cloud.",
+      "concept": 2,
+      "variant": 4
+    },
+    {
+      "lesson": "Cloud storage",
+      "question": "What should you consider before storing confidential files online?",
+      "options": [
+        {
+          "text": "The number of browser bookmarks",
+          "is_correct": false
+        },
+        {
+          "text": "Only the folder color",
+          "is_correct": false
+        },
+        {
+          "text": "The mouse brand",
+          "is_correct": false
+        },
+        {
+          "text": "Provider security and access permissions",
+          "is_correct": true
+        }
+      ],
+      "explanation": "Correct answer: Provider security and access permissions.",
+      "concept": 3,
+      "variant": 1
+    },
+    {
+      "lesson": "Cloud storage",
+      "question": "In a digital literacy class, a learner asks: \"What should you consider before storing confidential files online?\" Choose the most accurate answer.",
+      "options": [
+        {
+          "text": "Only the folder color",
+          "is_correct": false
+        },
+        {
+          "text": "The number of browser bookmarks",
+          "is_correct": false
+        },
+        {
+          "text": "Provider security and access permissions",
+          "is_correct": true
+        },
+        {
+          "text": "The mouse brand",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Provider security and access permissions.",
+      "concept": 3,
+      "variant": 2
+    },
+    {
+      "lesson": "Cloud storage",
+      "question": "Which response correctly answers this question about cloud storage: what should you consider before storing confidential files online?",
+      "options": [
+        {
+          "text": "Provider security and access permissions",
+          "is_correct": true
+        },
+        {
+          "text": "Only the folder color",
+          "is_correct": false
+        },
+        {
+          "text": "The number of browser bookmarks",
+          "is_correct": false
+        },
+        {
+          "text": "The mouse brand",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Provider security and access permissions.",
+      "concept": 3,
+      "variant": 3
+    },
+    {
+      "lesson": "Cloud storage",
+      "question": "For a real-world digital skills exercise, select the best answer: what should you consider before storing confidential files online?",
+      "options": [
+        {
+          "text": "Provider security and access permissions",
+          "is_correct": true
+        },
+        {
+          "text": "Only the folder color",
+          "is_correct": false
+        },
+        {
+          "text": "The mouse brand",
+          "is_correct": false
+        },
+        {
+          "text": "The number of browser bookmarks",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Provider security and access permissions.",
+      "concept": 3,
+      "variant": 4
+    },
+    {
+      "lesson": "Cloud storage",
+      "question": "What does synchronization mean in cloud storage?",
+      "options": [
+        {
+          "text": "Turning documents into emails",
+          "is_correct": false
+        },
+        {
+          "text": "Deleting all local files immediately",
+          "is_correct": false
+        },
+        {
+          "text": "Removing the need for passwords",
+          "is_correct": false
+        },
+        {
+          "text": "Keeping selected files updated across devices",
+          "is_correct": true
+        }
+      ],
+      "explanation": "Correct answer: Keeping selected files updated across devices.",
+      "concept": 101,
+      "variant": 1
+    },
+    {
+      "lesson": "Cloud storage",
+      "question": "Why can accidental deletion spread across synchronized devices?",
+      "options": [
+        {
+          "text": "A deleted file is always malware",
+          "is_correct": false
+        },
+        {
+          "text": "The deletion may be synchronized as a change",
+          "is_correct": true
+        },
+        {
+          "text": "All storage devices are physically connected",
+          "is_correct": false
+        },
+        {
+          "text": "Synchronization only copies photographs",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: The deletion may be synchronized as a change.",
+      "concept": 102,
+      "variant": 1
+    },
+    {
+      "lesson": "Cloud storage",
+      "question": "What should you do before sharing a cloud folder publicly?",
+      "options": [
+        {
+          "text": "Disable account authentication",
+          "is_correct": false
+        },
+        {
+          "text": "Check its contents and access settings",
+          "is_correct": true
+        },
+        {
+          "text": "Assume every file is safe to publish",
+          "is_correct": false
+        },
+        {
+          "text": "Post the account recovery codes",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Check its contents and access settings.",
+      "concept": 103,
+      "variant": 1
+    },
+    {
+      "lesson": "Cloud storage",
+      "question": "What is a common purpose of cloud file version history?",
+      "options": [
+        {
+          "text": "Changing the device processor",
+          "is_correct": false
+        },
+        {
+          "text": "Recovering an earlier file state",
+          "is_correct": true
+        },
+        {
+          "text": "Automatically translating every file",
+          "is_correct": false
+        },
+        {
+          "text": "Increasing mobile data allowance",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Recovering an earlier file state.",
+      "concept": 104,
+      "variant": 1
+    },
+    {
+      "lesson": "Cloud storage",
+      "question": "A cloud folder shows storage quota exceeded. What might help?",
+      "options": [
+        {
+          "text": "Review storage use and remove unnecessary items or upgrade capacity",
+          "is_correct": true
+        },
+        {
+          "text": "Turn off the monitor",
+          "is_correct": false
+        },
+        {
+          "text": "Rename the Wi-Fi network",
+          "is_correct": false
+        },
+        {
+          "text": "Change the mouse battery",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Review storage use and remove unnecessary items or upgrade capacity.",
+      "concept": 105,
+      "variant": 1
+    }
+  ],
+  "Sharing documents": [
+    {
+      "lesson": "Sharing documents",
+      "question": "What does viewer permission normally allow?",
+      "options": [
+        {
+          "text": "Sharing the owner's password",
+          "is_correct": false
+        },
+        {
+          "text": "Deleting the owner's account",
+          "is_correct": false
+        },
+        {
+          "text": "Changing all content",
+          "is_correct": false
+        },
+        {
+          "text": "Reading a document without editing it",
+          "is_correct": true
+        }
+      ],
+      "explanation": "Correct answer: Reading a document without editing it.",
+      "concept": 1,
+      "variant": 1
+    },
+    {
+      "lesson": "Sharing documents",
+      "question": "In a digital literacy class, a learner asks: \"What does viewer permission normally allow?\" Choose the most accurate answer.",
+      "options": [
+        {
+          "text": "Deleting the owner's account",
+          "is_correct": false
+        },
+        {
+          "text": "Changing all content",
+          "is_correct": false
+        },
+        {
+          "text": "Reading a document without editing it",
+          "is_correct": true
+        },
+        {
+          "text": "Sharing the owner's password",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Reading a document without editing it.",
+      "concept": 1,
+      "variant": 2
+    },
+    {
+      "lesson": "Sharing documents",
+      "question": "Which response correctly answers this question about sharing documents: what does viewer permission normally allow?",
+      "options": [
+        {
+          "text": "Deleting the owner's account",
+          "is_correct": false
+        },
+        {
+          "text": "Changing all content",
+          "is_correct": false
+        },
+        {
+          "text": "Sharing the owner's password",
+          "is_correct": false
+        },
+        {
+          "text": "Reading a document without editing it",
+          "is_correct": true
+        }
+      ],
+      "explanation": "Correct answer: Reading a document without editing it.",
+      "concept": 1,
+      "variant": 3
+    },
+    {
+      "lesson": "Sharing documents",
+      "question": "For a real-world digital skills exercise, select the best answer: what does viewer permission normally allow?",
+      "options": [
+        {
+          "text": "Sharing the owner's password",
+          "is_correct": false
+        },
+        {
+          "text": "Changing all content",
+          "is_correct": false
+        },
+        {
+          "text": "Deleting the owner's account",
+          "is_correct": false
+        },
+        {
+          "text": "Reading a document without editing it",
+          "is_correct": true
+        }
+      ],
+      "explanation": "Correct answer: Reading a document without editing it.",
+      "concept": 1,
+      "variant": 4
+    },
+    {
+      "lesson": "Sharing documents",
+      "question": "What does editor permission usually allow?",
+      "options": [
+        {
+          "text": "Only reading a filename",
+          "is_correct": false
+        },
+        {
+          "text": "Installing system updates",
+          "is_correct": false
+        },
+        {
+          "text": "Changing the Internet provider",
+          "is_correct": false
+        },
+        {
+          "text": "Modifying document content",
+          "is_correct": true
+        }
+      ],
+      "explanation": "Correct answer: Modifying document content.",
+      "concept": 2,
+      "variant": 1
+    },
+    {
+      "lesson": "Sharing documents",
+      "question": "In a digital literacy class, a learner asks: \"What does editor permission usually allow?\" Choose the most accurate answer.",
+      "options": [
+        {
+          "text": "Changing the Internet provider",
+          "is_correct": false
+        },
+        {
+          "text": "Installing system updates",
+          "is_correct": false
+        },
+        {
+          "text": "Only reading a filename",
+          "is_correct": false
+        },
+        {
+          "text": "Modifying document content",
+          "is_correct": true
+        }
+      ],
+      "explanation": "Correct answer: Modifying document content.",
+      "concept": 2,
+      "variant": 2
+    },
+    {
+      "lesson": "Sharing documents",
+      "question": "Which response correctly answers this question about sharing documents: what does editor permission usually allow?",
+      "options": [
+        {
+          "text": "Changing the Internet provider",
+          "is_correct": false
+        },
+        {
+          "text": "Installing system updates",
+          "is_correct": false
+        },
+        {
+          "text": "Modifying document content",
+          "is_correct": true
+        },
+        {
+          "text": "Only reading a filename",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Modifying document content.",
+      "concept": 2,
+      "variant": 3
+    },
+    {
+      "lesson": "Sharing documents",
+      "question": "For a real-world digital skills exercise, select the best answer: what does editor permission usually allow?",
+      "options": [
+        {
+          "text": "Changing the Internet provider",
+          "is_correct": false
+        },
+        {
+          "text": "Only reading a filename",
+          "is_correct": false
+        },
+        {
+          "text": "Modifying document content",
+          "is_correct": true
+        },
+        {
+          "text": "Installing system updates",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Modifying document content.",
+      "concept": 2,
+      "variant": 4
+    },
+    {
+      "lesson": "Sharing documents",
+      "question": "What is the safer sharing approach for sensitive work?",
+      "options": [
+        {
+          "text": "Turn off access controls",
+          "is_correct": false
+        },
+        {
+          "text": "Invite specific authorized people with minimum necessary access",
+          "is_correct": true
+        },
+        {
+          "text": "Share login credentials",
+          "is_correct": false
+        },
+        {
+          "text": "Post a public edit link",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Invite specific authorized people with minimum necessary access.",
+      "concept": 3,
+      "variant": 1
+    },
+    {
+      "lesson": "Sharing documents",
+      "question": "In a digital literacy class, a learner asks: \"What is the safer sharing approach for sensitive work?\" Choose the most accurate answer.",
+      "options": [
+        {
+          "text": "Share login credentials",
+          "is_correct": false
+        },
+        {
+          "text": "Turn off access controls",
+          "is_correct": false
+        },
+        {
+          "text": "Invite specific authorized people with minimum necessary access",
+          "is_correct": true
+        },
+        {
+          "text": "Post a public edit link",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Invite specific authorized people with minimum necessary access.",
+      "concept": 3,
+      "variant": 2
+    },
+    {
+      "lesson": "Sharing documents",
+      "question": "Which response correctly answers this question about sharing documents: what is the safer sharing approach for sensitive work?",
+      "options": [
+        {
+          "text": "Share login credentials",
+          "is_correct": false
+        },
+        {
+          "text": "Post a public edit link",
+          "is_correct": false
+        },
+        {
+          "text": "Invite specific authorized people with minimum necessary access",
+          "is_correct": true
+        },
+        {
+          "text": "Turn off access controls",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Invite specific authorized people with minimum necessary access.",
+      "concept": 3,
+      "variant": 3
+    },
+    {
+      "lesson": "Sharing documents",
+      "question": "For a real-world digital skills exercise, select the best answer: what is the safer sharing approach for sensitive work?",
+      "options": [
+        {
+          "text": "Invite specific authorized people with minimum necessary access",
+          "is_correct": true
+        },
+        {
+          "text": "Turn off access controls",
+          "is_correct": false
+        },
+        {
+          "text": "Post a public edit link",
+          "is_correct": false
+        },
+        {
+          "text": "Share login credentials",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Invite specific authorized people with minimum necessary access.",
+      "concept": 3,
+      "variant": 4
+    },
+    {
+      "lesson": "Sharing documents",
+      "question": "Which permission should you grant someone who only needs to read a report?",
+      "options": [
+        {
+          "text": "Editor with sharing rights",
+          "is_correct": false
+        },
+        {
+          "text": "Full administrator",
+          "is_correct": false
+        },
+        {
+          "text": "Viewer",
+          "is_correct": true
+        },
+        {
+          "text": "Owner",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Viewer.",
+      "concept": 101,
+      "variant": 1
+    },
+    {
+      "lesson": "Sharing documents",
+      "question": "What is the principle of least privilege in document sharing?",
+      "options": [
+        {
+          "text": "Share account passwords instead of files",
+          "is_correct": false
+        },
+        {
+          "text": "Give everyone editing access",
+          "is_correct": false
+        },
+        {
+          "text": "Make all links public",
+          "is_correct": false
+        },
+        {
+          "text": "Give people only the access they need",
+          "is_correct": true
+        }
+      ],
+      "explanation": "Correct answer: Give people only the access they need.",
+      "concept": 102,
+      "variant": 1
+    },
+    {
+      "lesson": "Sharing documents",
+      "question": "A shared document link is accessible to anyone. What is the main risk?",
+      "options": [
+        {
+          "text": "Unintended people may view the content",
+          "is_correct": true
+        },
+        {
+          "text": "The computer will lose Wi-Fi",
+          "is_correct": false
+        },
+        {
+          "text": "The file will automatically become a video",
+          "is_correct": false
+        },
+        {
+          "text": "The document title must change",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Unintended people may view the content.",
+      "concept": 103,
+      "variant": 1
+    },
+    {
+      "lesson": "Sharing documents",
+      "question": "What should you do when a collaborator no longer needs access?",
+      "options": [
+        {
+          "text": "Disable document history",
+          "is_correct": false
+        },
+        {
+          "text": "Share the link more widely",
+          "is_correct": false
+        },
+        {
+          "text": "Remove or reduce their permission",
+          "is_correct": true
+        },
+        {
+          "text": "Send them your password",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Remove or reduce their permission.",
+      "concept": 104,
+      "variant": 1
+    },
+    {
+      "lesson": "Sharing documents",
+      "question": "Why use comments instead of directly rewriting someone draft?",
+      "options": [
+        {
+          "text": "Comments increase file size limits",
+          "is_correct": false
+        },
+        {
+          "text": "Comments prevent all mistakes",
+          "is_correct": false
+        },
+        {
+          "text": "Comments allow suggestions without immediately replacing the text",
+          "is_correct": true
+        },
+        {
+          "text": "Comments encrypt the document",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Comments allow suggestions without immediately replacing the text.",
+      "concept": 105,
+      "variant": 1
+    }
+  ],
+  "Online collaboration": [
+    {
+      "lesson": "Online collaboration",
+      "question": "What is simultaneous co-editing?",
+      "options": [
+        {
+          "text": "Multiple authorized people editing a shared document together",
+          "is_correct": true
+        },
+        {
+          "text": "Changing a router",
+          "is_correct": false
+        },
+        {
+          "text": "Printing separate copies",
+          "is_correct": false
+        },
+        {
+          "text": "Using offline calculators",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Multiple authorized people editing a shared document together.",
+      "concept": 1,
+      "variant": 1
+    },
+    {
+      "lesson": "Online collaboration",
+      "question": "In a digital literacy class, a learner asks: \"What is simultaneous co-editing?\" Choose the most accurate answer.",
+      "options": [
+        {
+          "text": "Multiple authorized people editing a shared document together",
+          "is_correct": true
+        },
+        {
+          "text": "Changing a router",
+          "is_correct": false
+        },
+        {
+          "text": "Printing separate copies",
+          "is_correct": false
+        },
+        {
+          "text": "Using offline calculators",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Multiple authorized people editing a shared document together.",
+      "concept": 1,
+      "variant": 2
+    },
+    {
+      "lesson": "Online collaboration",
+      "question": "Which response correctly answers this question about online collaboration: what is simultaneous co-editing?",
+      "options": [
+        {
+          "text": "Using offline calculators",
+          "is_correct": false
+        },
+        {
+          "text": "Printing separate copies",
+          "is_correct": false
+        },
+        {
+          "text": "Changing a router",
+          "is_correct": false
+        },
+        {
+          "text": "Multiple authorized people editing a shared document together",
+          "is_correct": true
+        }
+      ],
+      "explanation": "Correct answer: Multiple authorized people editing a shared document together.",
+      "concept": 1,
+      "variant": 3
+    },
+    {
+      "lesson": "Online collaboration",
+      "question": "For a real-world digital skills exercise, select the best answer: what is simultaneous co-editing?",
+      "options": [
+        {
+          "text": "Multiple authorized people editing a shared document together",
+          "is_correct": true
+        },
+        {
+          "text": "Using offline calculators",
+          "is_correct": false
+        },
+        {
+          "text": "Printing separate copies",
+          "is_correct": false
+        },
+        {
+          "text": "Changing a router",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Multiple authorized people editing a shared document together.",
+      "concept": 1,
+      "variant": 4
+    },
+    {
+      "lesson": "Online collaboration",
+      "question": "Why use comments in a shared document?",
+      "options": [
+        {
+          "text": "Discuss suggestions without silently replacing all content",
+          "is_correct": true
+        },
+        {
+          "text": "Reveal passwords",
+          "is_correct": false
+        },
+        {
+          "text": "Block every collaborator",
+          "is_correct": false
+        },
+        {
+          "text": "Remove all version history",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Discuss suggestions without silently replacing all content.",
+      "concept": 2,
+      "variant": 1
+    },
+    {
+      "lesson": "Online collaboration",
+      "question": "In a digital literacy class, a learner asks: \"Why use comments in a shared document?\" Choose the most accurate answer.",
+      "options": [
+        {
+          "text": "Remove all version history",
+          "is_correct": false
+        },
+        {
+          "text": "Reveal passwords",
+          "is_correct": false
+        },
+        {
+          "text": "Block every collaborator",
+          "is_correct": false
+        },
+        {
+          "text": "Discuss suggestions without silently replacing all content",
+          "is_correct": true
+        }
+      ],
+      "explanation": "Correct answer: Discuss suggestions without silently replacing all content.",
+      "concept": 2,
+      "variant": 2
+    },
+    {
+      "lesson": "Online collaboration",
+      "question": "Which response correctly answers this question about online collaboration: why use comments in a shared document?",
+      "options": [
+        {
+          "text": "Reveal passwords",
+          "is_correct": false
+        },
+        {
+          "text": "Remove all version history",
+          "is_correct": false
+        },
+        {
+          "text": "Discuss suggestions without silently replacing all content",
+          "is_correct": true
+        },
+        {
+          "text": "Block every collaborator",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Discuss suggestions without silently replacing all content.",
+      "concept": 2,
+      "variant": 3
+    },
+    {
+      "lesson": "Online collaboration",
+      "question": "For a real-world digital skills exercise, select the best answer: why use comments in a shared document?",
+      "options": [
+        {
+          "text": "Block every collaborator",
+          "is_correct": false
+        },
+        {
+          "text": "Reveal passwords",
+          "is_correct": false
+        },
+        {
+          "text": "Discuss suggestions without silently replacing all content",
+          "is_correct": true
+        },
+        {
+          "text": "Remove all version history",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Discuss suggestions without silently replacing all content.",
+      "concept": 2,
+      "variant": 4
+    },
+    {
+      "lesson": "Online collaboration",
+      "question": "What is version history useful for?",
+      "options": [
+        {
+          "text": "Creating email addresses",
+          "is_correct": false
+        },
+        {
+          "text": "Reviewing earlier changes and restoring versions",
+          "is_correct": true
+        },
+        {
+          "text": "Disabling document permissions",
+          "is_correct": false
+        },
+        {
+          "text": "Increasing Wi-Fi range",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Reviewing earlier changes and restoring versions.",
+      "concept": 3,
+      "variant": 1
+    },
+    {
+      "lesson": "Online collaboration",
+      "question": "In a digital literacy class, a learner asks: \"What is version history useful for?\" Choose the most accurate answer.",
+      "options": [
+        {
+          "text": "Disabling document permissions",
+          "is_correct": false
+        },
+        {
+          "text": "Creating email addresses",
+          "is_correct": false
+        },
+        {
+          "text": "Reviewing earlier changes and restoring versions",
+          "is_correct": true
+        },
+        {
+          "text": "Increasing Wi-Fi range",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Reviewing earlier changes and restoring versions.",
+      "concept": 3,
+      "variant": 2
+    },
+    {
+      "lesson": "Online collaboration",
+      "question": "Which response correctly answers this question about online collaboration: what is version history useful for?",
+      "options": [
+        {
+          "text": "Disabling document permissions",
+          "is_correct": false
+        },
+        {
+          "text": "Increasing Wi-Fi range",
+          "is_correct": false
+        },
+        {
+          "text": "Reviewing earlier changes and restoring versions",
+          "is_correct": true
+        },
+        {
+          "text": "Creating email addresses",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Reviewing earlier changes and restoring versions.",
+      "concept": 3,
+      "variant": 3
+    },
+    {
+      "lesson": "Online collaboration",
+      "question": "For a real-world digital skills exercise, select the best answer: what is version history useful for?",
+      "options": [
+        {
+          "text": "Disabling document permissions",
+          "is_correct": false
+        },
+        {
+          "text": "Reviewing earlier changes and restoring versions",
+          "is_correct": true
+        },
+        {
+          "text": "Increasing Wi-Fi range",
+          "is_correct": false
+        },
+        {
+          "text": "Creating email addresses",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Reviewing earlier changes and restoring versions.",
+      "concept": 3,
+      "variant": 4
+    },
+    {
+      "lesson": "Online collaboration",
+      "question": "What is an asynchronous collaboration activity?",
+      "options": [
+        {
+          "text": "Sharing a screen in real time",
+          "is_correct": false
+        },
+        {
+          "text": "Leaving document comments for teammates to review later",
+          "is_correct": true
+        },
+        {
+          "text": "Joining a live voice call",
+          "is_correct": false
+        },
+        {
+          "text": "Speaking simultaneously in a live meeting",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Leaving document comments for teammates to review later.",
+      "concept": 101,
+      "variant": 1
+    },
+    {
+      "lesson": "Online collaboration",
+      "question": "How should a team document a decision made in a video call?",
+      "options": [
+        {
+          "text": "Record it in a shared notes or task document",
+          "is_correct": true
+        },
+        {
+          "text": "Delete previous project notes",
+          "is_correct": false
+        },
+        {
+          "text": "Rely entirely on memory",
+          "is_correct": false
+        },
+        {
+          "text": "Send the decision to unrelated contacts",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Record it in a shared notes or task document.",
+      "concept": 102,
+      "variant": 1
+    },
+    {
+      "lesson": "Online collaboration",
+      "question": "What helps avoid accidental overwriting of a shared file?",
+      "options": [
+        {
+          "text": "Disable all change tracking",
+          "is_correct": false
+        },
+        {
+          "text": "Share one account among everyone",
+          "is_correct": false
+        },
+        {
+          "text": "Create many unnamed duplicate files",
+          "is_correct": false
+        },
+        {
+          "text": "Use collaborative editing and version history appropriately",
+          "is_correct": true
+        }
+      ],
+      "explanation": "Correct answer: Use collaborative editing and version history appropriately.",
+      "concept": 103,
+      "variant": 1
+    },
+    {
+      "lesson": "Online collaboration",
+      "question": "What should a team do if a member loses access to a project folder?",
+      "options": [
+        {
+          "text": "Delete the shared project",
+          "is_correct": false
+        },
+        {
+          "text": "Ask the owner to verify and restore appropriate permissions",
+          "is_correct": true
+        },
+        {
+          "text": "Publish the folder publicly",
+          "is_correct": false
+        },
+        {
+          "text": "Request the owner password",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Ask the owner to verify and restore appropriate permissions.",
+      "concept": 104,
+      "variant": 1
+    },
+    {
+      "lesson": "Online collaboration",
+      "question": "Which practice improves remote collaboration across schedules?",
+      "options": [
+        {
+          "text": "Clear updates, assigned tasks and documented deadlines",
+          "is_correct": true
+        },
+        {
+          "text": "Unannounced changes to every task",
+          "is_correct": false
+        },
+        {
+          "text": "Using private chats for all decisions",
+          "is_correct": false
+        },
+        {
+          "text": "Avoiding written instructions",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Correct answer: Clear updates, assigned tasks and documented deadlines.",
+      "concept": 105,
+      "variant": 1
+    }
+  ]
+}
