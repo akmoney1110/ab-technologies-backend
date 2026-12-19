@@ -40,3 +40,15 @@ media/
 .pytest_cache/
 .coverage
 htmlcov/
+
+# AB Tech Media Studio private storage
+/private_media_studio/
+
+/.media-image-ai-venv/
+
+# Media Studio private files
+/private_learning_resources/
+/.media-transcription-venv/
+/venv/
+/venv_next/
+*.pyc
