@@ -196,3 +196,56 @@ from pathlib import Path as _FTAPath
 for _fta_engine in TEMPLATES:
     if _fta_engine["BACKEND"].endswith("DjangoTemplates"):
         _fta_engine["DIRS"] = [str(_FTAPath(BASE_DIR) / "fta_admin_templates"), *list(_fta_engine.get("DIRS", []))]
+
+# AB_MEDIA_STUDIO_SETTINGS_V1
+from pathlib import Path as MediaStudioPath
+
+if "media_studio.apps.MediaStudioConfig" not in INSTALLED_APPS:
+    INSTALLED_APPS += [
+        "media_studio.apps.MediaStudioConfig",
+    ]
+
+MEDIA_STUDIO_ROOT = (
+    MediaStudioPath(BASE_DIR) / "private_media_studio"
+)
+
+MEDIA_STUDIO_MAX_UPLOAD_BYTES = 2 * 1024 * 1024 * 1024
+MEDIA_STUDIO_MAX_DURATION_SECONDS = 7200
+MEDIA_STUDIO_MAX_CONCURRENT_JOBS = 2
+MEDIA_STUDIO_MAX_CONCURRENT_EXPORTS = 1
+MEDIA_STUDIO_TEMP_RETENTION_SECONDS = 3600
+
+# MEDIA_STUDIO_EDUCATIONAL_AI_V1
+
+import os as _media_studio_os
+
+MEDIA_STUDIO_GEMINI_MODEL = _media_studio_os.environ.get(
+    "MEDIA_STUDIO_GEMINI_MODEL",
+    "gemini-3.8-flash",
+)
+
+
+# MEDIA_STUDIO_CSRF_ORIGINS_V1
+
+if DEBUG:
+    CSRF_TRUSTED_ORIGINS = list(dict.fromkeys([
+        *globals().get("CSRF_TRUSTED_ORIGINS", []),
+        "http://127.0.0.1:5178",
+        "http://localhost:5178",
+    ]))
+
+
+# Media Studio production access
+if not DEBUG:
+    ALLOWED_HOSTS = list(dict.fromkeys([
+        *ALLOWED_HOSTS,
+        "media.abtechbridge.com",
+    ]))
+
+    CSRF_TRUSTED_ORIGINS = list(dict.fromkeys([
+        *globals().get("CSRF_TRUSTED_ORIGINS", []),
+        "https://media.abtechbridge.com",
+    ]))
+
+MEDIA_STUDIO_PUBLICATION_ENABLED = False
+MEDIA_STUDIO_PROFESSIONAL_PUBLICATION_ENABLED = False

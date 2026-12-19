@@ -69,3 +69,9 @@ urlpatterns += [
         include("academy_finance.urls")
     ),
 ]
+
+
+# AB_MEDIA_STUDIO_URLS_V1
+urlpatterns += [
+    path("api/media/", include("media_studio.urls")),
+]

@@ -55,3 +55,9 @@ typing_extensions==4.16.0
 urllib3==2.7.0
 websockets==16.1.1
 yarl==1.25.1
+
+# AB Tech Media Studio
+celery==5.7.0
+redis==8.2.1
+yt-dlp==2026.12.12
+python-pptx==1.0.2

@@ -52,3 +52,9 @@ htmlcov/
 /venv/
 /venv_next/
 *.pyc
+
+# Media Studio exclusions
+*.bak
+*.bak.*
+*.backup
+*.backup*
