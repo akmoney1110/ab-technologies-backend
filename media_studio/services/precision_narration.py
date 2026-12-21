@@ -18,6 +18,9 @@ MODE = "precision-word-v4"
 RATE = 48000
 MIN_TEMPO = .84
 MAX_TEMPO = 1.30
+RECOVERY_TEMPO = 1.65
+MAX_BORROW_SECONDS = .30
+FIT_REVISION = "adaptive-1"
 MIN_SIMILARITY = .98
 MAX_WORD_DRIFT = 1.0
 P90_DRIFT = .60
@@ -377,38 +380,136 @@ def trim_silent_edges(samples):
     return samples[start:end]
 
 
-def fitted_pcm(raw_audio, slot_frames, folder, ffmpeg, probe):
-    duration = float(probe(raw_audio)["duration"])
-    if not math.isfinite(duration) or not 0 < duration <= 120:
-        raise FitError("Abnormal synthesized phrase duration.")
+def compact_silent_pauses(samples):
+    """Shorten only sustained near-silence, retaining both speech edges.
+
+    Normal fits do not invoke this. Preserve at least 140ms of each quiet
+    internal pause; the original word verification still gates the result.
+    """
+    peak = max(abs(s) for s in samples)
+    threshold = max(16, int(peak*.004))
+    step = RATE//100
+    minimum = round(.26*RATE)
+    keep = round(.14*RATE)
+    out = array.array("h")
+    cursor = 0
+    quiet = None
+    for i in range(0, len(samples), step):
+        block = samples[i:i+step]
+        if len(block)==step and max(abs(s) for s in block)<=threshold:
+            if quiet is None:
+                quiet=i
+        elif quiet is not None:
+            if quiet>0 and i-quiet>=minimum:
+                middle=quiet+keep//2
+                out.extend(samples[cursor:middle])
+                cursor=i-(keep-keep//2)
+            quiet=None
+    out.extend(samples[cursor:])
+    return out
+
+
+def _fit_samples(samples, slot_frames, folder, ffmpeg, *, max_tempo):
+    if slot_frames <= 0 or not samples:
+        raise FitError("No usable narration speech window.")
     with tempfile.TemporaryDirectory(dir=folder, prefix="precision-fit-") as temp:
         temp = Path(temp)
-        pcm, trimmed, fitted = temp/"raw.wav", temp/"trimmed.wav", temp/"fit.wav"
-        ffmpeg("-i", raw_audio, "-vn", "-ac", 1, "-ar", RATE, "-c:a", "pcm_s16le", pcm)
-        samples = trim_silent_edges(read_pcm(pcm))
+        trimmed, fitted = temp/"trimmed.wav", temp/"fit.wav"
         write_pcm(trimmed, samples)
-        # Match spoken duration in both directions, not only when audio is too long.
         target = max(1, slot_frames-round(.025*RATE))
         tempo = max(MIN_TEMPO,len(samples)/target)
-        if tempo > MAX_TEMPO:
-            raise FitError("Exact speech is too long for its original word window.")
-        for _ in range(2):
+        if tempo > max_tempo:
+            raise FitError(f"Exact speech is too long for its word window "
+                           f"(speech {len(samples)/RATE:.2f}s, window {slot_frames/RATE:.2f}s, "
+                           f"required tempo {tempo:.2f}x, limit {max_tempo:.2f}x).")
+        for _ in range(3):
             ffmpeg("-i", trimmed, "-vn", "-af", f"atempo={tempo:.8f}",
                    "-ac", 1, "-ar", RATE, "-c:a", "pcm_s16le", fitted)
             out = read_pcm(fitted)
             if not out:
                 raise FitError("Empty fitted narration.")
             if len(out) <= slot_frames:
-                return out
-            # Only remove a verified near-silent tail, never an audible word.
+                return out, tempo
             excess = out[slot_frames:]
-            threshold = max(16, int(max(abs(s) for s in out)*.004))
-            if len(excess) <= round(.04*RATE) and max(abs(s) for s in excess) <= threshold:
-                return out[:slot_frames]
+            threshold = max(16, int(max(abs(v) for v in out)*.004))
+            if len(excess) <= round(.04*RATE) and max(abs(v) for v in excess) <= threshold:
+                return out[:slot_frames], tempo
             tempo *= len(out)/slot_frames*1.015
-            if tempo > MAX_TEMPO:
+            if tempo > max_tempo:
                 break
         raise FitError("Exact speech does not fit without cutting or excessive speed.")
+
+
+def _decode_samples(raw_audio, folder, ffmpeg, probe):
+    duration = float(probe(raw_audio)["duration"])
+    if not math.isfinite(duration) or not 0 < duration <= 120:
+        raise FitError("Abnormal synthesized phrase duration.")
+    with tempfile.TemporaryDirectory(dir=folder, prefix="precision-decode-") as temp:
+        pcm=Path(temp)/"raw.wav"
+        ffmpeg("-i", raw_audio, "-vn", "-ac", 1, "-ar", RATE, "-c:a", "pcm_s16le", pcm)
+        return trim_silent_edges(read_pcm(pcm))
+
+
+def fitted_pcm(raw_audio, slot_frames, folder, ffmpeg, probe):
+    """Retain the original conservative fitter for ordinary phrases."""
+    samples = _decode_samples(raw_audio, folder, ffmpeg, probe)
+    out, _ = _fit_samples(samples, slot_frames, folder, ffmpeg, max_tempo=MAX_TEMPO)
+    return out
+
+
+def adaptive_window(segments, index, total):
+    """Partition free gaps between neighbours so recovery cannot overlap audio."""
+    row=segments[index]
+    start=round(row["start"]*RATE)
+    end=min(total,round(row["end"]*RATE))
+    previous=round(segments[index-1]["end"]*RATE) if index else 0
+    following=round(segments[index+1]["start"]*RATE) if index+1<len(segments) else total
+    if not 0<=previous<=start<end<=following<=total:
+        raise ValueError("Invalid precision phrase timing.")
+    borrow=round(MAX_BORROW_SECONDS*RATE)
+    return start,end,max(previous+(start-previous)//2,start-borrow),min(end+(following-end)//2,end+borrow)
+
+
+def fit_adaptive(raw_audio, segments, index, total, folder, ffmpeg, probe):
+    """Try ordinary timing first, then limited silent-gap and tempo recovery.
+
+    Never modify the source text, substitute the original voice, cut audible
+    tails, shift picture timing or take time assigned to any other phrase.
+    """
+    start,end,earliest,latest=adaptive_window(segments,index,total)
+    samples=_decode_samples(raw_audio,folder,ffmpeg,probe)
+    compact=compact_silent_pauses(samples)
+    normal=(start,end)
+    expanded=(earliest,latest)
+    choices=[(normal,samples,MAX_TEMPO,"normal")]
+    if len(compact)<len(samples):
+        choices.append((normal,compact,MAX_TEMPO,"shortened_silent_pauses"))
+    if expanded!=normal:
+        choices.append((expanded,samples,MAX_TEMPO,"shared_silent_gap"))
+        if len(compact)<len(samples):
+            choices.append((expanded,compact,MAX_TEMPO,"gap_and_silent_pauses"))
+    choices.append((normal,compact,RECOVERY_TEMPO,"bounded_tempo"))
+    if expanded!=normal:
+        choices.append((expanded,compact,RECOVERY_TEMPO,"gap_and_bounded_tempo"))
+    last=None
+    for (a,z),audio,limit,method in choices:
+        if a==z:
+            continue
+        try:
+            out,tempo=_fit_samples(audio,z-a,folder,ffmpeg,max_tempo=limit)
+            # Centre any borrowed time around the original interval as much as
+            # possible. The unused part of the enlarged window stays silent.
+            actual_start=min(max(start,a),z-len(out))
+            actual_end=actual_start+len(out)
+            return actual_start,actual_end,out,{"method":method,"tempo":round(tempo,3),
+                         "original_window_seconds":round((end-start)/RATE,3),
+                         "speech_seconds":round(len(samples)/RATE,3),
+                         "fitted_seconds":round(len(out)/RATE,3),
+                         "borrowed_before_seconds":round(max(0,start-actual_start)/RATE,3),
+                         "borrowed_after_seconds":round(max(0,actual_end-end)/RATE,3)}
+        except FitError as error:
+            last=error
+    raise FitError(f"Exact speech cannot fit after adaptive recovery: {last}")
 
 
 class RetryBudget:
@@ -448,13 +549,13 @@ def render_track(segments, duration, folder, report, *,
             for i, segment in enumerate(segments,1):
                 start = round(segment["start"]*RATE)
                 end = min(total,round(segment["end"]*RATE))
-                if start < cursor or end <= start:
+                if end <= start:
                     raise ValueError("Invalid precision phrase timing.")
-                silence(out,start-cursor)
                 while True:
                     audio = tts_cached(folder,i,segment["text"])
                     try:
-                        samples = fitted_pcm(audio,end-start,folder,ffmpeg,probe)
+                        actual_start,actual_end,samples,fit = fit_adaptive(
+                            audio,segments,i-1,total,folder,ffmpeg,probe)
                         break
                     except FitError as error:
                         if not budget.permit(i):
@@ -462,9 +563,14 @@ def render_track(segments, duration, folder, report, *,
                         quarantine_clip(folder,i)
                         report(30+round(38*(i-1)/len(segments)),
                                f"Retrying exact narration phrase {i}")
+                if actual_start < cursor or actual_end>total or actual_end-actual_start!=len(samples):
+                    raise ValueError("Adaptive narration would overlap adjacent speech.")
+                silence(out,actual_start-cursor)
                 out.writeframesraw(pcm_bytes(samples))
-                silence(out,end-start-len(samples))
-                cursor=end
+                cursor=actual_end
+                if fit["method"]!="normal":
+                    report(30+round(38*(i-1)/len(segments)),
+                           f"Recovered phrase {i} timing ({fit['tempo']:.2f}x)")
                 report(30+round(38*i/len(segments)),f"Precision narration {i}/{len(segments)}")
             silence(out,total-cursor)
         os.chmod(temporary,0o600)
@@ -485,6 +591,7 @@ def render_verified(segments, groups, source_audit, duration, job, folder, repor
         heard = validate_words(data.get("words"),duration)
         audit = precision_audit(segments,groups,heard,english=language=="en")
         audit.update(source_audit)
+        audit["fit_revision"] = FIT_REVISION
         audit["opening_offset_seconds"] = card_seconds
         audit["retried_phrases"] = sorted(budget.used)
         atomic_json(Path(folder)/"narration-verification.json",

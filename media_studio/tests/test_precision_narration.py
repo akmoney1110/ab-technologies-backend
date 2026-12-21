@@ -89,6 +89,57 @@ class PrecisionTests(unittest.TestCase):
             self.assertFalse(any(audio[round(1.55*n.RATE):round(2.25*n.RATE)]))
             self.assertFalse(any(audio[round(3.3*n.RATE):]))
 
+    def test_adaptive_recovers_overflow_beyond_original_limit(self):
+        with tempfile.TemporaryDirectory() as td:
+            folder=Path(td);raw=folder/"long.wav"
+            # The old 1.30x cap fails on exactly this class of clip.
+            sound=array.array("h",(round(4500*math.sin(i*.071)) for i in range(round(1.46*n.RATE))))
+            n.write_pcm(raw,sound)
+            segments=[{"start":0,"end":1,"text":"exact words"},
+                      {"start":1,"end":2,"text":"next phrase"}]
+            with self.assertRaises(n.FitError):
+                n.fitted_pcm(raw,n.RATE,folder,ffmpeg,probe)
+            a,z,out,info=n.fit_adaptive(raw,segments,0,2*n.RATE,folder,ffmpeg,probe)
+            self.assertEqual(info["method"],"bounded_tempo")
+            self.assertLessEqual(info["tempo"],n.RECOVERY_TEMPO)
+            self.assertGreater(info["tempo"],n.MAX_TEMPO)
+            self.assertEqual(a,0);self.assertLessEqual(z,n.RATE)
+            self.assertEqual(z-a,len(out))
+            self.assertGreater(max(abs(v) for v in out),1000)
+
+    def test_adaptive_gaps_never_overlap(self):
+        with tempfile.TemporaryDirectory() as td:
+            folder=Path(td); raw=folder/"long.wav"
+            n.write_pcm(raw,array.array("h",(round(4800*math.sin(i*.09)) for i in range(round(1.48*n.RATE)))))
+            segs=[{"start":.2,"end":1.0,"text":"first"},
+                  {"start":1.5,"end":2.3,"text":"second"}]
+            total=3*n.RATE
+            a,z,_,fit1=n.fit_adaptive(raw,segs,0,total,folder,ffmpeg,probe)
+            a2,z2,_,fit2=n.fit_adaptive(raw,segs,1,total,folder,ffmpeg,probe)
+            self.assertLessEqual(z,a2)
+            self.assertGreater(fit1["borrowed_after_seconds"]+fit1["borrowed_before_seconds"],0)
+            self.assertLessEqual(fit2["borrowed_before_seconds"],n.MAX_BORROW_SECONDS+.001)
+            track=n.render_track(segs,3,folder,lambda *_:None,tts_cached=lambda *_:raw,
+                                 ffmpeg=ffmpeg,probe=probe,budget=n.RetryBudget(2))
+            with wave.open(str(track)) as r:self.assertEqual(r.getnframes(),total)
+
+    def test_internal_silence_only_compression(self):
+        speech=array.array("h",(round(5500*math.sin(i*.053)) for i in range(round(.40*n.RATE))))
+        quiet=array.array("h",[0]*round(.50*n.RATE))
+        combined=speech+quiet+speech
+        compact=n.compact_silent_pauses(combined)
+        self.assertLess(len(compact),len(combined))
+        self.assertEqual([v for v in compact if v],[v for v in combined if v])
+        self.assertGreaterEqual(len(compact),len(speech)*2+round(.13*n.RATE))
+
+    def test_adaptive_never_cuts_impossible_speech(self):
+        with tempfile.TemporaryDirectory() as td:
+            folder=Path(td); raw=folder/"impossible.wav"
+            n.write_pcm(raw,array.array("h",(round(5500*math.sin(i*.08)) for i in range(2*n.RATE))))
+            segs=[{"start":0,"end":.30,"text":"long phrase"},{"start":.30,"end":1,"text":"next"}]
+            with self.assertRaises(n.FitError):
+                n.fit_adaptive(raw,segs,0,n.RATE,folder,ffmpeg,probe)
+
     def test_selective_retry(self):
         with tempfile.TemporaryDirectory() as td:
             folder=Path(td)
