@@ -21,6 +21,7 @@ from media_studio.services.lesson_factory_content import (
 from media_studio.services.educational_narration import generate_narration
 from media_studio.engines.probe import probe_media
 from media_studio.engines.academy_video import assemble_academy_video
+from media_studio.services.precision_narration import prepare_source, render_verified
 from media_studio.services.academy_background_music import (
     factory_soundtrack, mix_factory_background,
 )
@@ -30,7 +31,7 @@ VOICE = "Charon"
 STYLE = "teacher"
 LANGUAGE = "English"
 PROFILE = "fta-charon-teacher-en-v1"
-NARRATION_INPUT_MODE = "caption-locked-v3"
+NARRATION_INPUT_MODE = "precision-word-v4"
 MAX_NARRATION_SEGMENTS = 240
 RATE = 48000
 MAX_TEMPO = 1.30
@@ -512,10 +513,17 @@ def produce_factory_video(project, *, source_asset_id, expected_revision, bank_i
                          "branding_sha256":checksum(logo)})
     legacy_fingerprint = fingerprint
     legacy_package = storage_root()/"lesson_factory"/legacy_fingerprint/"package.json"
-    source_segments = caption_locked_segments(transcription.captions,duration)
     source_language = source_narration_language(transcription)
+    previous_segments = caption_locked_segments(transcription.captions,duration)
+    previous_fingerprint = digest({"base":legacy_fingerprint,"mode":"caption-locked-v3",
+                                  "source_language":source_language,"source_segments":previous_segments})
+    previous_package = storage_root()/"lesson_factory"/previous_fingerprint/"package.json"
+    source_segments, source_word_groups, source_audit = prepare_source(
+        source_path, source_hash, transcription, duration, source_language,
+        root=storage_root(), ffmpeg=ffmpeg, atomic_json=atomic_json, report=report)
     fingerprint = digest({"base":legacy_fingerprint,"mode":NARRATION_INPUT_MODE,
-                          "source_language":source_language,"source_segments":source_segments})
+                          "source_language":source_language,"source_segments":source_segments,
+                          "source_word_groups":source_word_groups})
     existing = project.assets.filter(owner=project.owner,asset_type="video",
                                       metadata__lesson_factory_fingerprint=fingerprint,
                                       metadata__narration_input_mode=NARRATION_INPUT_MODE,
@@ -528,10 +536,13 @@ def produce_factory_video(project, *, source_asset_id, expected_revision, bank_i
         report(94,"Reusing completed Academy video")
         return {"asset_id":str(existing.pk),"package_ref":fingerprint,"voice":VOICE,
                 "duration":existing.duration,"requires_review":True,"reused":True}
-    report(23,"Preparing caption-locked lesson package")
+    report(23,"Preparing word-aligned lesson package")
     segments = locked_english_plan(source_segments,source_language,folder)
     if package_path.is_file():
         package = json.loads(package_path.read_text())
+    elif previous_package.is_file():
+        report(24,"Reusing prior learning materials; updating narration only")
+        package = json.loads(previous_package.read_text())
     elif legacy_package.is_file():
         report(24,"Reusing existing educational materials without rewriting narration")
         package = json.loads(legacy_package.read_text())
@@ -549,10 +560,10 @@ def produce_factory_video(project, *, source_asset_id, expected_revision, bank_i
         temp = Path(temp)
         # TTS remains cached in the private checkpoint; other render files
         # are cleaned on success or failure.
-        track = make_track(segments,duration,folder,report,
-                           on_revision=lambda: atomic_json(package_path, package))
-        report(69,"Verifying synthesized speech against the locked transcript")
-        audit = verify_narration_audio(track,segments,transcription,folder)
+        track, audit = render_verified(
+            segments, source_word_groups, source_audit, duration, transcription, folder, report,
+            language=source_language, tts_cached=tts_cached, ffmpeg=ffmpeg, probe=probe_media,
+            atomic_json=atomic_json, card_seconds=CARD_SECONDS)
         dubbed = temp/"dubbed.mp4"
         report(72,"Replacing the original soundtrack")
         dub_video(source_path,track,dubbed,duration)
