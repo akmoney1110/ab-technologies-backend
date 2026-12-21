@@ -21,6 +21,9 @@ from media_studio.services.lesson_factory_content import (
 from media_studio.services.educational_narration import generate_narration
 from media_studio.engines.probe import probe_media
 from media_studio.engines.academy_video import assemble_academy_video
+from media_studio.services.academy_background_music import (
+    factory_soundtrack, mix_factory_background,
+)
 
 # This identity is server-controlled; no request parameter may override it.
 VOICE = "Charon"
@@ -492,6 +495,11 @@ def produce_factory_video(project, *, source_asset_id, expected_revision, bank_i
     logo = storage_root()/"branding"/logo_name
     if not logo.is_file():
         raise ValueError(f"Required official branding image missing: branding/{logo_name}")
+    soundtrack, soundtrack_info = factory_soundtrack(
+        storage_root(), enabled=getattr(
+            settings, "MEDIA_STUDIO_FACTORY_BACKGROUND_MUSIC_ENABLED", True
+        )
+    )
     source_hash = checksum(source_path)
     transcription = transcript_for(project,source,report)
     text, spans = format_transcript(transcription.captions,duration)
@@ -510,7 +518,8 @@ def produce_factory_video(project, *, source_asset_id, expected_revision, bank_i
                           "source_language":source_language,"source_segments":source_segments})
     existing = project.assets.filter(owner=project.owner,asset_type="video",
                                       metadata__lesson_factory_fingerprint=fingerprint,
-                                      metadata__narration_input_mode=NARRATION_INPUT_MODE).first()
+                                      metadata__narration_input_mode=NARRATION_INPUT_MODE,
+                                      metadata__background_music__fingerprint=soundtrack_info["fingerprint"]).first()
     folder = storage_root()/"lesson_factory"/fingerprint
     folder.mkdir(mode=0o700,parents=True,exist_ok=True)
     os.chmod(folder,0o700)
@@ -556,10 +565,15 @@ def produce_factory_video(project, *, source_asset_id, expected_revision, bank_i
         output = resolve_storage_key(key)
         try:
             report(85,"Adding official opening and closing cards")
-            assemble_academy_video(sources=[dubbed], output=output,title=title,subtitle=subtitle,
+            branded_output = temp/"branded-clean-narration.mp4" if soundtrack is not None else output
+            assemble_academy_video(sources=[dubbed], output=branded_output,title=title,subtitle=subtitle,
                                   logo=logo,opening_duration=CARD_SECONDS,
                                   closing_duration=CARD_SECONDS,watermark=True,
                                   captions=None,subtitle_style=None)
+            if soundtrack is not None:
+                report(90,"Mixing Quiet Innovation under the verified Academy narration")
+                mix_factory_background(branded_output, soundtrack, output,
+                                       soundtrack_info, ffmpeg=ffmpeg, probe=probe_media)
             final = probe_media(output)
             if (not final["has_video"] or not final["has_audio"]
                 or abs(float(final["duration"])-duration-2*CARD_SECONDS)>1.0):
@@ -593,6 +607,7 @@ def produce_factory_video(project, *, source_asset_id, expected_revision, bank_i
                               "transcription_id":str(transcription.pk),"narration_voice":VOICE,
                               "voice_profile":PROFILE,"narration_input_mode":NARRATION_INPUT_MODE,
                               "branding_asset":logo_name,
+                              "background_music":soundtrack_info,
                               "source_speech_language":source_language,
                               "narration_verification":audit,
                               "translation_requires_review":source_language!="en",
