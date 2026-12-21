@@ -128,6 +128,14 @@ def retrieve_youtube(
             "allow_unplayable_formats": False,
         }
 
+        # MEDIA_STUDIO_RUNTIME_CONFIGURATION_V1
+        node = shutil.which("node")
+
+        if node:
+            options["js_runtimes"] = {
+                "node": {"path": node}
+            }
+
         try:
             with yt_dlp.YoutubeDL(options) as engine:
                 info = engine.extract_info(
@@ -201,6 +209,19 @@ def retrieve_youtube(
 
         except yt_dlp.utils.DownloadError as exc:
             destination.unlink(missing_ok=True)
+
+            reason = str(exc).lower()
+
+            if (
+                "confirm" in reason and "bot" in reason
+                or "login_required" in reason
+                or "sign in" in reason
+            ):
+                raise DownloadError(
+                    "YouTube requires verification for this "
+                    "request. Import an authorized media file "
+                    "instead."
+                ) from exc
 
             raise DownloadError(
                 "YouTube retrieval failed. The video may be "

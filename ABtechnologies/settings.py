@@ -249,3 +249,8 @@ if not DEBUG:
 
 MEDIA_STUDIO_PUBLICATION_ENABLED = False
 MEDIA_STUDIO_PROFESSIONAL_PUBLICATION_ENABLED = False
+
+
+# FTA_DEPLOYMENT_PROFILE_V1
+from ABtechnologies.deployment_profile import apply_deployment_profile as _fta_apply_profile
+_fta_apply_profile(globals(), "base")

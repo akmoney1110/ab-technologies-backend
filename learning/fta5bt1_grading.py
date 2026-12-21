@@ -1,0 +1,6 @@
+from decimal import Decimal
+def grade_fta5bt1(submitted_data,expected_outcome):
+ engine=expected_outcome["engine"]; i=int(engine.rsplit("_",1)[1])-1; s=submitted_data.get(engine,submitted_data)
+ checks=[s.get("step")==12 and s.get("operand")==5,s.get("cores")==8 and s.get("parallel")==90,s.get("hit")==95 and s.get("ram")==16 and s.get("working")==12,s.get("speed")==3500,s.get("gen")==4 and s.get("lanes")==8,s.get("vram")==12 and s.get("scene")==8 and s.get("frame")==10,s.get("cpu")==125 and s.get("gpu")==250 and s.get("other")==75 and s.get("psu")==650,s.get("ambient")==25 and s.get("heat")==150 and s.get("resistance")==25,s.get("uefi")==1 and s.get("boot")==1 and s.get("verified")==1,s.get("socket")==2 and s.get("ddr")==5 and s.get("power")==650,s.get("duration")==60 and s.get("load")==80 and s.get("cool")==1 and s.get("tested")==True,s.get("power")==1 and s.get("reseated")==True and s.get("tested")==True]
+ notes=all(isinstance(s.get(k),str) and s[k].strip() for k in ("observations","reflection"));score=80*bool(checks[i])+20*bool(notes)
+ return Decimal(score),dict(engine=engine,score=score,total_points=100,percentage=score,passed=score==100,pass_mark=100,message="Educational configuration reviewed; academic marks excluded.")

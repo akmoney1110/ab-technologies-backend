@@ -989,3 +989,20 @@ urlpatterns += [
 ]
 
 urlpatterns += [path("student/schedule/", StudentSchedule.as_view())]
+
+# FTA_FACTORY_STUDENT_DELIVERY_V1
+from learning.services.factory_delivery import factory_media, wrap_lesson_view
+
+_fta_delivery_routes = {
+    "student/lessons/<int:lesson_id>/": "academic",
+    "professional/learning/enrollments/<int:enrollment_id>/lessons/<int:lesson_id>/": "professional",
+    "professional/preview/lessons/<int:lesson_id>/": "professional",
+}
+for _fta_pattern in urlpatterns:
+    _fta_programme = _fta_delivery_routes.get(str(_fta_pattern.pattern))
+    if _fta_programme and hasattr(_fta_pattern, "callback"):
+        _fta_pattern.callback = wrap_lesson_view(_fta_pattern.callback, _fta_programme)
+urlpatterns += [
+    path("factory-media/<str:programme>/<int:lesson_id>/<str:kind>/<int:entry_id>/",
+         factory_media, name="fta-factory-media"),
+]

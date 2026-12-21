@@ -28,7 +28,7 @@ def teaching_payload(lesson):
                 "section_type": item.section_type,
                 "content": item.content,
                 "configuration": item.configuration,
-                "file": file_url(item.file),
+                "file": publication_file_url(item.file),
                 "external_url": item.external_url,
                 "order": item.order,
             }
@@ -43,7 +43,7 @@ def teaching_payload(lesson):
                 "title": item.title,
                 "description": item.description,
                 "resource_type": item.resource_type,
-                "file": file_url(item.file),
+                "file": publication_file_url(item.file),
                 "external_url": item.external_url,
                 "is_downloadable": item.is_downloadable,
                 "order": item.order,
@@ -53,3 +53,9 @@ def teaching_payload(lesson):
             ).order_by("order", "pk")
         ],
     }
+
+
+# FINAL_PROTECTED_RESOURCE_URLS_V1
+from media_studio.services.publication_urls import (
+    publication_file_url,
+)

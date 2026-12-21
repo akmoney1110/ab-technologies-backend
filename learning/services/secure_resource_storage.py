@@ -58,6 +58,7 @@ def save_private_resource(
     programme,
     lesson_id,
     upload,
+    factory_video=False,
 ):
 
     if programme not in {
@@ -80,9 +81,10 @@ def save_private_resource(
         ".jpeg",
     }:
 
-        raise ValidationError(
-            "Unsupported resource format."
-        )
+        if not (factory_video is True and extension == ".mp4"):
+            raise ValidationError(
+                "Unsupported resource format."
+            )
 
     lesson_id = int(lesson_id)
 

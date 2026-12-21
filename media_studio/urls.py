@@ -534,3 +534,49 @@ urlpatterns += [
     path("auth/session/", StudioSessionView.as_view()),
     path("auth/logout/", StudioLogoutView.as_view()),
 ]
+
+
+# MEDIA_MANAGEMENT_V1
+from media_studio.api.management import MediaManagementView
+
+urlpatterns += [
+    path("management/", MediaManagementView.as_view()),
+]
+
+
+# MEDIA_TRASH_API_V1
+from media_studio.api.media_trash import MediaTrashView
+
+urlpatterns += [
+    path("trash/", MediaTrashView.as_view()),
+]
+
+
+# RESUMABLE_MEDIA_UPLOAD_V2
+from media_studio.api.resumable_uploads import ResumableUploadView
+
+urlpatterns += [
+    path(
+        "assets/resumable/<uuid:upload_id>/",
+        ResumableUploadView.as_view(),
+    ),
+]
+
+# FTA_LESSON_FACTORY_WORKSPACE_V1
+from media_studio.api import lesson_factory as factory_workspace
+urlpatterns += [
+    path("academy/factory/", factory_workspace.FactoryCatalog.as_view()),
+    path("academy/factory/projects/<uuid:project_id>/", factory_workspace.FactoryProject.as_view()),
+    path("academy/factory/projects/<uuid:project_id>/generate/", factory_workspace.FactoryGenerate.as_view()),
+    path("academy/factory/jobs/<uuid:job_id>/", factory_workspace.FactoryJob.as_view()),
+    path("academy/factory/assets/<uuid:asset_id>/review/", factory_workspace.FactoryReview.as_view()),
+    path("academy/factory/assets/<uuid:asset_id>/video/", factory_workspace.FactoryVideo.as_view()),
+    path("academy/factory/assets/<uuid:asset_id>/pdf/", factory_workspace.FactoryPDF.as_view()),
+    path("academy/factory/assets/<uuid:asset_id>/image/<int:index>/", factory_workspace.FactoryImage.as_view()),
+    path("academy/factory/assets/<uuid:asset_id>/publication-check/", factory_workspace.FactoryPublicationCheck.as_view()),
+]
+
+# FTA_FACTORY_PUBLISH_API_V1
+urlpatterns += [
+    path("academy/factory/assets/<uuid:asset_id>/publish/", factory_workspace.FactoryPublish.as_view()),
+]

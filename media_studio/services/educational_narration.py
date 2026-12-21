@@ -68,12 +68,144 @@ def narration_model():
     )
 
 
+
+# FTA_TTS_RATE_LIMIT_V1
+
+def _fta_tts_gate(model, cooldown=None):
+    import time
+    import fcntl
+    import hashlib
+    import math
+    from media_studio.services.storage import storage_root
+
+    folder = storage_root() / ".tts_rate_limits"
+    folder.mkdir(mode=0o700, parents=True, exist_ok=True)
+
+    identifier = hashlib.sha256(str(model).encode()).hexdigest()
+    path = folder / (identifier + ".lock")
+
+    boot = Path("/proc/sys/kernel/random/boot_id").read_text().strip()
+
+    while True:
+        fd = os.open(
+            path,
+            os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW,
+            0o600
+        )
+
+        with os.fdopen(fd, "r+") as stream:
+            fcntl.flock(stream.fileno(), fcntl.LOCK_EX)
+
+            now = time.monotonic()
+            previous = stream.read().strip().split()
+
+            due = 0.0
+
+            if len(previous) == 2 and previous[0] == boot:
+                try:
+                    due = float(previous[1])
+                    if not math.isfinite(due):
+                        due = 0.0
+                except ValueError:
+                    due = 0.0
+
+            if cooldown is not None:
+                deadline = max(due, now + cooldown)
+            elif due <= now:
+                deadline = now + 7.5
+            else:
+                deadline = None
+
+            if deadline is not None:
+                stream.seek(0)
+                stream.truncate()
+                stream.write(f"{boot} {deadline}")
+                stream.flush()
+                return
+
+            delay = due - now
+
+        time.sleep(max(0.1, delay))
+
+
+def _fta_tts_generate(client, **kwargs):
+    import re
+    import logging
+
+    logger = logging.getLogger(__name__)
+    model = kwargs["model"]
+
+    for attempt in range(5):
+        _fta_tts_gate(model)
+
+        try:
+            return client.models.generate_content(**kwargs)
+
+        except Exception as exc:
+            response = getattr(exc, "response", None)
+
+            status = (
+                getattr(exc, "code", None)
+                or getattr(exc, "status_code", None)
+                or getattr(response, "status_code", None)
+            )
+
+            if str(status) != "429":
+                raise
+
+            message = str(exc)
+
+            if (
+                "per day" in message.lower()
+                or "perday" in message.lower()
+                or "daily quota" in message.lower()
+            ):
+                raise NarrationError(
+                    "Daily Gemini TTS quota exhausted."
+                ) from exc
+
+            matches = re.findall(
+                r"(?:retry\s+in\s+|retryDelay['\"]?\s*:\s*['\"]?)"
+                r"(\d+(?:\.\d+)?)\s*s",
+                message,
+                flags=re.I
+            )
+
+            delays = [float(value) for value in matches]
+
+            delay = max(
+                20 * (2 ** attempt),
+                max(delays, default=0) + 3
+            )
+
+            if delay > 300:
+                raise NarrationError(
+                    "Gemini requires a longer quota cooldown."
+                ) from exc
+
+            _fta_tts_gate(model, cooldown=delay)
+
+            if attempt == 4:
+                raise NarrationError(
+                    "Gemini TTS quota remains exhausted after retries."
+                ) from exc
+
+            logger.warning(
+                "Gemini TTS rate limit reached. "
+                "Waiting %.1f seconds before retry %s/4.",
+                delay,
+                attempt + 1
+            )
+
+
 def generate_narration(
     output,
     text,
     voice="Charon",
     style="teacher",
     language="English",
+    *,
+    exact_text=False,
 ):
 
     from google import genai
@@ -125,9 +257,9 @@ NARRATION:
 
     try:
 
-        response = client.models.generate_content(
+        response = _fta_tts_generate(client,
             model=narration_model(),
-            contents=prompt,
+            contents=text if exact_text else prompt,
             config=types.GenerateContentConfig(
                 response_modalities=["AUDIO"],
                 speech_config=types.SpeechConfig(

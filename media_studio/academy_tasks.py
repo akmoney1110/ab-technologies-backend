@@ -144,6 +144,21 @@ def run_academy_production(job_id):
                     **job.parameters,
                 )
 
+            # FTA_LESSON_FACTORY_VIDEO_V1
+            elif job.kind == 'assembly' and job.parameters.get('factory_video') is True:
+                from media_studio.services.lesson_factory_video import produce_factory_video
+                result = produce_factory_video(
+                    project, source_asset_id=job.parameters['source_asset_id'],
+                    expected_revision=job.expected_revision,
+                    bank_id=job.parameters.get('bank_id'), progress=progress,
+                )
+                # FTA_COMPLETE_FACTORY_WORKER_V1
+                if job.parameters.get('factory_package') is True:
+                    from media_studio.services.lesson_factory_preview import build_review
+                    progress(95, 'Preparing complete lesson package')
+                    _, manifest = build_review(result['asset_id'], production_job_id=job.pk,
+                        report=lambda stage: progress(95, stage))
+                    result.update(review_ready=True, illustration_status=manifest['illustration_status'])
             elif job.kind == "assembly":
 
                 result = complete_lesson(

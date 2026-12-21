@@ -29,6 +29,19 @@ class JobStatus(models.TextChoices):
     CANCELLED = "cancelled", "Cancelled"
 
 
+
+# ACTIVE_MEDIA_MANAGER_V2
+from django.db import models as lifecycle_models
+
+
+class ActiveMediaManager(lifecycle_models.Manager):
+
+    def get_queryset(self):
+        return super().get_queryset().exclude(
+            metadata__has_key="_studio_trashed_at"
+        )
+
+
 class MediaAsset(BaseRecord):
 
     class AssetType(models.TextChoices):
@@ -70,11 +83,18 @@ class MediaAsset(BaseRecord):
 
     metadata = models.JSONField(default=dict, blank=True)
 
+
+    objects = ActiveMediaManager()
+    all_objects = lifecycle_models.Manager()
+
     class Meta:
         ordering = ["-created_at"]
         indexes = [
             models.Index(fields=["owner", "asset_type"]),
         ]
+
+        default_manager_name = "objects"
+        base_manager_name = "all_objects"
 
     def __str__(self):
         return self.title

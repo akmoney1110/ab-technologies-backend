@@ -1599,9 +1599,15 @@ class StudentAcademicLessonDetailAPIView(APIView):
                     "title": item.title,
                     "content": item.content,
                     "configuration": item.configuration,
-                    "file": self._file_url(
-                        request,
-                        item.file,
+                    "file": (
+                        __import__(
+                            "media_studio.services.publication_urls",
+                            fromlist=["publication_file_url"],
+                        ).publication_file_url(item.file)
+                        if item.file and item.file.name.startswith(
+                            "protected_resources/"
+                        )
+                        else self._file_url(request, item.file)
                     ),
                     "external_url": item.external_url,
                     "order": item.order,
@@ -1619,9 +1625,15 @@ class StudentAcademicLessonDetailAPIView(APIView):
                     "title": item.title,
                     "description": item.description,
                     "resource_type": item.resource_type,
-                    "file": self._file_url(
-                        request,
-                        item.file,
+                    "file": (
+                        __import__(
+                            "media_studio.services.publication_urls",
+                            fromlist=["publication_file_url"],
+                        ).publication_file_url(item.file)
+                        if item.file and item.file.name.startswith(
+                            "protected_resources/"
+                        )
+                        else self._file_url(request, item.file)
                     ),
                     "external_url": item.external_url,
                     "order": item.order,
@@ -1968,7 +1980,7 @@ class StudentAcademiLessonDetailAPIView(APIView):
                     "title": item.title,
                     "content": item.content,
                     "configuration": item.configuration,
-                    "file": file_url(item.file),
+                    "file": publication_file_url(item.file),
                     "external_url": item.external_url,
                     "order": item.order,
                 }
@@ -1981,7 +1993,7 @@ class StudentAcademiLessonDetailAPIView(APIView):
                     "title": item.title,
                     "description": item.description,
                     "resource_type": item.resource_type,
-                    "file": file_url(item.file),
+                    "file": publication_file_url(item.file),
                     "external_url": item.external_url,
                     "order": item.order,
                     "is_downloadable": item.is_downloadable,
@@ -3233,7 +3245,181 @@ from learning.fta4ct2_grading import grade_fta4ct2
 
 from learning.fta4ct3_grading import grade_fta4ct3
 
+from learning.fta5at1_grading import grade_fta5at1
+
+from learning.fta5at2_grading import grade_fta5at2
+
+from learning.fta5at3_grading import grade_fta5at3
+
+from learning.fta5bt1_grading import grade_fta5bt1
+
+from learning.fta5bt2_grading import grade_fta5bt2
+
+from learning.fta5bt3_grading import grade_fta5bt3
+
+from learning.fta5ct1_grading import grade_fta5ct1
+
+from learning.fta5ct2_grading import grade_fta5ct2
+
+from learning.fta5ct3_grading import grade_fta5ct3
+
+from learning.fta6a_grading import grade_fta6a
+
 LAB_GRADING_ENGINES = {
+    "fta_f6a_1": grade_fta6a,
+    "fta_f6a_2": grade_fta6a,
+    "fta_f6a_3": grade_fta6a,
+    "fta_f6a_4": grade_fta6a,
+    "fta_f6a_5": grade_fta6a,
+    "fta_f6a_6": grade_fta6a,
+    "fta_f6a_7": grade_fta6a,
+    "fta_f6a_8": grade_fta6a,
+    "fta_f6a_9": grade_fta6a,
+    "fta_f6a_10": grade_fta6a,
+    "fta_f6a_11": grade_fta6a,
+    "fta_f6a_12": grade_fta6a,
+    "fta_f6a_13": grade_fta6a,
+    "fta_f6a_14": grade_fta6a,
+    "fta_f6a_15": grade_fta6a,
+    "fta_f6a_16": grade_fta6a,
+    "fta_f6a_17": grade_fta6a,
+    "fta_f6a_18": grade_fta6a,
+    "fta_f6a_19": grade_fta6a,
+    "fta_f6a_20": grade_fta6a,
+    "fta_f6a_21": grade_fta6a,
+    "fta_f6a_22": grade_fta6a,
+    "fta_f6a_23": grade_fta6a,
+    "fta_f6a_24": grade_fta6a,
+    "fta_f6a_25": grade_fta6a,
+    "fta_f6a_26": grade_fta6a,
+    "fta_f6a_27": grade_fta6a,
+    "fta_f6a_28": grade_fta6a,
+    "fta_f6a_29": grade_fta6a,
+    "fta_f6a_30": grade_fta6a,
+    "fta_f6a_31": grade_fta6a,
+    "fta_f6a_32": grade_fta6a,
+    "fta_f6a_33": grade_fta6a,
+    "fta_f6a_34": grade_fta6a,
+    "fta_f6a_35": grade_fta6a,
+    "fta_f6a_36": grade_fta6a,
+
+    "fta_f5ct3_1": grade_fta5ct3,
+    "fta_f5ct3_2": grade_fta5ct3,
+    "fta_f5ct3_3": grade_fta5ct3,
+    "fta_f5ct3_4": grade_fta5ct3,
+    "fta_f5ct3_5": grade_fta5ct3,
+    "fta_f5ct3_6": grade_fta5ct3,
+    "fta_f5ct3_7": grade_fta5ct3,
+    "fta_f5ct3_8": grade_fta5ct3,
+    "fta_f5ct3_9": grade_fta5ct3,
+    "fta_f5ct3_10": grade_fta5ct3,
+    "fta_f5ct3_11": grade_fta5ct3,
+    "fta_f5ct3_12": grade_fta5ct3,
+
+    "fta_f5ct2_1": grade_fta5ct2,
+    "fta_f5ct2_2": grade_fta5ct2,
+    "fta_f5ct2_3": grade_fta5ct2,
+    "fta_f5ct2_4": grade_fta5ct2,
+    "fta_f5ct2_5": grade_fta5ct2,
+    "fta_f5ct2_6": grade_fta5ct2,
+    "fta_f5ct2_7": grade_fta5ct2,
+    "fta_f5ct2_8": grade_fta5ct2,
+    "fta_f5ct2_9": grade_fta5ct2,
+    "fta_f5ct2_10": grade_fta5ct2,
+    "fta_f5ct2_11": grade_fta5ct2,
+    "fta_f5ct2_12": grade_fta5ct2,
+
+    "fta_f5ct1_1": grade_fta5ct1,
+    "fta_f5ct1_2": grade_fta5ct1,
+    "fta_f5ct1_3": grade_fta5ct1,
+    "fta_f5ct1_4": grade_fta5ct1,
+    "fta_f5ct1_5": grade_fta5ct1,
+    "fta_f5ct1_6": grade_fta5ct1,
+    "fta_f5ct1_7": grade_fta5ct1,
+    "fta_f5ct1_8": grade_fta5ct1,
+    "fta_f5ct1_9": grade_fta5ct1,
+    "fta_f5ct1_10": grade_fta5ct1,
+    "fta_f5ct1_11": grade_fta5ct1,
+    "fta_f5ct1_12": grade_fta5ct1,
+
+    "fta_f5bt3_1": grade_fta5bt3,
+    "fta_f5bt3_2": grade_fta5bt3,
+    "fta_f5bt3_3": grade_fta5bt3,
+    "fta_f5bt3_4": grade_fta5bt3,
+    "fta_f5bt3_5": grade_fta5bt3,
+    "fta_f5bt3_6": grade_fta5bt3,
+    "fta_f5bt3_7": grade_fta5bt3,
+    "fta_f5bt3_8": grade_fta5bt3,
+    "fta_f5bt3_9": grade_fta5bt3,
+    "fta_f5bt3_10": grade_fta5bt3,
+    "fta_f5bt3_11": grade_fta5bt3,
+    "fta_f5bt3_12": grade_fta5bt3,
+
+    "fta_f5bt2_1": grade_fta5bt2,
+    "fta_f5bt2_2": grade_fta5bt2,
+    "fta_f5bt2_3": grade_fta5bt2,
+    "fta_f5bt2_4": grade_fta5bt2,
+    "fta_f5bt2_5": grade_fta5bt2,
+    "fta_f5bt2_6": grade_fta5bt2,
+    "fta_f5bt2_7": grade_fta5bt2,
+    "fta_f5bt2_8": grade_fta5bt2,
+    "fta_f5bt2_9": grade_fta5bt2,
+    "fta_f5bt2_10": grade_fta5bt2,
+    "fta_f5bt2_11": grade_fta5bt2,
+    "fta_f5bt2_12": grade_fta5bt2,
+
+    "fta_f5bt1_1": grade_fta5bt1,
+    "fta_f5bt1_2": grade_fta5bt1,
+    "fta_f5bt1_3": grade_fta5bt1,
+    "fta_f5bt1_4": grade_fta5bt1,
+    "fta_f5bt1_5": grade_fta5bt1,
+    "fta_f5bt1_6": grade_fta5bt1,
+    "fta_f5bt1_7": grade_fta5bt1,
+    "fta_f5bt1_8": grade_fta5bt1,
+    "fta_f5bt1_9": grade_fta5bt1,
+    "fta_f5bt1_10": grade_fta5bt1,
+    "fta_f5bt1_11": grade_fta5bt1,
+    "fta_f5bt1_12": grade_fta5bt1,
+
+    "fta_f5at3_1": grade_fta5at3,
+    "fta_f5at3_2": grade_fta5at3,
+    "fta_f5at3_3": grade_fta5at3,
+    "fta_f5at3_4": grade_fta5at3,
+    "fta_f5at3_5": grade_fta5at3,
+    "fta_f5at3_6": grade_fta5at3,
+    "fta_f5at3_7": grade_fta5at3,
+    "fta_f5at3_8": grade_fta5at3,
+    "fta_f5at3_9": grade_fta5at3,
+    "fta_f5at3_10": grade_fta5at3,
+    "fta_f5at3_11": grade_fta5at3,
+    "fta_f5at3_12": grade_fta5at3,
+
+    "fta_f5at2_1": grade_fta5at2,
+    "fta_f5at2_2": grade_fta5at2,
+    "fta_f5at2_3": grade_fta5at2,
+    "fta_f5at2_4": grade_fta5at2,
+    "fta_f5at2_5": grade_fta5at2,
+    "fta_f5at2_6": grade_fta5at2,
+    "fta_f5at2_7": grade_fta5at2,
+    "fta_f5at2_8": grade_fta5at2,
+    "fta_f5at2_9": grade_fta5at2,
+    "fta_f5at2_10": grade_fta5at2,
+    "fta_f5at2_11": grade_fta5at2,
+    "fta_f5at2_12": grade_fta5at2,
+
+    "fta_f5at1_1": grade_fta5at1,
+    "fta_f5at1_2": grade_fta5at1,
+    "fta_f5at1_3": grade_fta5at1,
+    "fta_f5at1_4": grade_fta5at1,
+    "fta_f5at1_5": grade_fta5at1,
+    "fta_f5at1_6": grade_fta5at1,
+    "fta_f5at1_7": grade_fta5at1,
+    "fta_f5at1_8": grade_fta5at1,
+    "fta_f5at1_9": grade_fta5at1,
+    "fta_f5at1_10": grade_fta5at1,
+    "fta_f5at1_11": grade_fta5at1,
+    "fta_f5at1_12": grade_fta5at1,
+
     "fta_f4ct3_1": grade_fta4ct3,
     "fta_f4ct3_2": grade_fta4ct3,
     "fta_f4ct3_3": grade_fta4ct3,
@@ -18498,3 +18684,11 @@ class TeacherAssessmentGradeAPIView(APIView):
         )
 
 from learning.services.academy_access_selection import require as _academy_require, first as _academy_first, allowed as _academy_list
+
+# PROTECTED_TEXTBOOK_URLS_V1
+
+
+# FINAL_PROTECTED_RESOURCE_URLS_V1
+from media_studio.services.publication_urls import (
+    publication_file_url,
+)

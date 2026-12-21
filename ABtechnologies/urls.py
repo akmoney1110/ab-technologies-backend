@@ -75,3 +75,8 @@ urlpatterns += [
 urlpatterns += [
     path("api/media/", include("media_studio.urls")),
 ]
+
+# BEGIN FTA_FACTORY_INTEGRATION_V2
+from learning.services.factory_integration import register as _fta_register_delivery
+urlpatterns = _fta_register_delivery(urlpatterns)
+# END FTA_FACTORY_INTEGRATION_V2

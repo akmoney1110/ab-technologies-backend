@@ -71,8 +71,11 @@ class MediaAssetListView(APIView):
     permission_classes = [IsMediaStudioAdministrator]
 
     def get(self, request):
+        # MEDIA_TRASH_LIBRARY_FILTER_V1
         assets = MediaAsset.objects.filter(
             owner=request.user
+        ).exclude(
+            metadata__has_key="_studio_trashed_at"
         )[:100]
 
         return Response([
@@ -187,7 +190,9 @@ class MediaAssetFileView(APIView):
 
     def get(self, request, asset_id):
         asset = get_object_or_404(
-            MediaAsset,
+            MediaAsset.objects.exclude(
+                metadata__has_key="_studio_trashed_at"
+            ),
             id=asset_id,
             owner=request.user,
         )

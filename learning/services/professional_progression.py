@@ -1,5 +1,8 @@
 # FTA_ASSESSMENT_ENVIRONMENT_V1
 # FTA_INDEPENDENT_READING_V1
+# FTA_PROGRESSION_CORRECTION_V2
+import os
+from django.conf import settings
 from decimal import Decimal, ROUND_HALF_UP
 
 from django.utils import timezone
@@ -32,7 +35,8 @@ def percentage(completed, total):
 def academic_progress(enrollment, preview=False):
 
     modules = CourseModule.objects.filter(
-        course_id=enrollment.course_id
+        course_id=enrollment.course_id,
+        is_published=True,
     ).order_by("order", "pk").prefetch_related("lessons")
 
     progress_rows = {
@@ -47,6 +51,7 @@ def academic_progress(enrollment, preview=False):
         q.lesson_id: q
         for q in Quiz.objects.filter(
             lesson__module__course_id=enrollment.course_id,
+            is_published=True,
         )
     }
 
@@ -80,10 +85,13 @@ def academic_progress(enrollment, preview=False):
         if "submitted_answers" not in attempt.snapshot:
             continue
 
-        submissions.setdefault(
-            attempt.quiz_id,
-            attempt,
-        )
+        previous = submissions.get(attempt.quiz_id)
+
+        if (
+            previous is None
+            or attempt.score > previous.score
+        ):
+            submissions[attempt.quiz_id] = attempt
 
     module_rows = []
 
@@ -95,16 +103,30 @@ def academic_progress(enrollment, preview=False):
 
     next_lesson_id = None
 
+    development_access = (
+        preview is True
+        and settings.DEBUG is True
+        and os.environ.get("FTA_LOCAL_PRO_PREVIEW") == "YES"
+        and os.environ.get("FTA_DEV_UNLOCK_MODULES") == "YES"
+        and enrollment.user_id == 49
+        and enrollment.pk == 1
+        and enrollment.course_id == 1
+    )
+
     for module in modules:
 
         lessons = sorted(
-            module.lessons.all(),
+            (
+                lesson
+                for lesson in module.lessons.all()
+                if lesson.is_published
+            ),
             key=lambda l: (l.order, l.pk),
         )
 
         module_unlocked = (
-            previous_modules_completed
-            and (preview or module.is_published)
+            (previous_modules_completed or development_access)
+            and module.is_published
         )
 
         lesson_rows = []
@@ -122,18 +144,30 @@ def academic_progress(enrollment, preview=False):
 
             reading = p.progress_percentage if p else 0
 
-            assessment_completed = bool(submission)
+            assessment_completed = bool(
+                submission
+                and quiz
+                and submission.status == "PASSED"
+                and submission.score >= quiz.passing_score
+            )
+
+            assessment_required = bool(
+                quiz and quiz.is_published
+            )
 
             completed = bool(
                 p
                 and p.completed_at is not None
                 and reading == 100
-                and assessment_completed
+                and (
+                    not assessment_required
+                    or assessment_completed
+                )
             )
 
             unlocked = bool(
                 module_unlocked
-                and (preview or lesson.is_published)
+                and lesson.is_published
             )
 
             assessment_available = bool(
@@ -185,6 +219,7 @@ def academic_progress(enrollment, preview=False):
                 "unlocked": unlocked,
                 "status": status,
                 "assessment_available": assessment_available,
+                "assessment_required": assessment_required,
                 "assessment_completed": assessment_completed,
                 "assessment_score": (
                     str(submission.score)
@@ -255,7 +290,9 @@ def academic_progress(enrollment, preview=False):
         ),
         "next_lesson_id": next_lesson_id,
         "all_modules_completed": all_modules_completed,
-        "final_exam_academic_eligible": all_modules_completed,
+        "final_exam_academic_eligible": (
+            all_modules_completed and not development_access
+        ),
     }
 
 

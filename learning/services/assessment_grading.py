@@ -873,7 +873,7 @@ class AssessmentGradingService:
 
         attempt = (
             AcademicAssessmentAttempt.objects
-            .select_for_update()
+            .select_for_update(of=("self",))
             .select_related(
                 "enrollment",
                 "assessment__subject__term",
@@ -1374,7 +1374,7 @@ class AssessmentGradingService:
 
         attempt = (
             AcademicAssessmentAttempt.objects
-            .select_for_update()
+            .select_for_update(of=("self",))
             .select_related(
                 "enrollment",
                 "assessment__subject__term",
